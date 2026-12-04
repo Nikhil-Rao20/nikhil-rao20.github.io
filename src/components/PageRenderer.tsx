@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { pageByRoute, type MigratedPage } from '../generated/pages';
+import type { MigratedPage } from '../generated/pages';
+import { usePages } from '../lib/pages';
 import { ScrollToTop } from './ScrollToTop';
 import { SiteLayout } from './SiteLayout';
 
@@ -16,7 +17,10 @@ export function usePageHead(page: MigratedPage) {
       document.head.append(style);
       return style;
     });
-    const links = page.styleSheets.filter((href) => !document.querySelector(`link[href="${href}"]`)).map((href) => {
+    // Skip sheets the app already ships (main.css via app.css, academicons in
+    // index.html) and jQuery UI, which nothing uses any more.
+    const redundant = /jquery-ui|rawgit\.com|academicons|\/css\/main\.css$/;
+    const links = page.styleSheets.filter((href) => !redundant.test(href) && !document.querySelector(`link[href="${href}"]`)).map((href) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = href;
@@ -40,8 +44,27 @@ export function usePageInteractions(container: React.RefObject<HTMLDivElement | 
       root.querySelectorAll<HTMLElement>(items).forEach((item) => item.classList.toggle('show', item.dataset.category === category));
       root.querySelectorAll<HTMLElement>(tabs).forEach((tab) => tab.classList.toggle('active', tab.dataset.tab === category));
     };
-    if (route === 'gallery.html') setCategory('.gallery-tab', '.gallery-item', 'research');
-    if (route === 'prev_projects.html') setCategory('.project-tab', '.project-card', 'research');
+    // The page body is a lazy component, so its items may not exist yet when this
+    // effect runs. Apply the default tab as soon as they appear.
+    const initial: [string, string] | null =
+      route === 'gallery.html' ? ['.gallery-tab', '.gallery-item']
+        : route === 'prev_projects.html' ? ['.project-tab', '.project-card']
+          : null;
+    let observer: MutationObserver | null = null;
+    if (initial) {
+      const [tabs, items] = initial;
+      const apply = () => {
+        if (!root.querySelector(items)) return false;
+        setCategory(tabs, items, 'research');
+        return true;
+      };
+      if (!apply()) {
+        observer = new MutationObserver(() => {
+          if (apply()) observer?.disconnect();
+        });
+        observer.observe(root, { childList: true, subtree: true });
+      }
+    }
 
     const onClick = (event: MouseEvent) => {
       const galleryTab = (event.target as Element | null)?.closest<HTMLElement>('.gallery-tab');
@@ -62,7 +85,10 @@ export function usePageInteractions(container: React.RefObject<HTMLDivElement | 
       }
     };
     root.addEventListener('click', onClick);
-    return () => root.removeEventListener('click', onClick);
+    return () => {
+      observer?.disconnect();
+      root.removeEventListener('click', onClick);
+    };
   }, [container, route]);
 }
 
@@ -86,6 +112,10 @@ export function usePageScripts(page: MigratedPage, container: React.RefObject<HT
             mounted.push(script);
           });
         } else if (source.code) {
+          // JSON-LD blocks are data, not code; running them as JS throws.
+          if (source.code.trim().startsWith('{') || source.code.trim().startsWith('[')) {
+            script.type = 'application/ld+json';
+          }
           script.textContent = source.code;
           document.body.append(script);
           mounted.push(script);
@@ -101,7 +131,12 @@ export function usePageScripts(page: MigratedPage, container: React.RefObject<HT
 }
 
 export function PageRenderer({ route }: { route: string }) {
-  const page = pageByRoute.get(route) ?? pageByRoute.get('index.html')!;
+  const pages = usePages();
+  if (!pages) return <main><div className="page-loading" role="status" aria-label="Loading" /></main>;
+  return <LegacyPage page={pages.get(route) ?? pages.get('index.html')!} />;
+}
+
+function LegacyPage({ page }: { page: MigratedPage }) {
   const container = useRef<HTMLDivElement>(null);
   usePageHead(page);
   usePageInteractions(container, page.route);

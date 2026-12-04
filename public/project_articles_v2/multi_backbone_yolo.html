@@ -304,7 +304,7 @@
     <div class="article-section" id="introduction">
       <h2>Introduction</h2>
       <div style="text-align: center;">
-        <img class="article-img" src="../img/projects/yolobackbone.png" alt="YOLOv8 Backbone Swap Overview" style="max-width: 780px; display: inline-block;">
+        <img class="article-img" src="../assets/img/projects/yolobackbone.png" alt="YOLOv8 Backbone Swap Overview" style="max-width: 780px; display: inline-block;">
         <div class="img-caption">Fig. 1 , Schematic of the backbone replacement strategy within the YOLOv8 architecture.</div>
       </div>
       <p>The YOLO family of detectors achieves state-of-the-art speed-accuracy trade-offs by tightly coupling a feature extraction backbone with specialized neck and head components. While the neck (PANet) and detection head have seen significant iteration across YOLO versions, the backbone has evolved more incrementally. YOLOv8's default CSPDarkNet, while highly optimized, may not be the ideal feature extractor for all deployment scenarios.</p>
@@ -315,7 +315,7 @@
     <div class="article-section" id="backbones">
       <h2>Backbone Architectures</h2>
       <div style="text-align: center;">
-        <img class="article-img" src="../img/projects/dgyolo.png" alt="Directed Graph Overview of Backbones" style="max-width: 680px; display: inline-block;">
+        <img class="article-img" src="../assets/img/projects/dgyolo.png" alt="Directed Graph Overview of Backbones" style="max-width: 680px; display: inline-block;">
         <div class="img-caption">Fig. 2, Directed graph illustration of architectural relationships between studied backbones.</div>
       </div>
       <p>Each backbone was adapted to function as a drop-in replacement for the CSPDarkNet backbone by producing feature maps at the appropriate spatial scales expected by the PANet neck.</p>

@@ -146,7 +146,7 @@
     <div class="article-section" id="introduction">
       <h2>Introduction</h2>
       <div style="text-align:center;">
-        <img class="article-img" src="../img/projects/Dristi/Drone.png" alt="DRISTI drone assembled" style="max-width:780px;display:inline-block;" onerror="this.style.display='none'">
+        <img class="article-img" src="../assets/img/projects/Dristi/Drone.png" alt="DRISTI drone assembled" style="max-width:780px;display:inline-block;" onerror="this.style.display='none'">
         <div class="img-caption">Fig. 1: The assembled DRISTI drone with Raspberry Pi, 5 MP camera, and payload delivery module.</div>
       </div>
       <p>Natural disasters reliably destroy the infrastructure required to respond to them. Floods inundate roads, earthquakes collapse bridges, and cyclones knock out cellular networks. Within hours of a disaster event, isolated survivors become logistically unreachable by any ground-based system. The gap between a disaster management headquarters and a stranded individual may be short in geographic distance, yet insurmountable on the ground.</p>
@@ -164,10 +164,10 @@
 
       <div style="display:flex;gap:16px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin:20px 0 6px;">
         <div style="flex:1;min-width:180px;max-width:300px;text-align:center;">
-          <img class="article-img" src="../img/projects/Dristi/Drone_Flying.gif" alt="DRISTI drone in flight" style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
+          <img class="article-img" src="../assets/img/projects/Dristi/Drone_Flying.gif" alt="DRISTI drone in flight" style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
         </div>
         <div style="flex:1;min-width:240px;max-width:460px;text-align:center;">
-          <img class="article-img" src="../img/projects/Dristi/Drone_Closeup.png" alt="DRISTI drone close-up" style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
+          <img class="article-img" src="../assets/img/projects/Dristi/Drone_Closeup.png" alt="DRISTI drone close-up" style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
         </div>
       </div>
       <div class="img-caption">Fig. 2: DRISTI in autonomous flight (left) and close-up of the assembled hardware (right), during field evaluation at GEIT Gunupur.</div>
@@ -180,7 +180,7 @@
       <p>Person detection is performed by Leaf YOLO, a lightweight variant of the YOLO (You Only Look Once) single-shot object detection family. YOLO processes the complete image in a single forward pass and directly regresses bounding box coordinates and class probabilities, making it substantially faster than two-stage detectors while maintaining competitive accuracy at small model sizes. The nano configuration was selected specifically for its minimal parameter count and memory footprint, enabling real-time inference at approximately <strong>15 frames per second</strong> on the Raspberry Pi's ARM processor without GPU acceleration — a non-negotiable constraint given that the companion computer must simultaneously sustain video capture, AI inference, MAVLink telemetry, and delivery actuation on a power-limited embedded platform.</p>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../img/projects/Dristi/Drone_Analysis_Video.gif" alt="Leaf YOLO detection at operational altitude" style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
+        <img class="article-img" src="../assets/img/projects/Dristi/Drone_Analysis_Video.gif" alt="Leaf YOLO detection at operational altitude" style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
         <div class="img-caption">Fig. 3: Leaf YOLO nano inference on the live drone camera feed at 3&ndash;5 m operational altitude.</div>
       </div>
 
@@ -216,7 +216,7 @@
       <p>The survey mission follows a lawnmower pattern programmed as an ArduPilot waypoint sequence in Mission Planner. Parallel horizontal tracks are spaced so that the camera's field of view at operational altitude provides complete, overlapping ground coverage of the target search area. On a high-confidence person detection event, the companion computer issues a MAVLink GUIDED mode command directing the drone toward the GPS coordinates of the detected individual, transitioning from survey to delivery mode.</p>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../img/projects/Dristi/flowchart.png" alt="DRISTI area coverage sweep and target approach" style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
+        <img class="article-img" src="../assets/img/projects/Dristi/flowchart.png" alt="DRISTI area coverage sweep and target approach" style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
         <div class="img-caption">Fig. 4: Area coverage sweep and autonomous transition to a detected survivor's location.</div>
       </div>
 
@@ -236,7 +236,7 @@
       </div>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../img/projects/Dristi/Drone_Payload.png" alt="DRISTI cable-lowering delivery in operation" style="max-width:420px;display:inline-block;" onerror="this.style.display='none'">
+        <img class="article-img" src="../assets/img/projects/Dristi/Drone_Payload.png" alt="DRISTI cable-lowering delivery in operation" style="max-width:420px;display:inline-block;" onerror="this.style.display='none'">
         <div class="img-caption">Fig. 5: The dual DC motor cable-lowering assembly. The drone maintains altitude throughout the complete delivery cycle.</div>
       </div>
 
@@ -316,19 +316,19 @@
     <div class="gallery-section" id="gallery">
       <h2>Event Gallery</h2>
 
-      <img class="gallery-featured" src="../img/projects/Dristi/Team_Taking_Special_Prize.png" alt="Team receiving the Special Prize at Smart India Hackathon 2025">
+      <img class="gallery-featured" src="../assets/img/projects/Dristi/Team_Taking_Special_Prize.png" alt="Team receiving the Special Prize at Smart India Hackathon 2025">
       <div class="gallery-featured-caption">The team receiving the Special Prize at Smart India Hackathon 2025, GEIT Gunupur.</div>
 
       <div class="gallery-grid">
-        <img src="../img/projects/Dristi/Explaining_to_Jury.png" alt="Explaining the system to the jury">
-        <img src="../img/projects/Dristi/Mentors_and_Jury.png" alt="Mentors and jury visiting the demonstration">
-        <img src="../img/projects/Dristi/Nodal_Incharge_Checking_OurDrone.png" alt="Nodal in-charge inspecting the drone">
-        <img src="../img/projects/Dristi/Teammates_Setting_Drone.png" alt="Teammates assembling and configuring the drone">
-        <img src="../img/projects/Dristi/We_Setting_Our_Drone.png" alt="Pre-flight setup and calibration">
-        <img src="../img/projects/Dristi/Team%20Discussion.png" alt="Team discussion during development">
-        <img src="../img/projects/Dristi/On_Ground_Group_Pic.png" alt="Team group photo on the competition floor">
-        <img src="../img/projects/Dristi/Drone_Static.png" alt="Close-up of the assembled DRISTI drone">
-        <img src="../img/projects/Dristi/Drone_Close_Shot.png" alt="DRISTI payload delivery mechanism">
+        <img src="../assets/img/projects/Dristi/Explaining_to_Jury.png" alt="Explaining the system to the jury">
+        <img src="../assets/img/projects/Dristi/Mentors_and_Jury.png" alt="Mentors and jury visiting the demonstration">
+        <img src="../assets/img/projects/Dristi/Nodal_Incharge_Checking_OurDrone.png" alt="Nodal in-charge inspecting the drone">
+        <img src="../assets/img/projects/Dristi/Teammates_Setting_Drone.png" alt="Teammates assembling and configuring the drone">
+        <img src="../assets/img/projects/Dristi/We_Setting_Our_Drone.png" alt="Pre-flight setup and calibration">
+        <img src="../assets/img/projects/Dristi/Team%20Discussion.png" alt="Team discussion during development">
+        <img src="../assets/img/projects/Dristi/On_Ground_Group_Pic.png" alt="Team group photo on the competition floor">
+        <img src="../assets/img/projects/Dristi/Drone_Static.png" alt="Close-up of the assembled DRISTI drone">
+        <img src="../assets/img/projects/Dristi/Drone_Close_Shot.png" alt="DRISTI payload delivery mechanism">
       </div>
     </div>
 

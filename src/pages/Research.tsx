@@ -61,18 +61,17 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-journal">MedIA</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/cxr_lt_challenge_paper.png" alt="Loss Design for Long Tail CXR Classification paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/cxr_lt_challenge_paper.png" alt="CXR-LT 2026 Challenge paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
-                     <p className="pub-title"><a href="#" target="_blank" rel="noopener">CXR-LT 2026 Challenge: Multi-Center Long-Tailed and Zero Shot Chest X-ray Classification</a></p>
-                     <p className="pub-authors">Hexin Dong, Yi Lin, Pengyu Zhou, Fengnian Zhao, Alan Clint Legasto, Juno Cho, Dohui Kim, Justin Namuk Kim, Mingeon Kim, Sunwoo Kwak, Gabriel Moyà-Alcover, Ky Trung Nguyen, Thanh-Huy Nguyen, Ha-Hieu Pham, Huy-Hieu Pham, Huy Pham Le, <strong>Nikhileswara Rao Sulake</strong>, Aina Tur-Serrano, Ruichi Zhang, Ang Zu, Adam E. Flanders, Zhiyong Lu, Ronald M. Summers, Mingquan Lin, Hao Chen, Yuzhe Yang, George Shih</p>
-                     <p className="pub-venue"><em>Medical Image Analysis [*Under Review, Manuscript ID: MEDIA-D-26-01261]</em></p>
+                     <p className="pub-title"><a href="https://www.sciencedirect.com/science/article/pii/S1361841526004093" target="_blank" rel="noopener">CXR-LT 2026 Challenge: Multi-Center Long-Tailed and Zero Shot Chest X-ray Classification</a></p>
+                     <p className="pub-authors">Hexin Dong, Yi Lin, Pengyu Zhou, Fengnian Zhao, Alan Clint Legasto, Juno Cho, Dohui Kim, Justin Namuk Kim, Mingeon Kim, Sunwoo Kwak, Gabriel Moyà-Alcover, Ky Trung Nguyen, Thanh-Huy Nguyen, Ha-Hieu Pham, Huy-Hieu Pham, Huy Le Pham, <strong>Nikhileswara Rao Sulake</strong>, Aina Tur-Serrano, Ruichi Zhang, Ang Zu, Adam E. Flanders, Zhiyong Lu, Ronald M. Summers, Mingquan Lin, Hao Chen, Yuzhe Yang, George Shih, Yifan Peng</p>
+                     <p className="pub-venue"><em>Medical Image Analysis (IF: 14.0)</em>, 2026</p>
                      <div className="pub-links">
-                        {/*  <ParticleButton href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=zE6f8d8AAAAJ&citation_for_view=zE6f8d8AAAAJ:UeHWp8X0CEIC" >SCHOLAR</ParticleButton>
-                        <ParticleButton href="https://arxiv.org/abs/2603.02294" >Paper</ParticleButton>
-                        <ParticleButton href="https://github.com/Nikhil-Rao20/Long_Tail" >CODE</ParticleButton>
-                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:v5kkwUYqSfoJ:scholar.google.com/&output=citation&scisdr=CjzT8Uj5EMKY-mnWEXU:ADi0EEUAAAAAadTQCXXtm83SbzNRavFdYk5_2TA&scisig=ADi0EEUAAAAAadTQCfdaZ57JY45QsSNI3byqcys&scisf=4&ct=citation&cd=-1&hl=en" >BibTeX</ParticleButton>  */}
+                        <ParticleButton href="https://www.sciencedirect.com/science/article/pii/S1361841526004093" target="_blank" rel="noopener">Paper</ParticleButton>
+                        <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>
+                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:_vcu6rofBgsJ:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBsQ-0:AIL1Nv4AAAAAaxJqW-3HwpZbeoGA_R3MiEkyEeY&scisig=AIL1Nv4AAAAAaxJqWyWoS-Z3KpsXoT_mXy37_xQ&scisf=4&ct=citation&cd=-1&hl=en" target="_blank" rel="noopener">BibTeX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -80,7 +79,7 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-journal">IEEE TIP</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/hyperbolic.png" alt="Hyperbolic One-Class Fine Tuning paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/hyperbolic.png" alt="Hyperbolic One-Class Fine Tuning paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
@@ -96,7 +95,7 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-journal">SPIE JMI</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/taru_net_paper.png" alt="TARU-Net paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/taru_net_paper.png" alt="TARU-Net paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
@@ -104,10 +103,10 @@ export function Research() {
                      <p className="pub-authors">Partha Acharya, Soutrik Chakraborty, <strong>Nikhileswara Rao Sulake</strong>, Aishik Sen, Subhamoy Mandal, Suman Chakraborty</p>
                      <p className="pub-venue"><em>SPIE Journal of Medical Imaging [*Under Review, Manuscript ID: JMI-260545P-1]</em></p>
                      <div className="pub-links">
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">CODE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">CODE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>  */}
                      </div>
                   </div>
                </li>
@@ -115,7 +114,7 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-journal">IEEE TIP</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/CNN_iSURF.jpg" alt="Hybrid CNN-iSURF paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/CNN_iSURF.jpg" alt="Hybrid CNN-iSURF paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
@@ -123,10 +122,10 @@ export function Research() {
                      <p className="pub-authors">Partha Acharya, Harsh Vardhan, Vineeth Bhanukoti, <strong>Nikhileswara Rao Sulake</strong>, Soutrik Chakraborty, Subhamoy Mandal, Suman Chakraborty</p>
                      <p className="pub-venue"><em>IEEE Transactions on Image Processing [*Under Review]</em></p>
                      <div className="pub-links">
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">CODE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">CODE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>  */}
                      </div>
                   </div>
                </li>
@@ -142,18 +141,18 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-conf">MICCAI 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/ecg_free_cardiac_paper.png" alt="ECG Free Cardiac Timing in Echo paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/ecg_free_cardiac_paper.png" alt="ECG Free Cardiac Timing in Echo paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
                      <p className="pub-title"><a href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=zE6f8d8AAAAJ&citation_for_view=zE6f8d8AAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener">Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection</a></p>
                      <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong>, Sai Manikanta Eswar Machara, Sivaji Retta, Iyyakutti Iyappan Ganapathi, Muhammad Owais, Irfan Hussain</p>
-                     <p className="pub-venue"><em>29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</em></p>
+                     <p className="pub-venue"><em>ASMUS Workshop, 29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</em></p>
                      <div className="pub-links">
-                         <ParticleButton href="#" >PAPER</ParticleButton>
-                         <ParticleButton href="https://github.com/Nikhil-Rao20/ECG_Free_Echo" >CODE</ParticleButton>
-                         <ParticleButton href="https://nikhil-rao20.github.io/ecg-free-echo/" >WEBSITE</ParticleButton>
-                         <ParticleButton href="#" >BIBTEX</ParticleButton>
+                         <ParticleButton href="#" target="_blank" rel="noopener">PAPER</ParticleButton>
+                         <ParticleButton href="https://github.com/Nikhil-Rao20/ECG_Free_Echo" target="_blank" rel="noopener">CODE</ParticleButton>
+                         <ParticleButton href="https://nikhil-rao20.github.io/ecg-free-echo/" target="_blank" rel="noopener">WEBSITE</ParticleButton>
+                         <ParticleButton href="#" target="_blank" rel="noopener">BIBTEX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -162,18 +161,18 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-conf">MICCAI 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/cips_net_paper.png" alt="CIPS-Net for Histopathology paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/cips_net_paper.png" alt="CIPS-Net for Histopathology paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
-                     <p className="pub-title"><a href="#" target="_blank" rel="noopener">CIPS-Net: A Comprehensive Framework for Histopathology Image Analysis</a></p>
+                     <p className="pub-title"><a href="#" target="_blank" rel="noopener">CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation in Histopathology</a></p>
                      <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong><sup>†</sup>, Sai Manikanta Eswar Machara<sup>†</sup>, Sivaji Retta, Iyyakutti Iyappan Ganapathi, Muhammad Owais, Irfan Hussain</p>
-                     <p className="pub-venue"><em>29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</em></p>
+                     <p className="pub-venue"><em>COMPAYL Workshop, 29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</em></p>
                      <div className="pub-links">
-                         <ParticleButton href="#" >PAPER</ParticleButton>
-                         <ParticleButton href="https://github.com/Nikhil-Rao20/CIPS_Net" >CODE</ParticleButton>
-                         <ParticleButton href="https://nikhil-rao20.github.io/cips-net/" >WEBSITE</ParticleButton>
-                         <ParticleButton href="#" >BIBTEX</ParticleButton>
+                         <ParticleButton href="#" target="_blank" rel="noopener">PAPER</ParticleButton>
+                         <ParticleButton href="https://github.com/Nikhil-Rao20/CIPS_Net" target="_blank" rel="noopener">CODE</ParticleButton>
+                         <ParticleButton href="https://nikhil-rao20.github.io/cips-net/" target="_blank" rel="noopener">WEBSITE</ParticleButton>
+                         <ParticleButton href="#" target="_blank" rel="noopener">BIBTEX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -183,7 +182,7 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-conf">MICCAI 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/lung_digital_twin_paper.png" alt="Lung Digital Twin from Wearable devices paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/lung_digital_twin_paper.png" alt="Lung Digital Twin from Wearable devices paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
@@ -191,10 +190,10 @@ export function Research() {
                      <p className="pub-authors">Partha Acharya, <strong>Nikhileswara Rao Sulake</strong>, Soutrik Chakraborty, Subhamoy Mandal, Suman Chakraborty</p>
                      <p className="pub-venue"><em>29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</em></p>
                      <div className="pub-links">
-                         <ParticleButton href="#" >PAPER</ParticleButton>
-                         <ParticleButton href="" >CODE</ParticleButton>
-                         <ParticleButton href="https://nikhil-rao20.github.io/lung-digital-twin/" >WEBSITE</ParticleButton>
-                         <ParticleButton href="#" >BIBTEX</ParticleButton>
+                         <ParticleButton href="#" target="_blank" rel="noopener">PAPER</ParticleButton>
+                         <ParticleButton href="" target="_blank" rel="noopener">CODE</ParticleButton>
+                         <ParticleButton href="https://nikhil-rao20.github.io/lung-digital-twin/" target="_blank" rel="noopener">WEBSITE</ParticleButton>
+                         <ParticleButton href="#" target="_blank" rel="noopener">BIBTEX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -202,18 +201,18 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-conf">ICRA 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/goose-m2f.png" alt="GOOSE M2F paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/goose-m2f.png" alt="GOOSE M2F paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
-                     <p className="pub-title"><a href="#" target="_blank" rel="noopener">GOOSE-M2F: Adapting Mask2Former for High-Fidelity, Long-Tailed Fine-Grained Semantic Segmentation in Unstructured Outdoor Terrain</a></p>
-                     <p className="pub-authors">Jyothiraditya Lingam, <strong>Nikhileswara Rao Sulake</strong>,Sai Manikanta Eswar Machara</p>
-                     <p className="pub-venue"><em>43<sup>rd</sup> IEEE International Conference on Robotics and Automation (Challenge Paper), 2026</em></p>
+                     <p className="pub-title"><a href="https://arxiv.org/abs/2606.15937" target="_blank" rel="noopener">GOOSE-M2F: Adapting Mask2Former for High-Fidelity, Long-Tailed Fine-Grained Semantic Segmentation in Unstructured Outdoor Terrain</a></p>
+                     <p className="pub-authors">Jyothiraditya Lingam, <strong>Nikhileswara Rao Sulake</strong>, Sai Manikanta Eswar Machara</p>
+                     <p className="pub-venue"><em>Workshop on Field Robotics, 43<sup>rd</sup> IEEE International Conference on Robotics and Automation (ICRA), 2026</em> &nbsp;&middot;&nbsp; <strong>3rd place, GOOSE 2D Fine-Grained Semantic Segmentation Challenge</strong></p>
                      <div className="pub-links">
-                         {/* <ParticleButton href="#" >PAPER</ParticleButton>
-                         <ParticleButton href="" >CODE</ParticleButton>
-                         <ParticleButton href="#" >WEBSITE</ParticleButton>
-                         <ParticleButton href="#" >BIBTEX</ParticleButton>  */}
+                        <ParticleButton href="https://arxiv.org/abs/2606.15937" target="_blank" rel="noopener">Paper</ParticleButton>
+                        <ParticleButton href="https://github.com/Aditya-Lingam-9000/GOOSE-M2F" target="_blank" rel="noopener">CODE</ParticleButton>
+                        <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>
+                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:W0FP3aLhOgQJ:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBsocQ:AIL1Nv4AAAAAaxJqucTIG7SOTNQNYHyxqdOggP0&scisig=AIL1Nv4AAAAAaxJquflA4J6XHxz7bkxLoaSx61c&scisf=4&ct=citation&cd=-1&hl=en" target="_blank" rel="noopener">BibTeX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -221,7 +220,7 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-conf">ICVGIP 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/neural_transfer.png" alt="Neural Transfer Paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/neural_transfer.png" alt="Neural Transfer Paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
@@ -229,52 +228,33 @@ export function Research() {
                      <p className="pub-authors">Partha Acharya, Soutrik Chakraborty, <strong>Nikhileswara Rao Sulake</strong>, Subhamoy Mandal, Suman Chakraborty</p>
                      <p className="pub-venue"><em>Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP) 2026 [*Under Review]</em></p>
                      <div className="pub-links">
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">CODE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">CODE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>  */}
                      </div>
                   </div>
                </li>
 
 
-               {/*  Publication 6: MINDER  */}
-               <li className="pub-entry">
-                  <div className="pub-thumb">
-                     <span className="pub-venue-badge badge-conf">IEEE CONNECT 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/minder_paper.png" alt="MINDER paper thumbnail"  />
-                     <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
-                  </div>
-                  <div className="pub-body">
-                     <p className="pub-title"><a href="#" target="_blank" rel="noopener">MINDER: Machine LearnIng Framework for DepressioN Score Analysis in MinDfulness IntERventions across Medically Complex Patients</a></p>
-                     <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong>, Sai Manikanta Eswar Machara, Divya Katam, Sivalal Kethavath</p>
-                     <p className="pub-venue"><em>12<sup>th</sup> IEEE International Conference on Electronics, Computing and Communication Technologies 2026 [*Under Review]</em></p>
-                     <div className="pub-links">
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
-                     </div>
-                  </div>
-               </li>
+               
 
 
                {/*  Publication 5: Multi-Sequence MRI Image Analysis  */}
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-conf">IEEE GCON 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/multi_sequence_mri_paper.png" alt="Multi-Sequence MRI Image Analysis paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/multi_sequence_mri_paper.png" alt="Multi-Sequence MRI Image Analysis paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
-                     <p className="pub-title"><a href="#" target="_blank" rel="noopener">Benchmarking Input Strategies and Hybrid Loss Functions for Multi-Sequence Abdominal MRI Segmentation</a></p>
+                     <p className="pub-title"><a href="https://ieeexplore.ieee.org/document/11648417" target="_blank" rel="noopener">Benchmarking Input Strategies and Hybrid Loss Functions for Multi-Sequence Abdominal MRI Segmentation</a></p>
                      <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong>, Divya Katam, Venkata Ganesh Sirela, Sivalal Kethavath</p>
                      <p className="pub-venue">IEEE Guwahati Subsection Conference (GCON) 2026</p>
                      <div className="pub-links">
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
+                        <ParticleButton href="https://ieeexplore.ieee.org/document/11648417" target="_blank" rel="noopener">Paper</ParticleButton>
+                        <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>
+                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:DhTP6BCTN0sJ:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBtaig:AIL1Nv4AAAAAaxJrcigX4To2ujZp64FRzmW4KXI&scisig=AIL1Nv4AAAAAaxJrchkSEtwbFTg3sbd5-qi98bc&scisf=4&ct=citation&cd=-1&hl=en" target="_blank" rel="noopener">BibTeX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -284,18 +264,18 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-conf">IEEE GCON 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/mlp_mixer_paper.png" alt="Uncertainty Quantification in OCT paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/mlp_mixer_paper.png" alt="Uncertainty Quantification in OCT paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
-                     <p className="pub-title"><a href="#" target="_blank" rel="noopener">Uncertainty Quantification and Calibration in Retinal OCT Classification with CNN and MLP-Mixer Models</a></p>
+                     <p className="pub-title"><a href="https://ieeexplore.ieee.org/document/11648858" target="_blank" rel="noopener">Uncertainty Quantification and Calibration in Retinal OCT Classification with CNN and MLP-Mixer Models</a></p>
                      <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong>, Sivalal Kethavath</p>
                      <p className="pub-venue">IEEE Guwahati Subsection Conference (GCON) 2026</p>
                      <div className="pub-links">
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >CODE</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >WEBSITE</ParticleButton>  */}
+                        <ParticleButton href="https://ieeexplore.ieee.org/document/11648858" target="_blank" rel="noopener">Paper</ParticleButton>
+                        <ParticleButton href="https://github.com/Nikhil-Rao20/Eye_OCT_Research" target="_blank" rel="noopener">CODE</ParticleButton>
+                        <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>
+                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:6tj5AuIOdX0J:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBtjN4:AIL1Nv4AAAAAaxJrlN5ZgIoiFFO7zWiF797PCks&scisig=AIL1Nv4AAAAAaxJrlD2eyQTrTnlZMJc3-Zm1ovo&scisf=4&ct=citation&cd=-1&hl=en" target="_blank" rel="noopener">BibTeX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -307,11 +287,32 @@ export function Research() {
 
             <ul className="pub-list">
 
+               {/*  Publication 6: MINDER  */}
+               <li className="pub-entry">
+                  <div className="pub-thumb">
+                     <span className="pub-venue-badge badge-preprint">Preprint 2026</span>
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/minder_paper.png" alt="MINDER paper thumbnail"  />
+                     <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
+                  </div>
+                  <div className="pub-body">
+                     <p className="pub-title"><a href="#" target="_blank" rel="noopener">MINDER: Machine LearnIng Framework for DepressioN Score Analysis in MinDfulness IntERventions across Medically Complex Patients</a></p>
+                     <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong>, Sai Manikanta Eswar Machara, Divya Katam, Sivalal Kethavath</p>
+                     <p className="pub-venue"><em>arXiv Preprint, 2026</em></p>
+                     <div className="pub-links">
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">CODE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">CODE</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">WEBSITE</ParticleButton>  */}
+                     </div>
+                  </div>
+               </li>
+
+
                {/*  Publication 10: Loss Design for Long Tail CXR Clasification  */}
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-preprint">Preprint 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/loss_design_long_tail_paper.png" alt="Loss Design for Long Tail CXR Classification paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/loss_design_long_tail_paper.png" alt="Loss Design for Long Tail CXR Classification paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
@@ -319,11 +320,10 @@ export function Research() {
                      <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong></p>
                      <p className="pub-venue"><em>ArXiv Preprint</em></p>
                      <div className="pub-links">
-                        <ParticleButton href="https://arxiv.org/abs/2603.02294" >ArXiv</ParticleButton>
-                        <ParticleButton href="https://github.com/Nikhil-Rao20/Long_Tail" >CODE</ParticleButton>
-                        <ParticleButton href="https://nikhil-rao20.github.io/cxr-lt/" >WEBSITE</ParticleButton>
-                        <ParticleButton href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=zE6f8d8AAAAJ&citation_for_view=zE6f8d8AAAAJ:UeHWp8X0CEIC" >SCHOLAR</ParticleButton>
-                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:v5kkwUYqSfoJ:scholar.google.com/&output=citation&scisdr=CjzT8Uj5EMKY-mnWEXU:ADi0EEUAAAAAadTQCXXtm83SbzNRavFdYk5_2TA&scisig=ADi0EEUAAAAAadTQCfdaZ57JY45QsSNI3byqcys&scisf=4&ct=citation&cd=-1&hl=en" >BibTeX</ParticleButton>
+                        <ParticleButton href="https://arxiv.org/abs/2603.02294" target="_blank" rel="noopener">ArXiv</ParticleButton>
+                        <ParticleButton href="https://github.com/Nikhil-Rao20/Long_Tail" target="_blank" rel="noopener">CODE</ParticleButton>
+                        <ParticleButton href="https://nikhil-rao20.github.io/cxr-lt/" target="_blank" rel="noopener">WEBSITE</ParticleButton>
+                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:v5kkwUYqSfoJ:scholar.google.com/&output=citation&scisdr=CjzT8Uj5EMKY-mnWEXU:ADi0EEUAAAAAadTQCXXtm83SbzNRavFdYk5_2TA&scisig=ADi0EEUAAAAAadTQCfdaZ57JY45QsSNI3byqcys&scisf=4&ct=citation&cd=-1&hl=en" target="_blank" rel="noopener">BibTeX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -332,7 +332,7 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-preprint">Preprint 2026</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/yolov11_paper.png" alt="YOLOv11 paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/yolov11_paper.png" alt="YOLOv11 paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
@@ -340,9 +340,8 @@ export function Research() {
                      <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong></p>
                      <p className="pub-venue"><em>Medium, Analytics Vidhya</em>, 2024 &nbsp;&middot;&nbsp; <strong>Accepted at CVC 2026</strong></p>
                      <div className="pub-links">
-                        <ParticleButton href="https://arxiv.org/pdf/2604.03349" >Paper</ParticleButton>
-                        {/*  <ParticleButton href="#" >BIB</ParticleButton>  */}
-                        <ParticleButton href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=zE6f8d8AAAAJ&citation_for_view=zE6f8d8AAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">SCHOLAR</ParticleButton>
+                        <ParticleButton href="https://arxiv.org/pdf/2604.03349" target="_blank" rel="noopener">Paper</ParticleButton>
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">BIB</ParticleButton>  */}
                         <ParticleButton href="https://medium.com/@nikhil-rao-20/yolov11-explained-next-level-object-detection-with-enhanced-speed-and-accuracy-2dbe2d376f71" target="_blank" rel="noopener">Medium</ParticleButton>
                         <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:4ZDiBsdFBI4J:scholar.google.com/&output=citation&scisdr=Cl8uoyH1EMKY-iWJck4:AFtJQiwAAAAAaZiPak5URSy_Dr9Tyhc5vpgoVX0&scisig=AFtJQiwAAAAAaZiParsG88r9cG-kpKNWhunI9Os&scisf=4&ct=citation&cd=-1&hl=en" target="_blank" rel="noopener">BibTeX</ParticleButton>
                      </div>
@@ -353,7 +352,7 @@ export function Research() {
                <li className="pub-entry">
                   <div className="pub-thumb">
                      <span className="pub-venue-badge badge-preprint">Preprint 2025</span>
-                     <img className="pub-thumb-img" src="/assets/img/publications/alzheimer_paper.png" alt="Alzheimer's survey paper thumbnail"  />
+                     <img loading="lazy" decoding="async" className="pub-thumb-img" src="/assets/img/publications/alzheimer_paper.png" alt="Alzheimer's survey paper thumbnail"  />
                      <div className="pub-thumb-placeholder" style={{"display":"none"}}><i className="fas fa-file-alt"></i></div>
                   </div>
                   <div className="pub-body">
@@ -361,11 +360,10 @@ export function Research() {
                      <p className="pub-authors"><strong>Nikhileswara Rao Sulake</strong>, Sidharth Pancholi</p>
                      <p className="pub-venue"><em>Authorea Preprints</em></p>
                      <div className="pub-links">
-                        {/*  <ParticleButton href="#" >ABS</ParticleButton>  */}
-                        {/*  <ParticleButton href="#" >BIB</ParticleButton>  */}
-                        <ParticleButton href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user=zE6f8d8AAAAJ&citation_for_view=zE6f8d8AAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener">SCHOLAR</ParticleButton>
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">ABS</ParticleButton>  */}
+                        {/*  <ParticleButton href="#" target="_blank" rel="noopener">BIB</ParticleButton>  */}
                         <ParticleButton href="https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.176231563.32545081" target="_blank" rel="noopener">TechRxiv</ParticleButton>
-                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:d2Rq4lbMYOcJ:scholar.google.com/&output=citation&scisdr=Cl8uoyH1EMKY-iWJvME:AFtJQiwAAAAAaZiPpMHGXLNl_70Vwl6ouMydjeU&scisig=AFtJQiwAAAAAaZiPpFldbEgPmoaTlE1oIbzATcM&scisf=4&ct=citation&cd=-1&hl=en" target="_blank" rel="noopener">BibTeX</ParticleButton>
+                        <ParticleButton href="https://scholar.googleusercontent.com/scholar.bib?q=info:d2Rq4lbMYOcJ:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBqP_o:AIL1Nv4AAAAAaxJsJ_r780gBdpt0yVk2XU9mkp8&scisig=AIL1Nv4AAAAAaxJsJ0I_z46iNiD_IazztqDs9bg&scisf=4&ct=citation&cd=-1&hl=en" target="_blank" rel="noopener">BibTeX</ParticleButton>
                      </div>
                   </div>
                </li>
@@ -380,6 +378,9 @@ export function Research() {
             <h3 className="push-down-4"><span>Services and Contributions</span></h3>
             <ul>
                <li>
+                  Reviewer for <strong><a href="https://icvgip.in/" target="_blank" rel="noopener">Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)</a>, 2026</strong><br />
+               </li>
+               <li>
                   Reviewer for <strong><a href="https://wisdomgale.com/jcsi/" target="_blank" rel="noopener">European Journal Of Computer Sciences And Informatics</a>, 2025</strong><br />
                </li>
 
@@ -387,6 +388,16 @@ export function Research() {
 
             <h3 className="push-down-4"><span>Research Competitions</span></h3>
             <ul>
+
+               <li>
+                  <a href="https://vaidyx.tanuh.ai/" target="_blank" rel="noopener"
+                     aria-label="Open Vaidyx website">Top 3</a> - Health-a-thon 2026 Grand Finale (Cancer Care Track) by Koita Foundation and KCDH, IIT Bombay, with <a href="https://vaidyx.tanuh.ai/" target="_blank" rel="noopener">Vaidyx</a> (1,400+ teams), 2026
+               </li>
+
+               <li>
+                  <a href="https://arxiv.org/abs/2606.15937" target="_blank" rel="noopener"
+                     aria-label="Open GOOSE-M2F paper">Top 3</a> - GOOSE 2D Fine-Grained Semantic Segmentation Challenge, <a href="https://2026.ieee-icra.org/" target="_blank" rel="noopener">ICRA</a> 2026
+               </li>
 
                <li>
                   <a href="https://nha.gov.in/hackathon#:~:text=Nikhileswara%20Rao%20Sulake" target="_blank" rel="noopener"
@@ -402,6 +413,10 @@ export function Research() {
                   <a href="https://bhi.embs.org/2025/data-competition/" target="_blank" rel="noopener"
                      aria-label="Open IEEE EMBS BHI Data Competition Page">Top 10</a> - Track 1,
                   IEEE EMBS <a href="https://bhi.embs.org/2025/" target="_blank" rel="noopener">Biomedical & Health Informatics</a> (BHI) Conference Data Competition, 2025
+               </li>
+
+               <li>
+                  <strong>Winner</strong> - AI 4 Andhra Police Hackathon, digitising handwritten multilingual documents, 2025
                </li>
 
                <li>

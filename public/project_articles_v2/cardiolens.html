@@ -507,7 +507,7 @@
       <p>Cardiovascular Diseases (CVDs) remain the leading cause of mortality worldwide, making accurate and timely diagnosis a critical global health priority. Echocardiography stands as the most widely used non-invasive imaging modality for assessing cardiac function. A key biomarker derived from these scans is the <strong>Left Ventricular Ejection Fraction (LVEF)</strong> — the percentage of blood pumped out of the left ventricle with each contraction. LVEF is a fundamental indicator of cardiac health and is crucial for diagnosing and managing conditions like heart failure.</p>
 
       <div style="text-align: center;">
-        <img class="article-img" src="../img/projects/heart.png" alt="Heart" style="max-width: 560px; width: 100%; display: inline-block;">
+        <img class="article-img" src="../assets/img/projects/heart.png" alt="Heart" style="max-width: 560px; width: 100%; display: inline-block;">
         <div class="img-caption">Fig. 1 — Anatomical diagram of the human heart, emphasizing the left ventricle's role in systemic circulation.</div>
       </div>
 
@@ -520,7 +520,7 @@
 
       <p>Our methodology is built around a comprehensive pipeline that automates the entire process from video input to diagnostic output, using the <strong>EchoNet-Dynamic Dataset</strong> — a large, publicly available collection of echocardiogram videos with associated LVEF labels and left-ventricle tracings.</p>
 
-      <img class="article-img" src="../img/projects/CardioLens_Arch.png" alt="CardioLens System Architecture">
+      <img class="article-img" src="../assets/img/projects/CardioLens_Arch.png" alt="CardioLens System Architecture">
       <div class="img-caption">Fig. 2 — End-to-end architecture of CardioLens, detailing the data flow from input video to final diagnostic outputs.</div>
 
       <h3>Dataset</h3>
@@ -555,7 +555,7 @@
       <p>Training was accelerated with the <strong>Intel® Extension for PyTorch (IPEX)</strong>. For deployment, models were converted to OpenVINO™ Intermediate Representation (IR) format, applying graph pruning, quantization, and kernel fusion — enabling real-time analysis on standard CPUs without requiring specialized hardware.</p>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../img/projects/openvino.png" alt="OpenVINO" style="max-width:480px; width:100%; display:inline-block;">
+        <img class="article-img" src="../assets/img/projects/openvino.png" alt="OpenVINO" style="max-width:480px; width:100%; display:inline-block;">
         <div class="img-caption">Fig. 4 — Intel® OpenVINO™ Toolkit for optimizing and deploying deep learning models at the edge.</div>
       </div>
     </div>
@@ -611,31 +611,31 @@
 
       <h3>Inference Speedup with OpenVINO™</h3>
 
-      <img class="article-img" src="../img/projects/seg.png" alt="Segmentation Inference Comparison">
+      <img class="article-img" src="../assets/img/projects/seg.png" alt="Segmentation Inference Comparison">
       <div class="img-caption">Fig. 6 — Inference time for the segmentation task. OpenVINO™ consistently outperforms native PyTorch and IPEX-optimized inference.</div>
 
-      <img class="article-img" src="../img/projects/ef.png" alt="EF Inference Comparison">
+      <img class="article-img" src="../assets/img/projects/ef.png" alt="EF Inference Comparison">
       <div class="img-caption">Fig. 7 — Inference time for the LVEF estimation task. OpenVINO™ reduces processing time by nearly half.</div>
 
       <h3>Demo Outputs</h3>
       <div class="row">
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="../img/projects/video2.gif" alt="Echo Video" class="img-responsive article-img">
+          <img src="../assets/img/projects/video2.gif" alt="Echo Video" class="img-responsive article-img">
           <div class="img-caption">Input Raw Echo Video</div>
         </div>
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="../img/projects/mask2.gif" alt="Segmentation Mask" class="img-responsive article-img">
+          <img src="../assets/img/projects/mask2.gif" alt="Segmentation Mask" class="img-responsive article-img">
           <div class="img-caption">Predicted LV Mask</div>
         </div>
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="../img/projects/ecg2.gif" alt="ECG" class="img-responsive article-img">
+          <img src="../assets/img/projects/ecg2.gif" alt="ECG" class="img-responsive article-img">
           <div class="img-caption">Generated ECG Visualization</div>
         </div>
       </div>
       <div class="img-caption">Fig. 8 — End-to-end demo: raw input → segmentation overlay → ECG waveform.</div>
 
       <!-- <h3>Web Portal</h3>
-      <img class="article-img" src="../img/projects/cardiolens_web.png" alt="CardioLens Web Portal">
+      <img class="article-img" src="../assets/img/projects/cardiolens_web.png" alt="CardioLens Web Portal">
       <div class="img-caption">Fig. 9 — The CardioLens web portal for video upload and diagnostic report generation.</div> -->
     </div>
 
