@@ -1,6 +1,17 @@
+This repository contains two kinds of material under different terms.
+
+1. Source code
+--------------
+
+The source code (HTML templates, TypeScript/JavaScript, CSS and build
+scripts) is released under the MIT License below. The site began from a
+template by S M Rajkumar, whose copyright notice is kept as the MIT License
+requires.
+
 MIT License
 
-Copyright (c) 2020 S M Rajkumar.
+Copyright (c) 2020 S M Rajkumar
+Copyright (c) 2026 Nikhileswara Rao Sulake
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +30,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+2. Site content
+---------------
+
+Copyright (c) 2026 Nikhileswara Rao Sulake. All rights reserved.
+
+The site content is not covered by the MIT License. This includes the text,
+photographs, CVs, papers and paper pages, figures, videos, logos and other
+images. It may not be copied, republished or reused without prior written
+permission. Third-party logos and marks belong to their respective owners,
+and co-authors keep the rights to their own photographs and contributions.
