@@ -29,7 +29,7 @@ type Product = {
   tile: string;
   tileAlt: string;
   tileFull?: boolean;
-  wordmark?: { light: string; dark?: string; className: string };
+  wordmark?: { light: string; dark?: string; className: string; width: number; height: number };
   tagline: string;
   org: string;
   tanuh?: boolean;
@@ -48,7 +48,7 @@ const PRODUCTS: Product[] = [
     role: 'Founder',
     tile: IMG + 'fidena-icon.png',
     tileAlt: 'Fidena logo: black shield with a teal accent forming a stylized letter F',
-    wordmark: { light: IMG + 'fidena-wordmark.png', dark: IMG + 'fidena-wordmark-dark.png', className: 'product-brand__wordmark--fidena' },
+    wordmark: { light: IMG + 'fidena-wordmark.png', dark: IMG + 'fidena-wordmark-dark.png', className: 'product-brand__wordmark--fidena', width: 512, height: 57 },
     tagline: 'The trusted data layer for medical imaging',
     org: 'Fidena Imaging Private Limited · Oct 2026 – Present',
     ctas: [{ label: 'Visit fidena.in', href: 'https://www.fidena.in/' }],
@@ -97,7 +97,7 @@ const PRODUCTS: Product[] = [
     role: 'Tech Lead',
     tile: IMG + 'vaidyx-icon.svg',
     tileAlt: 'Vaidyx app icon: overlapping V and X strokes in a navy-to-teal gradient',
-    wordmark: { light: IMG + 'vaidyx-wordmark.svg', className: 'product-brand__wordmark--vaidyx' },
+    wordmark: { light: IMG + 'vaidyx-wordmark.svg', className: 'product-brand__wordmark--vaidyx', width: 300, height: 91 },
     tagline: 'Multi-agent AI for hospital tumour boards',
     org: 'TANUH AI Centre of Excellence, IISc Bangalore · Nov 2026 – Present',
     tanuh: true,
@@ -162,10 +162,13 @@ const PRODUCTS: Product[] = [
   },
 ];
 
-function Tile({ product, small = false }: { product: Product; small?: boolean }) {
+// Below-the-fold images load lazily and decode off the main thread.
+const LAZY = { loading: 'lazy', decoding: 'async' } as const;
+
+function Tile({ product, small = false, lazy = false }: { product: Product; small?: boolean; lazy?: boolean }) {
   return (
     <span className={`product-tile${small ? ' product-tile--sm' : ''}${product.tileFull ? ' product-tile--full' : ''}`} aria-hidden="true">
-      <img src={product.tile} alt={product.tileAlt} width="56" height="56" />
+      <img src={product.tile} alt={product.tileAlt} width="56" height="56" {...(lazy ? LAZY : {})} />
     </span>
   );
 }
@@ -173,18 +176,19 @@ function Tile({ product, small = false }: { product: Product; small?: boolean })
 // Brand lockup: logo tile + wordmark. The h2 keeps the plain product name as text for
 // search engines and screen readers. Images carry alt text for crawlers but stay
 // aria-hidden so screen readers do not read the name twice.
-function Brand({ product }: { product: Product }) {
+function Brand({ product, lazy = false }: { product: Product; lazy?: boolean }) {
   const { wordmark } = product;
+  const load = lazy ? LAZY : {};
   return (
     <div className="product-brand">
-      <Tile product={product} />
+      <Tile product={product} lazy={lazy} />
       <h2 className={wordmark ? 'product-brand__name product-brand__name--logo' : 'product-brand__name'}>
         {wordmark ? (
           <>
             <span className="sr-only">{product.name}</span>
-            <img className={`product-brand__wordmark ${wordmark.className}${wordmark.dark ? ' only-light' : ''}`} src={wordmark.light} alt={`${product.name} wordmark`} aria-hidden="true" />
+            <img className={`product-brand__wordmark ${wordmark.className}${wordmark.dark ? ' only-light' : ''}`} src={wordmark.light} width={wordmark.width} height={wordmark.height} {...load} alt={`${product.name} wordmark`} aria-hidden="true" />
             {wordmark.dark && (
-              <img className={`product-brand__wordmark ${wordmark.className} only-dark`} src={wordmark.dark} alt={`${product.name} wordmark`} aria-hidden="true" />
+              <img className={`product-brand__wordmark ${wordmark.className} only-dark`} src={wordmark.dark} width={wordmark.width} height={wordmark.height} {...load} alt={`${product.name} wordmark`} aria-hidden="true" />
             )}
           </>
         ) : (
@@ -198,7 +202,7 @@ function Brand({ product }: { product: Product }) {
 function BuiltAtTanuh() {
   return (
     <a className="product-org" href="https://www.tanuh.ai/" target="_blank" rel="noopener">
-      <img src={IMG + 'tanuh-mark.png'} alt="TANUH logo" aria-hidden="true" width="18" height="17" />
+      <img src={IMG + 'tanuh-mark.png'} alt="TANUH logo" aria-hidden="true" width="18" height="17" {...LAZY} />
       <span>Built at <strong>TANUH</strong>, IISc Bangalore</span>
     </a>
   );
@@ -245,7 +249,7 @@ function Story({ sections }: { sections: Section[] }) {
   );
 }
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, lazy = false }: { product: Product; lazy?: boolean }) {
   return (
     <section id={product.id} className={`product product--${product.accent}`}>
       <div className="product__mast">
@@ -254,7 +258,7 @@ function ProductCard({ product }: { product: Product }) {
           {product.role}
         </p>
         <div className="product__head">
-          <Brand product={product} />
+          <Brand product={product} lazy={lazy} />
           <div className="product__ctas">
             {product.ctas.map((c) => (
               <a key={c.href} className={`product__cta${c.ghost ? ' product__cta--ghost' : ''}`} href={c.href} target="_blank" rel="noopener">
@@ -314,8 +318,9 @@ export function Products() {
         </ul>
       </div>
 
-      {PRODUCTS.map((p) => (
-        <ProductCard key={p.id} product={p} />
+      {PRODUCTS.map((p, i) => (
+        // The first card is on screen at load; the others load as they scroll in.
+        <ProductCard key={p.id} product={p} lazy={i > 0} />
       ))}
 
       <p className="products-more">

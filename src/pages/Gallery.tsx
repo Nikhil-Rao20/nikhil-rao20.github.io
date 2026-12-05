@@ -112,123 +112,123 @@ export function Gallery() {
 
     {/*  Travelling Photos  */}
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/araku.jpg" alt="Young man standing at night beside a lit 'I love ARAKU' sign in Araku Valley" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="1066" src="/assets/img/travel/araku.jpg" alt="Young man standing at night beside a lit 'I love ARAKU' sign in Araku Valley" />
       <div className="gallery-caption">Araku Valley - Scenic Beauty</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/araku_2.jpg" alt="Young man taking a photo with a Canon EOS 70D on a grassy hilltop in Araku Valley, with misty hills and other visitors behind" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="2844" src="/assets/img/travel/araku_2.jpg" alt="Young man taking a photo with a Canon EOS 70D on a grassy hilltop in Araku Valley, with misty hills and other visitors behind" />
       <div className="gallery-caption">Araku Valley - Panoramic View</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/araku_3.jpg" alt="Young man in a hat with arms spread on a rocky hilltop above a misty green valley and mountains in Araku" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="900" src="/assets/img/travel/araku_3.jpg" alt="Young man in a hat with arms spread on a rocky hilltop above a misty green valley and mountains in Araku" />
       <div className="gallery-caption">Araku Valley - Mountain Landscape</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/araku_4.jpg" alt="Young man smiling as he leans out of a bus window on a tree-lined road near a toll gate, his reflection in the bus side" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="1200" src="/assets/img/travel/araku_4.jpg" alt="Young man smiling as he leans out of a bus window on a tree-lined road near a toll gate, his reflection in the bus side" />
       <div className="gallery-caption">Araku Valley - Natural Scenery</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/bang.jpg" alt="Young man in sunglasses and a printed shirt posing against the wall inside a Bangalore metro train coach" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="2322" src="/assets/img/travel/bang.jpg" alt="Young man in sunglasses and a printed shirt posing against the wall inside a Bangalore metro train coach" />
       <div className="gallery-caption">Bangalore - Garden City</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/bhavani_islands.jpg" alt="Young man standing on the spiral staircase of a raised wooden tree house among trees at Bhavani Island" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1197" height="1600" src="/assets/img/travel/bhavani_islands.jpg" alt="Young man standing on the spiral staircase of a raised wooden tree house among trees at Bhavani Island" />
       <div className="gallery-caption">Bhavani Islands - River Beauty</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/bza.jpg" alt="Young man in a lilac polo shirt sipping tea from a glass at a roadside tea stall at night in Vijayawada" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="891" height="1172" src="/assets/img/travel/bza.jpg" alt="Young man in a lilac polo shirt sipping tea from a glass at a roadside tea stall at night in Vijayawada" />
       <div className="gallery-caption">Vijayawada - City View</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/charminar.jpg" alt="Young man standing in a busy square in front of the Charminar in Hyderabad, with scaffolding on one minaret" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1000" height="1326" src="/assets/img/travel/charminar.jpg" alt="Young man standing in a busy square in front of the Charminar in Hyderabad, with scaffolding on one minaret" />
       <div className="gallery-caption">Charminar - Hyderabad Icon</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/chidambaram.jpg" alt="Young man standing barefoot on the stone-paved courtyard of the Chidambaram temple, with carved stone walls behind" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1197" height="1600" src="/assets/img/travel/chidambaram.jpg" alt="Young man standing barefoot on the stone-paved courtyard of the Chidambaram temple, with carved stone walls behind" />
       <div className="gallery-caption">Chidambaram Temple - Ancient Architecture</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/cmr_hyd.jpg" alt="Young man with a backpack standing in front of the entrance arch of CMR Institute of Medical Sciences and CMR Hospital, Hyderabad" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1000" height="1336" src="/assets/img/travel/cmr_hyd.jpg" alt="Young man with a backpack standing in front of the entrance arch of CMR Institute of Medical Sciences and CMR Hospital, Hyderabad" />
       <div className="gallery-caption">CMR Hyderabad - Campus View</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/guitar.jpg" alt="Young man playing an acoustic guitar while leaning against a classroom whiteboard" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="899" height="1599" src="/assets/img/travel/guitar.jpg" alt="Young man playing an acoustic guitar while leaning against a classroom whiteboard" />
       <div className="gallery-caption">Guitar Performance - Musical Journey</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/hyd_army_unit.jpg" alt="Young man in a striped shirt with a backpack on his shoulder, standing beside a sports court on the grounds of an army unit in Hyderabad" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1000" height="1000" src="/assets/img/travel/hyd_army_unit.jpg" alt="Young man in a striped shirt with a backpack on his shoulder, standing beside a sports court on the grounds of an army unit in Hyderabad" />
       <div className="gallery-caption">Hyderabad Army Unit - Military Visit</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/hyder_army_unit.jpg" alt="Full-length photo of a young man with a backpack near a volleyball court on the grounds of an army unit in Hyderabad" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="900" height="1600" src="/assets/img/travel/hyder_army_unit.jpg" alt="Full-length photo of a young man with a backpack near a volleyball court on the grounds of an army unit in Hyderabad" />
       <div className="gallery-caption">Hyderabad Army Unit - Training Ground</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/iisc_2.jpg" alt="Young man sitting on a stone railing in front of the clock tower of the main building at IISc Bangalore" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="2844" src="/assets/img/travel/iisc_2.jpg" alt="Young man sitting on a stone railing in front of the clock tower of the main building at IISc Bangalore" />
       <div className="gallery-caption">IISc Bangalore - Premier Institute</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/iitkgp.jpg" alt="Two participants beside the Intel AI Hackathon Grand Finale banner at IEEE INDICON 2024, IIT Kharagpur" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="720" height="960" src="/assets/img/travel/iitkgp.jpg" alt="Two participants beside the Intel AI Hackathon Grand Finale banner at IEEE INDICON 2024, IIT Kharagpur" />
       <div className="gallery-caption">IIT Kharagpur - Campus Visit</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/intel_ai_hackathon.jpg" alt="Five people with event lanyards in front of IEEE INDICON 2024 and Intel AI Hackathon banners at IIT Kharagpur" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1280" height="576" src="/assets/img/travel/intel_ai_hackathon.jpg" alt="Five people with event lanyards in front of IEEE INDICON 2024 and Intel AI Hackathon banners at IIT Kharagpur" />
       <div className="gallery-caption">Intel AI Hackathon - Competition</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/kali_mata.jpg" alt="Young man standing barefoot in a busy lane of shops selling offerings near the Kali temple, under a 'Ma Durga Bhander' sign" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1197" height="1600" src="/assets/img/travel/kali_mata.jpg" alt="Young man standing barefoot in a busy lane of shops selling offerings near the Kali temple, under a 'Ma Durga Bhander' sign" />
       <div className="gallery-caption">Kali Mata Temple - Spiritual Visit</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/kharagpur.jpg" alt="Young man sitting on a yellow bench in a misty lane of shops at night in Kharagpur" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1197" height="1600" src="/assets/img/travel/kharagpur.jpg" alt="Young man sitting on a yellow bench in a misty lane of shops at night in Kharagpur" />
       <div className="gallery-caption">Kharagpur - City Exploration</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/krishna_dam.jpg" alt="Young man leaning on a railing beside wide river water with hills and a city skyline behind, at the Krishna river" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="900" height="1317" src="/assets/img/travel/krishna_dam.jpg" alt="Young man leaning on a railing beside wide river water with hills and a city skyline behind, at the Krishna river" />
       <div className="gallery-caption">Krishna Dam - Engineering Marvel</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/meet_with_gc_indian_army.jpg" alt="Group photo outside a university building: students seated in front, with army officers, NCC cadets in uniform and staff standing behind" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="720" src="/assets/img/travel/meet_with_gc_indian_army.jpg" alt="Group photo outside a university building: students seated in front, with army officers, NCC cadets in uniform and staff standing behind" />
       <div className="gallery-caption">Meeting with GC Indian Army - Military Interaction</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/orissa.jpg" alt="Young man smiling on a railway platform in front of a red train coach during a trip to Odisha" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="900" height="1600" src="/assets/img/travel/orissa.jpg" alt="Young man smiling on a railway platform in front of a red train coach during a trip to Odisha" />
       <div className="gallery-caption">Odisha - State Visit</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/rajamundry.jpg" alt="Long steel railway bridge on stone piers crossing the Godavari river at Rajahmundry under dark clouds, with people bathing in the river" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="1200" src="/assets/img/travel/rajamundry.jpg" alt="Long steel railway bridge on stone piers crossing the Godavari river at Rajahmundry under dark clouds, with people bathing in the river" />
       <div className="gallery-caption">Rajahmundry - Cultural Heritage</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/sklm_aitam.jpg" alt="Large group of students posing on the steps of Aditya Institute of Technology and Management (AITAM), Srikakulam" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1599" height="1600" src="/assets/img/travel/sklm_aitam.jpg" alt="Large group of students posing on the steps of Aditya Institute of Technology and Management (AITAM), Srikakulam" />
       <div className="gallery-caption">SKLM AITAM - Institution Visit</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/srisailam_dam.jpg" alt="Young man in an orange life jacket on a boat ride across the Srisailam reservoir, with green hills along the shore" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="900" height="1600" src="/assets/img/travel/srisailam_dam.jpg" alt="Young man in an orange life jacket on a boat ride across the Srisailam reservoir, with green hills along the shore" />
       <div className="gallery-caption">Srisailam Dam - Hydroelectric Project</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/thala_for_reason.jpg" alt="Young man with a backpack smiling on platform 8 of a railway station on a misty morning, a goods train beside the platform" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="720" height="1280" src="/assets/img/travel/thala_for_reason.jpg" alt="Young man with a backpack smiling on platform 8 of a railway station on a misty morning, a goods train beside the platform" />
       <div className="gallery-caption">Thala for Reason - Event Participation</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/thanjavur.jpg" alt="Carved stone gopuram gateway at the Brihadeeswarar Temple in Thanjavur at dusk, with visitors walking through the arch" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1197" height="1600" src="/assets/img/travel/thanjavur.jpg" alt="Carved stone gopuram gateway at the Brihadeeswarar Temple in Thanjavur at dusk, with visitors walking through the arch" />
       <div className="gallery-caption">Thanjavur - Historical City</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/trad.jpg" alt="Young man in a black shirt and a traditional white dhoti with a gold border, standing under a blue covered walkway" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="2134" src="/assets/img/travel/trad.jpg" alt="Young man in a black shirt and a traditional white dhoti with a gold border, standing under a blue covered walkway" />
       <div className="gallery-caption">Traditional Event - Cultural Celebration</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/vicotira_mahal.jpg" alt="Young man standing in the gardens in front of the white marble Victoria Memorial in Kolkata" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1599" height="1599" src="/assets/img/travel/vicotira_mahal.jpg" alt="Young man standing in the gardens in front of the white marble Victoria Memorial in Kolkata" />
       <div className="gallery-caption">Victoria Mahal - Palace Architecture</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/viza.jpg" alt="Young man in a blue shirt sitting on dark rocks by the sea as waves break behind him in Visakhapatnam" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1600" height="1644" src="/assets/img/travel/viza.jpg" alt="Young man in a blue shirt sitting on dark rocks by the sea as waves break behind him in Visakhapatnam" />
       <div className="gallery-caption">Vizag - Port City</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/vizag_beach.jpg" alt="Young man standing on a promenade above a crowded sandy beach and blue sea at Visakhapatnam" />
+      <img loading="lazy" decoding="async" className="gallery-img" width="1197" height="1600" src="/assets/img/travel/vizag_beach.jpg" alt="Young man standing on a promenade above a crowded sandy beach and blue sea at Visakhapatnam" />
       <div className="gallery-caption">Vizag Beach - Coastal Beauty</div>
     </div>
   </div>

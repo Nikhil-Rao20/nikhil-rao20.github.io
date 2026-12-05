@@ -226,7 +226,7 @@ function PubList({ pubs }: { pubs: Pub[] }) {
       {pubs.map((p) => (
         <li className="res-pub" key={p.title}>
           <div className="res-thumb">
-            <img loading="lazy" decoding="async" src={IMG + p.img} alt={p.alt} />
+            <img loading="lazy" decoding="async" width="320" height="236" src={IMG + p.img} alt={p.alt} />
           </div>
           <div className="res-body">
             <p className="res-venue">{p.venue}</p>
