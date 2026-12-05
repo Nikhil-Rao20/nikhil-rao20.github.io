@@ -105,7 +105,7 @@ export function Home() {
                 <li style={{ "marginBottom": "5px" }}><strong>[Mar 2026]</strong> Two papers accepted at the IEEE Guwahati Subsection Conference (GCON) Conference 2026 presenting at IIT Guwahati, India. (<a href="https://ieeexplore.ieee.org/document/11648858" target="_blank" rel="noopener">[Paper1: Uncertainty Quantification]</a>, <a href="https://ieeexplore.ieee.org/document/11648417" target="_blank" rel="noopener">[Paper2: Multiphase MRI Segmentation]</a>)</li>
 
                 <li style={{ "marginBottom": "5px" }}>
-                  <strong>[Feb 2026]</strong> 5th place of 68 teams at the <a href="https://cxr-lt.github.io/CXR-LT-2026/#:~:text=5,0.0945" target="_blank" rel="noopener">CXR-LT 2026 Challenge</a> on Long-Tailed Chest X-ray Classification Benchmark at ISBI 2026.
+                  <strong>[Feb 2026]</strong> 5th place of 68 teams at the <a href="https://www.sciencedirect.com/science/article/pii/S1361841526004093" target="_blank" rel="noopener">CXR-LT 2026 Challenge</a> on Long-Tailed Chest X-ray Classification Benchmark at ISBI 2026.
                 </li>
 
                 <li style={{ "marginBottom": "5px" }}>

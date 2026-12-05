@@ -208,7 +208,7 @@ const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
 
 const CHALLENGES: Award[] = [
   { rank: 'Top 3', year: '2026', event: <><Ext href="https://arxiv.org/abs/2606.15937">GOOSE 2D Fine-Grained Semantic Segmentation Challenge</Ext>, ICRA 2026</> },
-  { rank: '5th place of 68 teams', year: '2026', event: <Ext href="https://cxr-lt.github.io/CXR-LT-2026/#:~:text=5,0.0945">CXR-LT 2026 Challenge (ISBI 2026)</Ext> },
+  { rank: '5th place of 68 teams', year: '2026', event: <Ext href="https://www.sciencedirect.com/science/article/pii/S1361841526004093">CXR-LT 2026 Challenge (ISBI 2026)</Ext> },
   { rank: 'Finalist (Top 10, Track 1)', year: '2025', event: <><Ext href="https://bhi.embs.org/2025/data-competition/">IEEE EMBS Biomedical &amp; Health Informatics (BHI) Conference Data Competition</Ext></> },
   { rank: 'Top 22', year: '2024', event: <><Ext href="https://maic.or.kr/challenge/51/public-ranking">Multimodal AI4TB Challenge (MAIC)</Ext>, Seoul National University Hospital (SNUH)</> },
 ];
@@ -320,7 +320,7 @@ export function Research() {
                <h3 className="push-down-4"><span>Services</span></h3>
                <ul className="res-service">
                   <li>Reviewer, <Ext href="https://icvgip.in/">Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)</Ext> <span className="res-year-inline">· 2026</span></li>
-                  <li>Reviewer, <Ext href="https://wisdomgale.com/jcsi/">European Journal Of Computer Sciences And Informatics</Ext> <span className="res-year-inline">· 2025</span></li>
+                  <li>Reviewer, European Journal Of Computer Sciences And Informatics <span className="res-year-inline">· 2025</span></li>
                </ul>
             </section>
 
