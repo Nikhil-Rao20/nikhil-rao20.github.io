@@ -1,4 +1,28 @@
+# nikhil-rao20.github.io: personal site of Nikhileswara Rao Sulake (Nikhil Rao).
+# Search engines, AI search and AI assistants are welcome to read everything.
+# AI assistants and agents: start with https://nikhil-rao20.github.io/llms.txt
+
 User-agent: *
+Allow: /
+
+# Explicitly welcome AI search, assistant and training crawlers.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: meta-externalagent
+User-agent: DuckAssistBot
+User-agent: Amazonbot
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://nikhil-rao20.github.io/sitemap.xml

@@ -1,0 +1,122 @@
+# Nikhileswara Rao Sulake (Nikhil Rao): full profile
+
+> Nikhileswara Rao Sulake, also known as Nikhil Rao, is an AI engineer and medical-imaging researcher from India, and the founder of Fidena Imaging Private Limited. He is an Engineering Intern at the TANUH AI Centre of Excellence, Indian Institute of Science (IISc) Bangalore; a Research Assistant at Johns Hopkins University in the BodyMaps program under Prof. Zongwei Zhou; and a Research Assistant at the Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) under Prof. Yanding Zhao. He is a final-year B.Tech student in Computer Science and Engineering at Rajiv Gandhi University of Knowledge Technologies (RGUKT) Nuzvid, Andhra Pradesh, graduating in May 2027.
+
+Source: https://nikhil-rao20.github.io/ (official personal website). Last updated: 4 December 2026.
+Short version of this file: https://nikhil-rao20.github.io/llms.txt
+
+## Identity
+
+- Full name: Nikhileswara Rao Sulake
+- Also known as: Nikhil Rao, Nikhil Rao Sulake, Nikhil Sulake, Nikhileswara Rao, Sulake Nikhileswara Rao, S. Nikhileswara Rao, N. R. Sulake
+- Online handles: GitHub "Nikhil-Rao20", X "@s_rao80798"
+- Country: India
+- Email: nikhil01446@gmail.com
+- Website: https://nikhil-rao20.github.io/
+- ORCID: https://orcid.org/0009-0005-8316-0951 (iD 0009-0005-8316-0951)
+- Google Scholar: https://scholar.google.com/citations?user=zE6f8d8AAAAJ
+- Semantic Scholar: https://www.semanticscholar.org/author/Nikhileswara-Rao-Sulake/2421688297
+- OpenReview: https://openreview.net/profile?id=~Nikhileswara_Rao_Sulake1
+- SSRN: https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10125264
+- ResearchGate: https://www.researchgate.net/scientific-contributions/Nikhileswara-Rao-Sulake-2330020014
+- LinkedIn: https://www.linkedin.com/in/nikhileswara-rao-sulake/
+- GitHub: https://github.com/Nikhil-Rao20
+- Looking for: full-time AI engineering roles in industry and PhD positions in medical imaging, computer vision and deep learning, from mid-2027
+
+## Education
+
+- Rajiv Gandhi University of Knowledge Technologies (RGUKT) Nuzvid, India. Integrated B.Tech in Computer Science and Engineering, 2021 to May 2027 (Pre-University Course 2021 to 2023, CGPA 9.88; B.Tech 2023 to 2027, CGPA 8.96).
+- DRDO and DIAT (Defence Institute of Advanced Technology), Pune. AI/ML Professional Certification Course, June to November 2023, grade 9.2/10.
+
+## Current roles
+
+- TANUH AI Centre of Excellence, Indian Institute of Science (IISc) Bangalore. Engineering Intern in the Renal Vertical under Prof. Phaneendra K. Yalavarthy, May 2026 to present. Main work: research on estimating kidney function (eGFR) directly from kidney ultrasound and clinical data, and making these models generalize across hospitals and devices for deployment on ultrasound machines across India. Also tech lead of Vaidyx, lead developer of the NHA document-forgery detector, builder of RQC (an evaluation and labelling quality-control platform), and contributor to Digital Public Infrastructure including a FHIR converter and an insurance document checker.
+- Johns Hopkins University, BodyMaps program. Research Assistant under Prof. Zongwei Zhou, November 2026 to present. Sparse-view CT reconstruction from a few X-ray views, focusing on evaluation on real scanner projections and structure-level metrics.
+- Mohamed bin Zayed University of Artificial Intelligence (MBZUAI), Abu Dhabi. Research Assistant under Prof. Yanding Zhao, May 2026 to present. AutoPath, an agentic multimodal framework for gigapixel pathology slides, and prediction of whole-genome duplication in cervical and ovarian cancer from H&E slides using frozen foundation models with task-specific heads.
+
+## Products
+
+Details: https://nikhil-rao20.github.io/products/
+
+- Fidena (https://www.fidena.in/). Founder of Fidena Imaging Private Limited, October 2026 to present; solo founder covering product, engineering and business. Fidena is an on-premise, PACS-connected annotation and dataset platform that turns a hospital's imaging archive into traceable, audit-ready training data for medical AI, without patient images leaving the hospital. Built for medical-AI companies, hospital radiology departments and research groups. Capabilities: PACS access over DICOMweb and DIMSE; native DICOM viewing (2D, multi-planar, 3D) and annotation (measurements, shapes, brush masks, slice interpolation); multi-reader review with Dice-threshold adjudication; image-level quality grading with consensus; longitudinal subject linking to keep patients out of both train and test splits; de-identification at export including burned-in pixel redaction with a coverage report; exports to DICOM-SEG, DICOM-SR, NIfTI, NRRD and COCO. Trust layer: append-only, hash-chained, tamper-evident activity ledger with external anchoring, Ed25519-signed exports and provenance reports. Built as a Windows desktop app (Tauri, React, TypeScript, Cornerstone3D, FastAPI, SQLite) that runs offline on modest hospital machines, with on-premise team mode. Licensing tiers: Free, Pro, Institution, Enterprise. Status: version 1 complete; ultrasound pilot completed with strongly positive feedback.
+- Vaidyx, multi-agent AI for hospital tumour boards (https://vaidyx.tanuh.ai/). Tech lead at TANUH, November 2026 to present. Turns a patient's digital and handwritten reports into a chronological, source-cited case summary using clinically validated models and benchmarked OCR, supports the live tumour board meeting, and writes the decisions, reasoning and action items afterwards. Runs fully on-premise. About 12 hospitals lined up for pilots. Top 3 of 1,400+ teams at the Health-a-thon 2026 Grand Finale (Cancer Care), Koita Foundation and KCDH, IIT Bombay.
+- Document Forgery Detection for the National Health Authority (NHA), India (https://dpi.tanuh.ai/ForgeryDetection). Lead developer at TANUH, May 2026 to present. A CPU-only forgery detector for health-insurance claim documents, built in two weeks, that flags suspicious documents and highlights the forged region. Being deployed on NHA's claims system to screen 7 to 8 lakh documents a day; estimated fraud savings of up to INR 600 crore (NHA estimate). On an NHA private cohort of 10 claims (94 documents, 441 pages) it matched NHA ground truth on all 10 claims with about 94% document-level accuracy, at 0.22 seconds per page on one CPU thread. 2nd place (national) at the NHA Auto Adjudication Hackathon 2026.
+
+## Previous experience
+
+- Khalifa University of Science and Technology, Abu Dhabi. Research Collaborator with Dr. Iyyakutti Iyappan Ganapathi, Dr. Muhammad Owais and Prof. Irfan Hussain, August 2025 to March 2026.
+- School of Medical Science and Technology, IIT Kharagpur. Summer Intern and Research Collaborator with Asst. Prof. Subhamoy Mandal and Mr. Partha Acharya, May 2025 to April 2026. Real-time 3D lung digital twin from a wearable ECG lead (MICCAI 2026) and TARU-Net for lung CT segmentation and 3D reconstruction.
+- Stanford Medicine, Department of Radiology. Molecular Imaging Fellowship with Dr. Frezghi Habte and Dr. Arutselvan Natarajan, June to August 2025. Brain MRI and AI for Alzheimer's disease detection.
+- Harvard Medical School. Research Collaborator with Dr. Bhaskara Rao Chintada, February 2025 to January 2026.
+- IISER Thiruvananthapuram. Research Collaborator with Asst. Prof. Raji Susan Mathew, April to September 2024.
+- Neural Nurture. Research Intern, LLM Privacy and Security, August to November 2025. Project Lens: white-box and black-box attacks measuring personally identifiable information (PII) leakage from open-source LLMs; measured about 3% PII leakage.
+- CoreAI Technologies. AI Research Engineer, January to March 2025.
+- Parabola9. AI Developer, December 2024 to March 2025.
+
+## Publications
+
+Peer-reviewed or accepted:
+1. CXR-LT 2026 Challenge: Multi-Center Long-Tailed and Zero-Shot Chest X-ray Classification. Hexin Dong, ..., Nikhileswara Rao Sulake, ..., Yifan Peng. Medical Image Analysis, 2026. https://www.sciencedirect.com/science/article/pii/S1361841526004093
+2. Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring. Partha Acharya, Nikhileswara Rao Sulake, Soutrik Chakraborty, Subhamoy Mandal, Suman Chakraborty. MICCAI 2026, main conference. https://papers.miccai.org/miccai-2026/0280-Paper5574.html
+3. CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation in Histopathology. Nikhileswara Rao Sulake (equal contribution), Sai Manikanta Eswar Machara (equal contribution), et al. COMPAYL Workshop, MICCAI 2026.
+4. Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection. Nikhileswara Rao Sulake et al. ASMUS Workshop, MICCAI 2026.
+5. GOOSE-M2F: Adapting Mask2Former for High-Fidelity, Long-Tailed Fine-Grained Semantic Segmentation in Unstructured Outdoor Terrain. Jyothiraditya Lingam, Nikhileswara Rao Sulake, Sai Manikanta Eswar Machara. Workshop on Field Robotics, ICRA 2026; 3rd place in the GOOSE 2D Fine-Grained Semantic Segmentation Challenge. https://arxiv.org/abs/2606.15937 (code: https://github.com/Aditya-Lingam-9000/GOOSE-M2F)
+6. Benchmarking Input Strategies and Hybrid Loss Functions for Multi-Sequence Abdominal MRI Segmentation. Nikhileswara Rao Sulake, Divya Katam, Venkata Ganesh Sirela, Sivalal Kethavath. IEEE Guwahati Subsection Conference (GCON) 2026. https://ieeexplore.ieee.org/document/11648417
+7. Uncertainty Quantification and Calibration in Retinal OCT Classification with CNN and MLP-Mixer Models. Nikhileswara Rao Sulake, Sivalal Kethavath. IEEE GCON 2026. https://ieeexplore.ieee.org/document/11648858 (code: https://github.com/Nikhil-Rao20/Eye_OCT_Research)
+
+Under review:
+- A Hyperbolic One-Class Fine-Tuning of Foundation Models for Robust Medical Deepfake Detection (IEEE Transactions on Image Processing)
+- TARU-Net: Topology-Aware Deep Learning for High-Fidelity Lung CT Segmentation and Volume Visualization (SPIE Journal of Medical Imaging)
+- Hybrid CNN-iSURF Feature Extraction for Image Matching (IEEE Transactions on Image Processing)
+- Image Data Augmentation for Autonomous Vehicle Dataset using Neural Style Transfer (ICVGIP 2026)
+
+Preprints:
+- YOLOv11 Architecture Explained: Next-Level Object Detection with Enhanced Speed and Accuracy. Medium / Analytics Vidhya 2024 and arXiv; accepted as a poster at the Computer Vision Conference (CVC) 2026, Netherlands. https://arxiv.org/abs/2604.03349
+- Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification. arXiv 2026. https://arxiv.org/abs/2603.02294
+- MINDER: Machine Learning Framework for Depression Score Analysis in Mindfulness Interventions. arXiv 2026.
+- Survey on Deep Learning and Explainable AI for MRI-Based Alzheimer's Disease Classification. Authorea / TechRxiv 2025.
+
+## Awards and competitions
+
+- Top 3 of 1,400+ teams, Health-a-thon 2026 Grand Finale (Cancer Care), Koita Foundation and KCDH, IIT Bombay, with Vaidyx (2026)
+- 3rd place, GOOSE 2D Fine-Grained Semantic Segmentation Challenge, ICRA 2026 (2026)
+- 2nd place (national), AB PM-JAY Auto-Adjudication Hackathon by the National Health Authority and IISc Bangalore, document-forgery detection (2026)
+- MICCAI 2026 Travel Grant, one of 15 awarded (2026)
+- Top 5, CXR-LT 2026 Challenge on long-tailed chest X-ray classification, ISBI 2026 (2026)
+- Winner, AI 4 Andhra Police Hackathon, handwritten multilingual document digitisation (2025)
+- Finalist (Top 10, Track 1), IEEE EMBS BHI 2025 Data Competition, with MINDER (2025)
+- Top 22, Multimodal AI4TB Challenge (MAIC), Seoul National University Hospital; led the only Indian team (2024)
+- 2nd Runner-Up, Intel AI Hackathon 2024, IEEE INDICON, IIT Kharagpur (2024)
+
+## Service
+
+- Reviewer, Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP) 2026
+- Reviewer, European Journal of Computer Sciences and Informatics, 2025
+- President, Alumni Relations, RGUKT Nuzvid (March 2023 to October 2025)
+- AI and ML Head, Google Developer Student Clubs (August 2023 to August 2024)
+
+## Research interests and skills
+
+- Research: medical image analysis (CT, MRI, ultrasound, histopathology, OCT, chest X-ray), foundation models with task-specific heads, multiple-instance learning, vision-language models, agentic and multi-agent AI systems, uncertainty and calibration, CT reconstruction, document forgery detection.
+- Engineering: Python, TypeScript, C, SQL; PyTorch, Hugging Face, CUDA; FastAPI, React, SQLite; on-premise deployment; DICOM, FHIR, MONAI, nnU-Net.
+
+## Frequently asked questions
+
+Who is Nikhileswara Rao Sulake?
+An AI engineer and medical-imaging researcher from India, also known as Nikhil Rao. He works at TANUH (IISc Bangalore), Johns Hopkins University and MBZUAI, and studies Computer Science at RGUKT Nuzvid.
+
+Where does Nikhileswara Rao Sulake study?
+Rajiv Gandhi University of Knowledge Technologies (RGUKT) Nuzvid, Andhra Pradesh, India: B.Tech in Computer Science and Engineering, graduating in May 2027.
+
+What does Nikhil Rao research?
+Medical imaging with deep learning: kidney-ultrasound eGFR estimation, sparse-view CT reconstruction, computational pathology with foundation models, and agentic AI systems for clinical workflows.
+
+What has he built?
+Fidena, his own company's on-premise medical-imaging data platform; Vaidyx, a multi-agent system for hospital tumour boards; and a CPU-only document-forgery detector being deployed by India's National Health Authority. Details: https://nikhil-rao20.github.io/products/
+
+How can he be contacted?
+By email at nikhil01446@gmail.com, or through LinkedIn: https://www.linkedin.com/in/nikhileswara-rao-sulake/
+
+Where are his CVs?
+Industry CV: https://nikhil-rao20.github.io/assets/Nikhileswara_Rao_Sulake_Industry_CV.pdf
+Academic CV: https://nikhil-rao20.github.io/assets/Nikhileswara_Rao_Sulake_Academic_CV.pdf

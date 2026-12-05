@@ -33,9 +33,9 @@ export function PrevProjects() {
     </div>
 
     <div className="project-card" data-category="research">
-      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/yolobackbone.png" alt="Causality Analysis" />
+      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/yolobackbone.png" alt="Backbones of YOLO: comparison of CNN, Transformer and Mamba backbones" />
       <div className="project-title">Backbones of YOLO</div>
-      <div className="project-summary">omparative Analysisenhanced yolov8 with CNN, Transformer and Mamba based Backbones
+      <div className="project-summary">Comparative analysis of enhanced YOLOv8 with CNN, Transformer and Mamba-based backbones
         </div>
     </div>
 
@@ -59,19 +59,19 @@ export function PrevProjects() {
     
 
     <div className="project-card" data-category="development">
-      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/cardiolens.gif" alt="CardioLens" />
+      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/cardiolens.gif" alt="CardioLens automated cardiac analysis demo" />
       <div className="project-title">CardioLens</div>
-      <div className="project-summary">AI-powered cardiovascular disease detection using retinal fundus images and deep learning.</div>
+      <div className="project-summary">Left-ventricle segmentation and ejection-fraction (LVEF) estimation from echocardiography.</div>
     </div>
 
     <div className="project-card" data-category="development">
-      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/staws.gif" alt="CardioLens" />
+      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/staws.gif" alt="STAWS AI traffic monitoring demo" />
       <div className="project-title">STAWS</div>
       <div className="project-summary">Traffic AI Powered</div>
     </div>
 
     <div className="project-card" data-category="development">
-      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/swetcha.gif" alt="CardioLens" />
+      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/swetcha.gif" alt="SWETCHA project demo" />
       <div className="project-title">SWETCHA</div>
       <div className="project-summary">NCC</div>
     </div>
@@ -83,7 +83,7 @@ export function PrevProjects() {
     </div>
 
     <div className="project-card" data-category="development">
-      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/zoya-working.JPG" alt="CardioLens" />
+      <img loading="lazy" decoding="async" className="project-thumb" src="/assets/img/projects/zoya-working.JPG" alt="ZOYA AI humanoid student counsellor robot" />
       <div className="project-title">ZOYA</div>
       <div className="project-summary">Talking Robot</div>
     </div>

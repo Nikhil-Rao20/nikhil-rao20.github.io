@@ -5,6 +5,8 @@ var NUM_INTERP_FRAMES = 240;
 
 var interp_images = [];
 function preloadInterpolationImages() {
+  // Template demo: only runs on pages that actually have the interpolation slider.
+  if (!document.getElementById("interpolation-slider")) return;
   for (var i = 0; i < NUM_INTERP_FRAMES; i++) {
     var path = INTERP_BASE + '/' + String(i).padStart(6, '0') + '.jpg';
     interp_images[i] = new Image();
@@ -13,6 +15,7 @@ function preloadInterpolationImages() {
 }
 
 function setInterpolationImage(i) {
+  if (!document.getElementById("interpolation-image-wrapper")) return;
   var image = interp_images[i];
   image.ondragstart = function() { return false; };
   image.oncontextmenu = function() { return false; };

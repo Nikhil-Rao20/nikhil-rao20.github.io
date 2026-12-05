@@ -39,10 +39,10 @@ export function Experiences() {
           <p className="duration">May 2026 - Present</p>
         </div>
 
-        {/*  TANUH, IISc Banglore  */}
+        {/*  TANUH, IISc Bangalore  */}
         <div className="experience-item">
           <div className="institution-logo">
-            <img loading="lazy" decoding="async" className="logo-lg" src="/assets/img/company/tanuh_logo.png" alt="TANUH, IISc Banglore" />
+            <img loading="lazy" decoding="async" className="logo-lg" src="/assets/img/company/tanuh_logo.png" alt="TANUH, IISc Bangalore" />
           </div>
           <h3 className="institution-name">TANUH AI CoE, IISc Bangalore</h3>
           <p className="role-label">Engineering Intern</p>

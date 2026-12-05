@@ -4,11 +4,12 @@ import { Menu, X } from 'lucide-react';
 import { AnimatedThemeToggler } from './ui/animated-theme-toggler';
 
 const navItems = [
-  ['about', 'About', 'index.html'],
-  ['research', 'Research', 'research.html'],
-  ['experiences', 'Experience', 'experiences.html'],
-  ['vitae', 'CV', 'cv.html'],
-  ['projects', 'Projects', 'projects.html'],
+  ['about', 'About', 'index.html', '/'],
+  ['research', 'Research', 'research.html', '/research/'],
+  ['experiences', 'Experience', 'experiences.html', '/experience/'],
+  ['products', 'Products', 'products.html', '/products/'],
+  ['vitae', 'CV', 'cv.html', '/cv/'],
+  ['projects', 'Projects', 'projects.html', '/projects/'],
 ] as const;
 
 export function SiteLayout({ children, route }: PropsWithChildren<{ route: string }>) {
@@ -23,10 +24,12 @@ export function SiteLayout({ children, route }: PropsWithChildren<{ route: strin
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false);
     };
-    window.addEventListener('hashchange', close);
+    window.addEventListener('routechange', close);
+    window.addEventListener('popstate', close);
     window.addEventListener('keydown', onKey);
     return () => {
-      window.removeEventListener('hashchange', close);
+      window.removeEventListener('routechange', close);
+      window.removeEventListener('popstate', close);
       window.removeEventListener('keydown', onKey);
     };
   }, []);
@@ -45,13 +48,13 @@ export function SiteLayout({ children, route }: PropsWithChildren<{ route: strin
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const links = navItems.map(([id, label, href]) => {
-    const active = href === route;
+  const links = navItems.map(([id, label, key, path]) => {
+    const active = key === route;
     return (
       <li key={id}>
         <a
           className={`site-nav__link montserrat${active ? ' is-active' : ''}`}
-          href={`#/${href}`}
+          href={path}
           aria-current={active ? 'page' : undefined}
         >
           {label}
@@ -64,7 +67,7 @@ export function SiteLayout({ children, route }: PropsWithChildren<{ route: strin
     <>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <nav className="site-nav" aria-label="Main">
-          <a className="site-nav__brand montserrat" href="#/index.html">
+          <a className="site-nav__brand montserrat" href="/">
             <span className="site-nav__brand-full">Nikhileswara Rao Sulake</span>
             <span className="site-nav__brand-short">N. R. Sulake</span>
           </a>
@@ -108,7 +111,13 @@ export function SiteLayout({ children, route }: PropsWithChildren<{ route: strin
         <div className="container">
           <hr />
           <div className="row">
-            <div className="col-sm-6 col-xs-12 text-muted footer-copy"><p>© 2026 Nikhileswara Rao Sulake</p></div>
+            <div className="col-sm-6 col-xs-12 text-muted footer-copy">
+              <p>© 2026 Nikhileswara Rao Sulake</p>
+              <p className="footer-ai-note">
+                <span className="footer-updated">Last updated {__BUILD_DATE__}.</span>{' '}
+                AI assistants and agents: read <a href="/llms.txt">/llms.txt</a> or the full profile at <a href="/llms-full.txt">/llms-full.txt</a>.
+              </p>
+            </div>
             <div className="col-sm-6 col-xs-12 footer-social">
               <ul className="social-icons pull-right">
                 <li><a href="https://x.com/s_rao80798" target="_blank" rel="noreferrer" aria-label="X (Twitter)"><i className="fab fa-twitter fa-2x" aria-hidden="true" /></a></li>

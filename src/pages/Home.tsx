@@ -13,7 +13,7 @@ export function Home() {
 
         <div className="row">
           <div className="col-sm-4">
-            <img className="center-block img img-responsive img-thumbnail" src="/assets/img/gallery/Nikhil Rao.png" alt="Image of Nikhil" />
+            <img className="center-block img img-responsive img-thumbnail" src="/assets/img/gallery/Nikhil Rao.png" alt="Nikhileswara Rao Sulake (Nikhil Rao)" />
 
             <p id="title">AI Engineer &amp; Researcher<br />
               <span id="program">Final-year B.Tech, Computer Science and Engineering</span>
@@ -53,16 +53,17 @@ export function Home() {
                 </tr>
                 <tr>
                   <td><i className="fas fa-file-pdf"></i></td>
-                  <td><a href="#/cv.html">CV</a></td>
+                  <td><a href="/cv/">CV</a></td>
                 </tr>
               </tbody>
             </table>
 
           </div>
           <div className="col-sm-8">
+            <h1 className="home-name montserrat">Nikhileswara Rao Sulake <span className="home-name__alias">(Nikhil Rao)</span></h1>
             <p>
 
-              Hello, I'm Nikhileswara Rao Sulake, a final-year B.Tech student in Computer Science and Engineering at <a href="https://rguktn.ac.in/" target="_blank" rel="noopener noreferrer">RGUKT (Rajiv Gandhi University of Knowledge Technologies)</a>, India. I build AI products and do research in deep learning, computer vision and medical imaging. I am currently an Engineering Intern at <a href="https://www.tanuh.ai/" target="_blank" rel="noopener noreferrer">TANUH AI CoE</a>, <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener noreferrer">IISc Bangalore</a> under the guidance of <a href="https://cds.iisc.ac.in/faculty/yalavarthy/">Prof. Phaneendra K. Yalavarthy</a> in the Renal Vertical. I am also a Research Assistant at <a href="https://www.jhu.edu/" target="_blank" rel="noopener noreferrer">Johns Hopkins University</a> in the BodyMaps program under the guidance of <a href="https://www.zongweiz.com/" target="_blank" rel="noopener noreferrer">Prof. Zongwei Zhou</a>, and at <a href="https://mbzuai.ac.ae/" target="_blank" rel="noopener noreferrer">MBZUAI</a>, Abu Dhabi under the guidance of <a href="https://mbzuai.ac.ae/academics/faculty-directory/yanding-zhao" target="_blank" rel="noopener noreferrer">Prof. Yanding Zhao</a>. Thank you for visiting my profile.<br /><br />
+              Hello, I'm a final-year undergraduate student in Computer Science and Engineering at <a href="https://rguktn.ac.in/" target="_blank" rel="noopener noreferrer">RGUKT (Rajiv Gandhi University of Knowledge Technologies)</a>, India. I build AI products and do research in deep learning, computer vision and medical imaging. I am currently an Engineering Intern at <a href="https://www.tanuh.ai/" target="_blank" rel="noopener noreferrer">TANUH AI CoE</a>, <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener noreferrer">IISc Bangalore</a> under the guidance of <a href="https://cds.iisc.ac.in/faculty/yalavarthy/">Prof. Phaneendra K. Yalavarthy</a> in the Renal Vertical. I am also a Research Assistant at <a href="https://www.jhu.edu/" target="_blank" rel="noopener noreferrer">Johns Hopkins University</a> in the BodyMaps program under the guidance of <a href="https://www.zongweiz.com/" target="_blank" rel="noopener noreferrer">Prof. Zongwei Zhou</a>, and at <a href="https://mbzuai.ac.ae/" target="_blank" rel="noopener noreferrer">MBZUAI</a>, Abu Dhabi under the guidance of <a href="https://mbzuai.ac.ae/academics/faculty-directory/yanding-zhao" target="_blank" rel="noopener noreferrer">Prof. Yanding Zhao</a>. Thank you for visiting my profile.<br /><br />
 
               I previously interned at <a href="https://med.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford Medicine</a> under the guidance of <a href="https://profiles.stanford.edu/arutselvan-natarajan" target="_blank" rel="noopener noreferrer">Dr. Arutselvan Natarajan</a> and{' '}
               <a href="https://profiles.stanford.edu/frezghi-habte" target="_blank" rel="noopener noreferrer">Dr. Frezghi Habte</a>, and at <a href="http://www.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">IIT Kharagpur</a> with <a href="https://www.linkedin.com/in/partha-acharya-b7664b11/" target="_blank" rel="noopener noreferrer">Mr. Partha Acharya</a> (<a href="https://www.linkedin.com/company/tata-consultancy-services/" target="_blank" rel="noopener noreferrer">TCS Research, India</a>) and <a href="https://scholar.google.com/citations?user=yUEeCY0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Subhamoy Mandal</a>.
@@ -86,7 +87,7 @@ export function Home() {
 
                 <li style={{ "marginBottom": "5px" }}><strong>[Aug 2026]</strong> <a href="https://miccai.org/conference-awards/miccai-registration-and-travel-grants/" target="_blank" rel="noopener">MICCAI 2026 Travel Grant</a> awarded, one of 15 awarded.</li>
 
-                <li style={{ "marginBottom": "5px" }}><strong>[Aug 2026]</strong> <a href="https://nikhil-rao20.github.io/cips-net/" target="_blank" rel="noopener">CIPS-Net</a> paper accepted at COMPAYL++ workshop at <a href="https://conferences.miccai.org/2026/en/" target="_blank" rel="noopener noreferrer">MICCAI 2026</a> conference. One year long experiments took a great turn into MICCAI.</li>
+                <li style={{ "marginBottom": "5px" }}><strong>[Aug 2026]</strong> <a href="https://nikhil-rao20.github.io/cips-net/" target="_blank" rel="noopener">CIPS-Net</a> paper accepted at COMPAYL workshop at <a href="https://conferences.miccai.org/2026/en/" target="_blank" rel="noopener noreferrer">MICCAI 2026</a> conference. One year long experiments took a great turn into MICCAI.</li>
 
                 <li style={{ "marginBottom": "5px" }}><strong>[July 2026]</strong> <a href="https://nikhil-rao20.github.io/ecg-free-echo/" target="_blank" rel="noopener">ECG-Free Echo</a> paper accepted at ASMUS workshop at <a href="https://conferences.miccai.org/2026/en/" target="_blank" rel="noopener noreferrer">MICCAI 2026</a> conference, from <a href="https://miccai.org/sig/sig-mus/" target="_blank" rel="noopener noreferrer">Special Interest Group - Medical UltraSound</a>.</li>
 
@@ -98,13 +99,13 @@ export function Home() {
                 <li style={{ "marginBottom": "5px" }}><strong>[May 2026]</strong> Joined as Engineering Intern in the Renal Vertical at <a href="https://www.tanuh.ai/" target="_blank" rel="noopener noreferrer">TANUH AI CoE</a>, <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener noreferrer">IISc Bangalore</a> under the guidance of <a href="https://cds.iisc.ac.in/faculty/yalavarthy/">Prof. Phaneendra K. Yalavarthy</a>. Going to work on awesome kidney ultrasound projects, including eGFR estimation from US images and KFRE recalibration for the Indian population with patient-specific care.</li>
 
 
-                <li style={{ "marginBottom": "5px" }}><strong>[May 2026]</strong> We placed <a href="https://nha.gov.in/hackathon#:~:text=Nikhileswara%20Rao%20Sulake" target="_blank" rel="noopener">Top 2</a> at the <a href="https://nha.gov.in/hackathon" target="_blank" rel="noopener">AB PM-JAY Auto-Adjudication Hackathon</a> 2026 conducted by NHA and IISc Banglore with IndiaAI for our solution on document forgery detection.</li>
+                <li style={{ "marginBottom": "5px" }}><strong>[May 2026]</strong> We placed <a href="https://nha.gov.in/hackathon#:~:text=Nikhileswara%20Rao%20Sulake" target="_blank" rel="noopener">Top 2</a> at the <a href="https://nha.gov.in/hackathon" target="_blank" rel="noopener">AB PM-JAY Auto-Adjudication Hackathon</a> 2026 conducted by NHA and IISc Bangalore with IndiaAI for our solution on document forgery detection.</li>
 
 
                 <li style={{ "marginBottom": "5px" }}><strong>[Mar 2026]</strong> Two papers accepted at the IEEE Guwahati Subsection Conference (GCON) Conference 2026 presenting at IIT Guwahati, India. (<a href="https://ieeexplore.ieee.org/document/11648858" target="_blank" rel="noopener">[Paper1: Uncertainty Quantification]</a>, <a href="https://ieeexplore.ieee.org/document/11648417" target="_blank" rel="noopener">[Paper2: Multiphase MRI Segmentation]</a>)</li>
 
                 <li style={{ "marginBottom": "5px" }}>
-                  <strong>[Feb 2026]</strong> Top 5 at <a href="https://cxr-lt.github.io/CXR-LT-2026/#:~:text=5,0.0945" target="_blank" rel="noopener">CXR-LT 2026 Challenge</a> on Long-Tailed Chest X-ray Classification Benchmark at ISBI 2025.
+                  <strong>[Feb 2026]</strong> Top 5 at <a href="https://cxr-lt.github.io/CXR-LT-2026/#:~:text=5,0.0945" target="_blank" rel="noopener">CXR-LT 2026 Challenge</a> on Long-Tailed Chest X-ray Classification Benchmark at ISBI 2026.
                 </li>
 
                 <li style={{ "marginBottom": "5px" }}>
@@ -112,7 +113,7 @@ export function Home() {
                 </li>
 
                 <li style={{ "marginBottom": "5px" }}>
-                  <strong>[Jan 2026]</strong> Paper on "YOLOv11 Demystified" accepted as a Poster presentation at the Computer Vision Conference 2026, Netherlands.
+                  <strong>[Jan 2026]</strong> Paper "YOLOv11 Architecture Explained" accepted as a Poster presentation at the Computer Vision Conference 2026, Netherlands.
                 </li>
 
                 <li style={{ "marginBottom": "5px" }}>

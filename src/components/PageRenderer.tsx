@@ -6,9 +6,7 @@ import { SiteLayout } from './SiteLayout';
 
 export function usePageHead(page: MigratedPage) {
   useEffect(() => {
-    document.title = page.title;
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (description && page.description) description.content = page.description;
+    // Title, description and canonical are owned by useSeo (src/lib/seo.ts).
 
     const created = page.styles.map((css, index) => {
       const style = document.createElement('style');
@@ -19,7 +17,7 @@ export function usePageHead(page: MigratedPage) {
     });
     // Skip sheets the app already ships (main.css via app.css, academicons in
     // index.html) and jQuery UI, which nothing uses any more.
-    const redundant = /jquery-ui|rawgit\.com|academicons|\/css\/main\.css$/;
+    const redundant = /jquery-ui|rawgit\.com|academicons|fontawesome|font-awesome|\/css\/main\.css$/;
     const links = page.styleSheets.filter((href) => !redundant.test(href) && !document.querySelector(`link[href="${href}"]`)).map((href) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
@@ -103,6 +101,8 @@ export function usePageScripts(page: MigratedPage, container: React.RefObject<HT
         if (cancelled) return;
         const script = document.createElement('script');
         script.async = false;
+        // Marked so the pre-render step can drop them (they re-run on load).
+        script.dataset.pageScript = 'true';
         if (source.src) {
           script.src = source.src;
           await new Promise<void>((resolve) => {

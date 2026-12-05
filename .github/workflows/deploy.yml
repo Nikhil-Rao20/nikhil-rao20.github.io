@@ -29,6 +29,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history so the sitemap can use each page's real last-change date.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -40,8 +43,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
+      # Builds the app, then pre-renders every page to static HTML with the
+      # runner's preinstalled Chrome (scripts/prerender.mjs) so search engines
+      # and AI crawlers see real content without running JavaScript.
+      - name: Build and pre-render
         run: npm run build
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -63,3 +71,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Tell Bing, Yandex and other IndexNow engines that the pages changed.
+      # The key is public by design; its file is served at /<key>.txt.
+      - name: Notify search engines (IndexNow)
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ee936b15a5c3465763ef19ce8a2a5486
+          SITE: https://nikhil-rao20.github.io
+        run: |
+          sleep 30
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"nikhil-rao20.github.io\",\"key\":\"${INDEXNOW_KEY}\",\"keyLocation\":\"${SITE}/${INDEXNOW_KEY}.txt\",\"urlList\":[\"${SITE}/\",\"${SITE}/research/\",\"${SITE}/experience/\",\"${SITE}/cv/\",\"${SITE}/projects/\",\"${SITE}/llms.txt\",\"${SITE}/llms-full.txt\"]}"

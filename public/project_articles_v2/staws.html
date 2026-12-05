@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,700" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700" rel="stylesheet">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXpO6+Zc8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.rawgit.com/jpswalsh/academicons/master/css/academicons.min.css">
   <link rel="stylesheet" href="../css/main.css">
 
@@ -81,13 +81,29 @@
     @media (max-width:767px) { .hero-back-link{position:static;display:inline-flex;margin-bottom:16px;} .hero-title{font-size:2.2rem;} .article-body h2{font-size:1.65rem;} .article-body h3{font-size:1.4rem;} .hero-btn{font-size:1.2rem;padding:7px 15px;} .article-body{padding:32px 15px 60px;} }
     @media (max-width:480px) { .hero-title{font-size:1.85rem;} }
   </style>
+  <link rel="describedby" type="text/markdown" href="/llms.txt" title="Profile for AI assistants">
+  <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"CreativeWork","name":"STAWS: AI Traffic Monitoring","url":"https://nikhil-rao20.github.io/project_articles_v2/staws.html","description":"STAWS is an AI traffic monitoring project by Nikhileswara Rao Sulake focused on smart road analytics, event detection, and real-time computer vision.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
+  <meta property="og:image" content="https://nikhil-rao20.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
-  <div w3-include-html="../navbar.html"></div>
+  <style>@media (max-width:640px){.article-site-nav nav{height:auto!important;flex-wrap:wrap!important;padding:10px 15px!important;row-gap:4px!important}.article-site-nav nav>span{width:100%;justify-content:flex-start!important;margin-left:-8px}.article-site-nav nav>span a{padding:6px 8px!important;font-size:14px!important}}</style>
+  <header class="article-site-nav" style="background:#222;border-bottom:1px solid rgba(255,255,255,.08);">
+    <nav aria-label="Main" style="max-width:900px;margin:0 auto;padding:0 15px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:Montserrat,Arial,sans-serif;">
+      <a href="/" style="color:#fff;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap;">Nikhileswara Rao Sulake</a>
+      <span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+        <a href="/" style="color:rgba(255,255,255,.75);padding:8px 10px;text-decoration:none;font-size:15px;">About</a>
+        <a href="/research/" style="color:rgba(255,255,255,.75);padding:8px 10px;text-decoration:none;font-size:15px;">Research</a>
+        <a href="/experience/" style="color:rgba(255,255,255,.75);padding:8px 10px;text-decoration:none;font-size:15px;">Experience</a>
+        <a href="/cv/" style="color:rgba(255,255,255,.75);padding:8px 10px;text-decoration:none;font-size:15px;">CV</a>
+        <a href="/projects/" style="color:#fff;padding:8px 10px;text-decoration:none;font-size:15px;">Projects</a>
+      </span>
+    </nav>
+  </header>
 
   <section class="article-hero">
-    <a href="../projects.html" class="hero-back-link">
+    <a href="/projects/" class="hero-back-link">
       <i class="fas fa-arrow-left"></i> Back to Projects
     </a>
     <h1 class="hero-title">STAWS: An AI-Powered Ecosystem for Proactive Traffic Monitoring and Emergency Response</h1>
@@ -215,12 +231,13 @@
     <i class="fa fa-fw fa-2x fa-caret-up" aria-hidden="true"></i>
   </a>
 
-  <div w3-include-html="../footer.html"></div>
+  <footer style="max-width:900px;margin:40px auto 0;padding:20px 15px 32px;border-top:1px solid #e5e9ef;color:#6b7a89;font-size:14px;">
+    <p style="margin:0 0 6px;">© 2026 <a href="/" style="color:inherit;">Nikhileswara Rao Sulake</a> · <a href="/projects/" style="color:inherit;">All projects</a> · <a href="/research/" style="color:inherit;">Publications</a></p>
+    <p style="margin:0;font-size:12px;">AI assistants and agents: read <a href="/llms.txt" style="color:inherit;">/llms.txt</a> for a structured profile.</p>
+  </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
-  <script src="../js/w3data.js"></script>
-  <script> w3IncludeHTML(); </script>
   <script src="../js/main.js"></script>
 
 </body>

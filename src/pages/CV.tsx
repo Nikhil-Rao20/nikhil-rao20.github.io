@@ -8,7 +8,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 
 // Bump CV_VERSION whenever either PDF changes, so browsers and the GitHub Pages
 // CDN fetch the new file instead of a cached copy.
-const CV_VERSION = '2026-12-04';
+const CV_VERSION = '2026-12-04c';
 const CV_VARIANTS = {
   industry: {
     label: 'Industry CV',
@@ -45,10 +45,9 @@ function save(key: CvVariant) {
     // Private mode or blocked storage: the choice just won't be remembered.
   }
 }
-// A direct link (#/cv.html?type=industry) wins over the saved choice.
+// A direct link (/cv/?type=industry) wins over the saved choice.
 function readInitial(): CvVariant | null {
-  const query = window.location.hash.split('?')[1] ?? '';
-  const type = new URLSearchParams(query).get('type');
+  const type = new URLSearchParams(window.location.search).get('type');
   if (isVariant(type)) return type;
   return readSaved();
 }
@@ -235,11 +234,17 @@ export function CV() {
       <div id="main-container" className="container">
         <div className="row">
           <div className="col-sm-12">
-            <h1>Curriculum Vitae</h1>
+            <h1>Curriculum Vitae of Nikhileswara Rao Sulake</h1>
             <p>
               Two versions of my CV are below. Choose one, then read it here,{' '}
               <a href={CV_URL} download={CV_VARIANTS[variant].file}>download the PDF</a> or{' '}
               <a href={CV_URL} target="_blank" rel="noopener">open it in a new tab</a>.
+            </p>
+            <p className="cv-direct-links">
+              Direct PDFs:{' '}
+              <a href={cvUrl('industry')} target="_blank" rel="noopener">Industry CV (products and engineering)</a>
+              {' · '}
+              <a href={cvUrl('academic')} target="_blank" rel="noopener">Academic CV (research and publications)</a>
             </p>
 
             <div

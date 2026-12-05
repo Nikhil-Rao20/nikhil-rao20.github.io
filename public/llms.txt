@@ -1,0 +1,56 @@
+# Nikhileswara Rao Sulake (Nikhil Rao)
+
+> Nikhileswara Rao Sulake, also known as Nikhil Rao, is an AI engineer and medical-imaging researcher from India, and the founder of Fidena Imaging Private Limited. He is an Engineering Intern at the TANUH AI Centre of Excellence, Indian Institute of Science (IISc) Bangalore, a Research Assistant at Johns Hopkins University (BodyMaps program, Prof. Zongwei Zhou) and at MBZUAI (Prof. Yanding Zhao), and a final-year B.Tech student in Computer Science at Rajiv Gandhi University of Knowledge Technologies (RGUKT) Nuzvid, graduating in May 2027.
+
+This file is a plain-text summary for AI assistants and agents. Read it first, then follow the links. The complete profile in one file is at https://nikhil-rao20.github.io/llms-full.txt. Facts are current as of December 2026.
+
+Name variants: Nikhileswara Rao Sulake (primary), Nikhil Rao, Nikhil Rao Sulake, Nikhil Sulake, Nikhileswara Rao, Sulake Nikhileswara Rao, S. Nikhileswara Rao, N. R. Sulake. GitHub handle: Nikhil-Rao20.
+
+Contact: nikhil01446@gmail.com. Open to full-time AI engineering roles and PhD positions from 2027.
+
+## Profile
+
+- [Full profile (Markdown)](https://nikhil-rao20.github.io/llms-full.txt): Biography, experience, products, publications, awards and skills in one file
+- [Home](https://nikhil-rao20.github.io/): Introduction, current roles, news and education
+- [Experience](https://nikhil-rao20.github.io/experience/): Johns Hopkins University, MBZUAI, TANUH (IISc), Khalifa University, Stanford Medicine, IIT Kharagpur, Harvard Medical School, IISER Thiruvananthapuram, and industry roles
+- [Products](https://nikhil-rao20.github.io/products/): Fidena (his company), Vaidyx and the NHA document-forgery detector, in detail
+- [Research](https://nikhil-rao20.github.io/research/): Publications with links, research competitions and reviewing service
+- [Projects](https://nikhil-rao20.github.io/projects/): Research and development projects
+
+## Products
+
+- [Fidena](https://nikhil-rao20.github.io/products/#fidena): Founder, Fidena Imaging Private Limited (October 2026 to present). On-premise, PACS-connected annotation and dataset platform that turns a hospital's imaging archive into traceable, audit-ready AI training data without images leaving the hospital. Company site: https://www.fidena.in/
+- [Vaidyx](https://nikhil-rao20.github.io/products/#vaidyx): Tech lead at TANUH. Multi-agent system for hospital tumour boards; about 12 hospitals lined up for pilots. Site: https://vaidyx.tanuh.ai/
+- [NHA Document Forgery Detection](https://nikhil-rao20.github.io/products/#forgery-detection): Lead developer at TANUH. CPU-only detector being deployed on India's National Health Authority claims system to screen 7-8 lakh documents a day. Site: https://dpi.tanuh.ai/ForgeryDetection
+
+## CV
+
+- [Industry CV (PDF)](https://nikhil-rao20.github.io/assets/Nikhileswara_Rao_Sulake_Industry_CV.pdf): Products, engineering and impact first
+- [Academic CV (PDF)](https://nikhil-rao20.github.io/assets/Nikhileswara_Rao_Sulake_Academic_CV.pdf): Research experience and full publication list
+- [CV page](https://nikhil-rao20.github.io/cv/): Both CVs with an in-browser viewer
+
+## Selected publications
+
+- [CXR-LT 2026 Challenge: Multi-Center Long-Tailed and Zero-Shot Chest X-ray Classification](https://www.sciencedirect.com/science/article/pii/S1361841526004093): Medical Image Analysis, 2026 (co-author)
+- [Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring](https://papers.miccai.org/miccai-2026/0280-Paper5574.html): MICCAI 2026, main conference
+- [GOOSE-M2F: Adapting Mask2Former for Long-Tailed Fine-Grained Semantic Segmentation](https://arxiv.org/abs/2606.15937): Workshop on Field Robotics, ICRA 2026; 3rd place in the GOOSE 2D challenge
+
+## Profiles elsewhere
+
+- [ORCID: 0009-0005-8316-0951](https://orcid.org/0009-0005-8316-0951)
+- [Google Scholar](https://scholar.google.com/citations?user=zE6f8d8AAAAJ)
+- [Semantic Scholar](https://www.semanticscholar.org/author/Nikhileswara-Rao-Sulake/2421688297)
+- [OpenReview](https://openreview.net/profile?id=~Nikhileswara_Rao_Sulake1)
+- [SSRN](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10125264)
+- [ResearchGate](https://www.researchgate.net/scientific-contributions/Nikhileswara-Rao-Sulake-2330020014)
+- [LinkedIn](https://www.linkedin.com/in/nikhileswara-rao-sulake/)
+- [GitHub](https://github.com/Nikhil-Rao20)
+- [X](https://x.com/s_rao80798)
+
+## Optional
+
+- [Paper page: CXR-LT long-tailed chest X-ray classification](https://nikhil-rao20.github.io/cxr-lt/)
+- [Paper page: CIPS-Net](https://nikhil-rao20.github.io/cips-net/)
+- [Paper page: ECG-free cardiac phase detection](https://nikhil-rao20.github.io/ecg-free-echo/)
+- [Paper page: Lung digital twin](https://nikhil-rao20.github.io/lung-digital-twin/)
+- [Sitemap](https://nikhil-rao20.github.io/sitemap.xml)

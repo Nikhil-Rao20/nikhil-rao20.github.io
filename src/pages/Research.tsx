@@ -20,7 +20,7 @@ export function Research() {
                      This page collects my current research publications and preprints across computer vision, medical imaging, multimodal learning, and clinically oriented deep learning.
                   </p>
                   <p>
-                     Featured research pages include <a href="/cxr-lt/">CXR-LT</a>, <a href="/taru-net/coming-soon.html">TARU-Net</a>, <a href="/cips-net/">CIPS-Net</a>, <a href="/ecg-free-echo/">ECG-Free Echo</a>, and <a href="/lung-digital-twin/">Lung Digital Twin</a>.
+                     Featured research pages include <a href="/cxr-lt/">CXR-LT</a>, <a href="/cips-net/">CIPS-Net</a>, <a href="/ecg-free-echo/">ECG-Free Echo</a>, and <a href="/lung-digital-twin/">Lung Digital Twin</a>.
                   </p>
 
             {/*
@@ -416,7 +416,8 @@ export function Research() {
                </li>
 
                <li>
-                  <strong>Winner</strong> - AI 4 Andhra Police Hackathon, digitising handwritten multilingual documents, 2025
+                  <a href="https://www.linkedin.com/feed/update/urn:li:activity:7350472719756374016/" target="_blank" rel="noopener"
+                     aria-label="Open LinkedIn post about the AI 4 Andhra Police Hackathon win">Top 1</a> - AI 4 Andhra Police Hackathon, digitising handwritten multilingual documents, 2025
                </li>
 
                <li>

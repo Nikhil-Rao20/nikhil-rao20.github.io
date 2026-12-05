@@ -1,16 +1,20 @@
-/* Website Design */
+/* PERSON */
 
+  Name: Nikhileswara Rao Sulake (Nikhil Rao)
+  Role: AI engineer and medical-imaging researcher
+  Site: https://nikhil-rao20.github.io/
+  Profile for AI assistants: https://nikhil-rao20.github.io/llms.txt
+  Contact: nikhil01446 [at] gmail.com
+  LinkedIn: https://www.linkedin.com/in/nikhileswara-rao-sulake/
+  Google Scholar: https://scholar.google.com/citations?user=zE6f8d8AAAAJ
+  GitHub: https://github.com/Nikhil-Rao20
+  ORCID: https://orcid.org/0009-0005-8316-0951
+  Location: India
 
+/* SITE */
 
-
-  S M Rajkumar,
-  Contact: rajkumar.nits@gmail.com
-
-
-/* Technologies, Credits  */
-
-  Languages: HTML5, CSS3, Javascript
-  Frameworks: jQuery, Bootstrap 3
-  Web Fonts: Font Awesome 4
-
-  IDE/Env: VS Code
+  Last update: 2026-12-04
+  Standards: HTML5, CSS3, schema.org JSON-LD, llms.txt
+  Components: React, Vite, TypeScript, Tailwind CSS, Bootstrap 3, pdf.js
+  Hosting: GitHub Pages
+  Original template design: S M Rajkumar
