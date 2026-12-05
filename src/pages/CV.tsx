@@ -134,6 +134,14 @@ export function CV() {
                 key={key}
                 className={`cv-door${isCurrent ? ' is-current' : ''}`}
                 aria-labelledby={headingId}
+                // A click anywhere on the card acts like its View button. The View
+                // button stays the accessible control; links and buttons inside keep
+                // their own behaviour, and selecting text does not open the viewer.
+                onClick={(event) => {
+                  if ((event.target as Element).closest('a, button')) return;
+                  if (window.getSelection()?.toString()) return;
+                  view(key);
+                }}
               >
                 <div className="cv-door__top">
                   <h2 id={headingId} className="cv-door__title">{item.label}</h2>

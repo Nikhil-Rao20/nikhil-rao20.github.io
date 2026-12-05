@@ -47,6 +47,15 @@ html.dark .cv-page {
   padding: 24px 24px 20px;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
+.cv-door { cursor: pointer; }
+.cv-door:hover:not(.is-current) {
+  border-color: rgba(21, 133, 207, 0.45);
+  box-shadow: 0 4px 14px rgba(20, 40, 70, 0.07);
+}
+html.dark .cv-door:hover:not(.is-current) {
+  border-color: rgba(78, 168, 230, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
 .cv-door.is-current {
   border-color: var(--cv-accent);
   box-shadow: 0 0 0 1px var(--cv-accent);
