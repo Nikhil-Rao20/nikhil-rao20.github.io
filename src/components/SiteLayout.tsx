@@ -1,15 +1,15 @@
 import { useEffect, useState, type PropsWithChildren } from 'react';
 import { useTheme } from 'next-themes';
 import { Menu, X } from 'lucide-react';
-import { AnimatedThemeToggler } from './ui/animated-theme-toggler';
+import { AnimatedThemeToggler } from './AnimatedThemeToggler';
 
 const navItems = [
-  ['about', 'About', 'index.html', '/'],
-  ['research', 'Research', 'research.html', '/research/'],
-  ['experiences', 'Experience', 'experiences.html', '/experience/'],
-  ['products', 'Products', 'products.html', '/products/'],
-  ['vitae', 'CV', 'cv.html', '/cv/'],
-  ['projects', 'Projects', 'projects.html', '/projects/'],
+  ['about', 'About', 'home', '/'],
+  ['research', 'Research', 'research', '/research/'],
+  ['experiences', 'Experience', 'experience', '/experience/'],
+  ['products', 'Products', 'products', '/products/'],
+  ['vitae', 'CV', 'cv', '/cv/'],
+  ['projects', 'Projects', 'projects', '/projects/'],
 ] as const;
 
 export function SiteLayout({ children, route }: PropsWithChildren<{ route: string }>) {

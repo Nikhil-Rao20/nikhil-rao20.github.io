@@ -1,6 +1,6 @@
 /* Home page styles. Scoped to the page with :where([data-page]) (adds no specificity),
    so they do not leak onto other pages after client-side navigation. */
-:where([data-page="index"]) .news-container {
+:where([data-page="home"]) .news-container {
   max-height: 200px;
   overflow-y: auto;
   border: 1px solid #e0e0e0;
@@ -8,47 +8,47 @@
   padding: 10px;
   background-color: #f9f9f9;
 }
-:where([data-page="index"]) .news-container::-webkit-scrollbar {
+:where([data-page="home"]) .news-container::-webkit-scrollbar {
   width: 8px;
 }
-:where([data-page="index"]) .news-container::-webkit-scrollbar-track {
+:where([data-page="home"]) .news-container::-webkit-scrollbar-track {
   background: #f1f1f1;
   border-radius: 4px;
 }
-:where([data-page="index"]) .news-container::-webkit-scrollbar-thumb {
+:where([data-page="home"]) .news-container::-webkit-scrollbar-thumb {
   background: #c1c1c1;
   border-radius: 4px;
 }
-:where([data-page="index"]) .news-container::-webkit-scrollbar-thumb:hover {
+:where([data-page="home"]) .news-container::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
 }
-:where([data-page="index"]) #news {
+:where([data-page="home"]) #news {
   margin: 0;
   padding-left: 20px;
 }
 @media (max-width: 767px) {
-  :where([data-page="index"]) #main-container .col-sm-4 {
+  :where([data-page="home"]) #main-container .col-sm-4 {
     text-align: center;
   }
-  :where([data-page="index"]) #main-container .col-sm-4 .img-thumbnail {
+  :where([data-page="home"]) #main-container .col-sm-4 .img-thumbnail {
     margin-bottom: 1.5rem;
   }
-  :where([data-page="index"]) #contact-table {
+  :where([data-page="home"]) #contact-table {
     margin: 0 auto;
     max-width: 280px;
   }
-  :where([data-page="index"]) #main-container .col-sm-8 {
+  :where([data-page="home"]) #main-container .col-sm-8 {
     text-align: left;
   }
-  :where([data-page="index"]) .news-container {
+  :where([data-page="home"]) .news-container {
     max-height: 160px;
   }
 }
 @media (max-width: 480px) {
-  :where([data-page="index"]) #main-container .col-sm-4 .img-thumbnail {
+  :where([data-page="home"]) #main-container .col-sm-4 .img-thumbnail {
     max-width: 180px;
   }
-  :where([data-page="index"]) #contact-table td {
+  :where([data-page="home"]) #contact-table td {
     font-size: 1.2rem;
   }
 }

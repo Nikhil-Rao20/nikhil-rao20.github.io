@@ -14,49 +14,49 @@ type PageSeo = {
 };
 
 const PAGES: Record<RouteKey, PageSeo> = {
-  'index.html': {
+  'home': {
     title: `${NAME} (Nikhil Rao) | AI and Medical Imaging`,
     description:
       'Nikhileswara Rao Sulake (Nikhil Rao): founding AI lead and medical-imaging researcher at TANUH (IISc), Johns Hopkins University and MBZUAI.',
     index: true,
     pageType: 'ProfilePage',
   },
-  'research.html': {
+  'research': {
     title: `Research and Publications | ${NAME}`,
     description:
       'Publications by Nikhileswara Rao Sulake in Medical Image Analysis, MICCAI 2026, ICRA and IEEE, plus research competitions and reviewing service.',
     index: true,
     pageType: 'CollectionPage',
   },
-  'experiences.html': {
+  'experience': {
     title: `Experience | ${NAME}`,
     description:
       'Research and engineering roles of Nikhileswara Rao Sulake at Johns Hopkins, MBZUAI, TANUH (IISc), Khalifa University, Stanford Medicine and IIT Kharagpur.',
     index: true,
     pageType: 'WebPage',
   },
-  'cv.html': {
+  'cv': {
     title: `CV | ${NAME}`,
     description:
       'Industry and academic CVs of Nikhileswara Rao Sulake: AI products, research experience and the full publication list, as PDFs.',
     index: true,
     pageType: 'WebPage',
   },
-  'products.html': {
+  'products': {
     title: `Products: Fidena, Vaidyx, Forgery Detection | ${NAME}`,
     description:
       'Fidena, the on-premise medical-imaging data platform founded by Nikhileswara Rao Sulake, plus Vaidyx and the NHA document-forgery detector he leads at TANUH.',
     index: true,
     pageType: 'CollectionPage',
   },
-  'projects.html': {
+  'projects': {
     title: `Projects | ${NAME}`,
     description:
       'Research and development projects by Nikhileswara Rao Sulake in medical imaging, object detection, document AI and computer vision.',
     index: true,
     pageType: 'CollectionPage',
   },
-  'gallery.html': { title: `Gallery | ${NAME}`, description: 'Photo gallery.', index: false, pageType: 'WebPage' },
+  'gallery': { title: `Gallery | ${NAME}`, description: 'Photo gallery.', index: false, pageType: 'WebPage' },
   'not-found': { title: `Page not found | ${NAME}`, description: 'This page does not exist.', index: false, pageType: 'WebPage' },
 };
 
@@ -250,7 +250,7 @@ export function useSeo(route: RouteKey) {
     setMeta('name', 'robots', seo.index ? 'index, follow, max-snippet:-1, max-image-preview:large' : 'noindex, follow');
     if (seo.index) setLink('canonical', url);
     else document.head.querySelector('link[rel="canonical"]')?.remove();
-    setMeta('property', 'og:type', route === 'index.html' ? 'profile' : 'website');
+    setMeta('property', 'og:type', route === 'home' ? 'profile' : 'website');
     setMeta('property', 'og:title', seo.title);
     setMeta('property', 'og:description', seo.description);
     setMeta('property', 'og:url', url);
@@ -269,8 +269,8 @@ export function useSeo(route: RouteKey) {
       ...(seo.pageType === 'ProfilePage' ? { mainEntity: PERSON, dateModified: new Date().toISOString().slice(0, 10) } : { about: PERSON }),
     };
     const graph: object[] = [page];
-    if (route === 'research.html') graph.push(...scholarlyArticles());
-    if (route === 'products.html') graph.push(...productNodes());
+    if (route === 'research') graph.push(...scholarlyArticles());
+    if (route === 'products') graph.push(...productNodes());
     setPageJsonLd({ '@context': 'https://schema.org', '@graph': graph });
   }, [route]);
 }

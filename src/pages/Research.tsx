@@ -134,7 +134,7 @@ const UNDER_REVIEW: Pub[] = [
     venueFull: <>Manuscript ID: JMI-260545P-1</>,
   },
   {
-    img: 'CNN_iSURF.jpg',
+    img: 'cnn_isurf.jpg',
     alt: 'Flowchart of the hybrid CNN-iSURF method: SURF keypoints and Sobel gradients are filtered, 32x32 patches get deep CNN features, and matches between two brain MRI scans are kept by similarity score',
     venue: 'IEEE Transactions on Image Processing · Under review',
     title: 'Hybrid CNN-iSURF Feature Extraction: A Robust Approach for Image Matching Using Deep Learning and Keypoint-Based Descriptors',

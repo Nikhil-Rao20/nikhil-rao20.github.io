@@ -6,11 +6,11 @@
   <meta name="robots" content="index, follow">
   <meta name="description" content="DRISTI is a disaster response drone project by Nikhileswara Rao Sulake that combines aerial perception, computer vision, and intelligent decision support.">
   <meta name="keywords" content="DRISTI, disaster response drone, drone vision, computer vision, aerial robotics, disaster management, Nikhileswara Rao Sulake, Nikhil Rao Sulake">
-  <link rel="canonical" href="https://nikhil-rao20.github.io/project_articles_v2/sih_drone.html">
+  <link rel="canonical" href="https://nikhil-rao20.github.io/articles/sih-drone.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="DRISTI: Disaster Response Drone">
   <meta property="og:description" content="A disaster response drone project combining aerial perception, computer vision, and intelligent decision support.">
-  <meta property="og:url" content="https://nikhil-rao20.github.io/project_articles_v2/sih_drone.html">
+  <meta property="og:url" content="https://nikhil-rao20.github.io/articles/sih-drone.html">
   <meta property="og:site_name" content="Nikhileswara Rao Sulake">
   <title>DRISTI: Disaster Response Drone | Nikhileswara Rao Sulake</title>
   <link rel="shortcut icon" href="../favicon/favicon.ico">
@@ -101,7 +101,7 @@
     @media(max-width:480px){ .hero-title{font-size:1.85rem} }
   </style>
   <link rel="describedby" type="text/markdown" href="/llms.txt" title="Profile for AI assistants">
-  <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"CreativeWork","name":"DRISTI: Disaster Response Drone","url":"https://nikhil-rao20.github.io/project_articles_v2/sih_drone.html","description":"DRISTI is a disaster response drone project by Nikhileswara Rao Sulake that combines aerial perception, computer vision, and intelligent decision support.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
+  <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"CreativeWork","name":"DRISTI: Disaster Response Drone","url":"https://nikhil-rao20.github.io/articles/sih-drone.html","description":"DRISTI is a disaster response drone project by Nikhileswara Rao Sulake that combines aerial perception, computer vision, and intelligent decision support.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
   <meta property="og:image" content="https://nikhil-rao20.github.io/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../css/article-type.css" />
@@ -162,7 +162,7 @@
     <div class="article-section" id="introduction">
       <h2>Introduction</h2>
       <div style="text-align:center;">
-        <img class="article-img" src="../assets/img/projects/Dristi/Drone.png" alt="The DRISTI quadcopter: red and white frame with four propellers, wiring, a small camera and a box labelled 'Fragile' mounted under the body as the payload module." style="max-width:780px;display:inline-block;" onerror="this.style.display='none'">
+        <img class="article-img" src="../assets/img/projects/dristi/drone.png" alt="The DRISTI quadcopter: red and white frame with four propellers, wiring, a small camera and a box labelled 'Fragile' mounted under the body as the payload module." style="max-width:780px;display:inline-block;" onerror="this.style.display='none'">
         <div class="img-caption">Fig. 1: The assembled DRISTI drone with Raspberry Pi, 5 MP camera, and payload delivery module.</div>
       </div>
       <p>Natural disasters reliably destroy the infrastructure required to respond to them. Floods inundate roads, earthquakes collapse bridges, and cyclones knock out cellular networks. Within hours of a disaster event, isolated survivors become logistically unreachable by any ground-based system. The gap between a disaster management headquarters and a stranded individual may be short in geographic distance, yet insurmountable on the ground.</p>
@@ -180,10 +180,10 @@
 
       <div style="display:flex;gap:16px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin:20px 0 6px;">
         <div style="flex:1;min-width:180px;max-width:300px;text-align:center;">
-          <img class="article-img" src="../assets/img/projects/Dristi/Drone_Flying.gif" alt="The DRISTI drone hovering in clear blue sky above tree-covered hills during a field test." style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
+          <img class="article-img" src="../assets/img/projects/dristi/drone_flying.gif" alt="The DRISTI drone hovering in clear blue sky above tree-covered hills during a field test." style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
         </div>
         <div style="flex:1;min-width:240px;max-width:460px;text-align:center;">
-          <img class="article-img" src="../assets/img/projects/Dristi/Drone_Closeup.png" alt="Close-up of the DRISTI drone's wired electronics on a table at the SIH Hardware Edition Grand Finale 2025, with team members and the event screen behind." style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
+          <img class="article-img" src="../assets/img/projects/dristi/drone_closeup.png" alt="Close-up of the DRISTI drone's wired electronics on a table at the SIH Hardware Edition Grand Finale 2025, with team members and the event screen behind." style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
         </div>
       </div>
       <div class="img-caption">Fig. 2: DRISTI in autonomous flight (left) and close-up of the assembled hardware (right), during field evaluation at GEIT Gunupur.</div>
@@ -196,7 +196,7 @@
       <p>Person detection is performed by Leaf YOLO, a lightweight variant of the YOLO (You Only Look Once) single-shot object detection family. YOLO processes the complete image in a single forward pass and directly regresses bounding box coordinates and class probabilities, making it substantially faster than two-stage detectors while maintaining competitive accuracy at small model sizes. The nano configuration was selected specifically for its minimal parameter count and memory footprint, enabling real-time inference at approximately <strong>15 frames per second</strong> on the Raspberry Pi's ARM processor without GPU acceleration — a non-negotiable constraint given that the companion computer must simultaneously sustain video capture, AI inference, MAVLink telemetry, and delivery actuation on a power-limited embedded platform.</p>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../assets/img/projects/Dristi/Drone_Analysis_Video.gif" alt="Drone camera frames over a grass field with green bounding boxes from the Leaf YOLO nano model around each detected person in groups of people." style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
+        <img class="article-img" src="../assets/img/projects/dristi/drone_analysis_video.gif" alt="Drone camera frames over a grass field with green bounding boxes from the Leaf YOLO nano model around each detected person in groups of people." style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
         <div class="img-caption">Fig. 3: Leaf YOLO nano inference on the live drone camera feed at 3&ndash;5 m operational altitude.</div>
       </div>
 
@@ -232,7 +232,7 @@
       <p>The survey mission follows a lawnmower pattern programmed as an ArduPilot waypoint sequence in Mission Planner. Parallel horizontal tracks are spaced so that the camera's field of view at operational altitude provides complete, overlapping ground coverage of the target search area. On a high-confidence person detection event, the companion computer issues a MAVLink GUIDED mode command directing the drone toward the GPS coordinates of the detected individual, transitioning from survey to delivery mode.</p>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../assets/img/projects/Dristi/flowchart.png" alt="DRISTI system block diagram: Raspberry Pi companion computer running Leaf YOLO nano, ArduPilot flight controller via MAVLink, camera, GPS, payload pulley motors, RC safety link and laptop ground station over Wi-Fi or RF." style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
+        <img class="article-img" src="../assets/img/projects/dristi/flowchart.png" alt="DRISTI system block diagram: Raspberry Pi companion computer running Leaf YOLO nano, ArduPilot flight controller via MAVLink, camera, GPS, payload pulley motors, RC safety link and laptop ground station over Wi-Fi or RF." style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
         <div class="img-caption">Fig. 4: Area coverage sweep and autonomous transition to a detected survivor's location.</div>
       </div>
 
@@ -252,7 +252,7 @@
       </div>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../assets/img/projects/Dristi/Drone_Payload.png" alt="DRISTI payload unit: a taped supply package tied with cord beside the lowering assembly with a cable spool, DC motor driver board and wiring." style="max-width:420px;display:inline-block;" onerror="this.style.display='none'">
+        <img class="article-img" src="../assets/img/projects/dristi/drone_payload.png" alt="DRISTI payload unit: a taped supply package tied with cord beside the lowering assembly with a cable spool, DC motor driver board and wiring." style="max-width:420px;display:inline-block;" onerror="this.style.display='none'">
         <div class="img-caption">Fig. 5: The dual DC motor cable-lowering assembly. The drone maintains altitude throughout the complete delivery cycle.</div>
       </div>
 
@@ -331,19 +331,19 @@
     <div class="gallery-section" id="gallery">
       <h2>Event Gallery</h2>
 
-      <img class="gallery-featured" src="../assets/img/projects/Dristi/Team_Taking_Special_Prize.png" alt="The DRISTI team holding certificates with officials on stage at the Smart India Hackathon 2025 Hardware Edition Grand Finale, where the team was among the Top 5 Finalists.">
+      <img class="gallery-featured" src="../assets/img/projects/dristi/team_taking_special_prize.png" alt="The DRISTI team holding certificates with officials on stage at the Smart India Hackathon 2025 Hardware Edition Grand Finale, where the team was among the Top 5 Finalists.">
       <div class="gallery-featured-caption">The team on stage at the Smart India Hackathon 2025 Grand Finale, GEIT Gunupur (Top 5 Finalists).</div>
 
       <div class="gallery-grid">
-        <img src="../assets/img/projects/Dristi/Explaining_to_Jury.png" alt="A team member at a laptop shows the project to a seated evaluator, while others and judges look on across a crowded hackathon workbench.">
-        <img src="../assets/img/projects/Dristi/Mentors_and_Jury.png" alt="Two DRISTI team members wearing RGUKT shirts and lanyards pose at night with three mentors and guests outside a building during SIH 2025.">
-        <img src="../assets/img/projects/Dristi/Nodal_Incharge_Checking_OurDrone.png" alt="A group around the team's bench at SIH 2025: one person holds up the drone frame while a team member adjusts the electronics in the payload box and visitors watch.">
-        <img src="../assets/img/projects/Dristi/Teammates_Setting_Drone.png" alt="Three team members crouch on the grass field inspecting and adjusting the DRISTI drone before a flight.">
-        <img src="../assets/img/projects/Dristi/We_Setting_Our_Drone.png" alt="Team members sit on the grass with the drone and a laptop, configuring it before a test flight.">
-        <img src="../assets/img/projects/Dristi/Team%20Discussion.png" alt="The DRISTI team in matching 'team DRISTI' shirts, names printed on the back, huddled around a table in discussion.">
-        <img src="../assets/img/projects/Dristi/On_Ground_Group_Pic.png" alt="Overhead drone photo of the team and visitors gathered in a circle on the grass field around the DRISTI drone during the competition.">
-        <img src="../assets/img/projects/Dristi/Drone_Static.png" alt="The DRISTI drone sitting on grass with propellers fitted, tethered by a red cable to an open laptop for configuration.">
-        <img src="../assets/img/projects/Dristi/Drone_Close_Shot.png" alt="Low-angle close-up of the DRISTI drone's landing gear, motor, orange camera module and red wiring on the grass.">
+        <img src="../assets/img/projects/dristi/explaining_to_jury.png" alt="A team member at a laptop shows the project to a seated evaluator, while others and judges look on across a crowded hackathon workbench.">
+        <img src="../assets/img/projects/dristi/mentors_and_jury.png" alt="Two DRISTI team members wearing RGUKT shirts and lanyards pose at night with three mentors and guests outside a building during SIH 2025.">
+        <img src="../assets/img/projects/dristi/nodal_incharge_checking_ourdrone.png" alt="A group around the team's bench at SIH 2025: one person holds up the drone frame while a team member adjusts the electronics in the payload box and visitors watch.">
+        <img src="../assets/img/projects/dristi/teammates_setting_drone.png" alt="Three team members crouch on the grass field inspecting and adjusting the DRISTI drone before a flight.">
+        <img src="../assets/img/projects/dristi/we_setting_our_drone.png" alt="Team members sit on the grass with the drone and a laptop, configuring it before a test flight.">
+        <img src="../assets/img/projects/dristi/team_discussion.png" alt="The DRISTI team in matching 'team DRISTI' shirts, names printed on the back, huddled around a table in discussion.">
+        <img src="../assets/img/projects/dristi/on_ground_group_pic.png" alt="Overhead drone photo of the team and visitors gathered in a circle on the grass field around the DRISTI drone during the competition.">
+        <img src="../assets/img/projects/dristi/drone_static.png" alt="The DRISTI drone sitting on grass with propellers fitted, tethered by a red cable to an open laptop for configuration.">
+        <img src="../assets/img/projects/dristi/drone_close_shot.png" alt="Low-angle close-up of the DRISTI drone's landing gear, motor, orange camera module and red wiring on the grass.">
       </div>
     </div>
 

@@ -147,7 +147,7 @@ function Ledger({ title, roles }: { title: string; roles: Role[] }) {
   );
 }
 
-export function Experiences() {
+export function Experience() {
   return (
     <>
       <div className="spacer-div-3 hidden-xs"></div>

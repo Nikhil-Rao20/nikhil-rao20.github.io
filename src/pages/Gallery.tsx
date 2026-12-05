@@ -42,71 +42,71 @@ export function Gallery() {
 
     {/*  Achievements Photos  */}
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/drdo-1.png" alt="DIAT (DRDO) certificate naming Nikhileswara Rao Sulake a DIAT Certified Artificial Intelligence Professional after the Online Training and Certification Course (OTCC) on AI & ML, DRDO / DIAT Pune, June to October 2023" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/drdo-1.png" alt="DIAT (DRDO) certificate naming Nikhileswara Rao Sulake a DIAT Certified Artificial Intelligence Professional after the Online Training and Certification Course (OTCC) on AI & ML, DRDO / DIAT Pune, June to October 2023" />
       <div className="gallery-caption">DIAT Certified Artificial Intelligence Professional (DRDO / DIAT Pune, June – Oct 2023)</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/drdo-3.png" alt="DIAT email saying the committee enrolled the applicant in the DIAT Online Training and Certification Course (OTCC) on AI & ML as a special case, given his technical skills at a young age" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/drdo-3.png" alt="DIAT email saying the committee enrolled the applicant in the DIAT Online Training and Certification Course (OTCC) on AI & ML as a special case, given his technical skills at a young age" />
       <div className="gallery-caption">DIAT OTCC on AI & ML: enrolment as a special case</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/intel-1.jpg" alt="Two participants standing either side of the Intel AI Hackathon Grand Finale banner at IEEE INDICON 2024, IIT Kharagpur" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/intel-1.jpg" alt="Two participants standing either side of the Intel AI Hackathon Grand Finale banner at IEEE INDICON 2024, IIT Kharagpur" />
       <div className="gallery-caption">Intel AI Hackathon Participation</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/intel-2.jpg" alt="Five people with event lanyards posing in front of IEEE INDICON 2024 and Intel AI Hackathon banners" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/intel-2.jpg" alt="Five people with event lanyards posing in front of IEEE INDICON 2024 and Intel AI Hackathon banners" />
       <div className="gallery-caption">Intel AI Competition Achievement</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/intel-3.jpg" alt="IEEE INDICON 2024 certificate to Nikhileswara Rao Sulake for winning 2nd Runner-Up in the Intel AI Hackathon at IIT Kharagpur, 21 December 2024" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/intel-3.jpg" alt="IEEE INDICON 2024 certificate to Nikhileswara Rao Sulake for winning 2nd Runner-Up in the Intel AI Hackathon at IIT Kharagpur, 21 December 2024" />
       <div className="gallery-caption">2nd Runner-Up, Intel AI Hackathon, IEEE INDICON 2024</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/intel-6.jpg" alt="View from behind a laptop in a lecture hall at the Intel AI Hackathon, with judges near two projector screens and an INDICON 2024 banner" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/intel-6.jpg" alt="View from behind a laptop in a lecture hall at the Intel AI Hackathon, with judges near two projector screens and an INDICON 2024 banner" />
       <div className="gallery-caption">Intel AI Recognition Award</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/maic-1.jpg" alt="Selfie of two young men in a room with a desktop computer whose case has glowing RGB fans" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/maic-1.jpg" alt="Selfie of two young men in a room with a desktop computer whose case has glowing RGB fans" />
       <div className="gallery-caption">MAIC Competition Success</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/maic-3.png" alt="Multimodal AI4TB Challenge (MAIC), Seoul National University Hospital (SNUH), leaderboard showing team InnovateMed (Nikhileswara Rao Sulake and Sai Manikanta Eswar Machara) in 22nd place with a score of 0.3055" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/maic-3.png" alt="Multimodal AI4TB Challenge (MAIC), Seoul National University Hospital (SNUH), leaderboard showing team InnovateMed (Nikhileswara Rao Sulake and Sai Manikanta Eswar Machara) in 22nd place with a score of 0.3055" />
       <div className="gallery-caption">Top 22, Multimodal AI4TB Challenge (MAIC), SNUH</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/ncc-3.jpg" alt="Group photo outside a university building: students seated in front, with army officers, NCC cadets in uniform and staff standing behind" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/ncc-3.jpg" alt="Group photo outside a university building: students seated in front, with army officers, NCC cadets in uniform and staff standing behind" />
       <div className="gallery-caption">NCC Training Achievement</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/ncc-4.jpg" alt="Students presenting slides on existing systems in a conference room to army officers and NCC cadets seated around a large table" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/ncc-4.jpg" alt="Students presenting slides on existing systems in a conference room to army officers and NCC cadets seated around a large table" />
       <div className="gallery-caption">NCC Certification</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/parabola-1.jpg" alt="Four smiling students in a classroom holding a prize envelope together after the Parabola competition" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/parabola-1.jpg" alt="Four smiling students in a classroom holding a prize envelope together after the Parabola competition" />
       <div className="gallery-caption">Parabola Competition Success</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/police-1.jpg" alt="Press photographers capture a team receiving the first-prize cheque on stage after placing Top 1 at the AI 4 Andhra Police Hackathon" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/police-1.jpg" alt="Press photographers capture a team receiving the first-prize cheque on stage after placing Top 1 at the AI 4 Andhra Police Hackathon" />
       <div className="gallery-caption">Police Department Recognition</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/police-2.jpg" alt="Team holding a large Rs 75,000 first-prize cheque (Top 1) with officials and a police officer at the AI 4 Andhra Police Hackathon" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/police-2.jpg" alt="Team holding a large Rs 75,000 first-prize cheque (Top 1) with officials and a police officer at the AI 4 Andhra Police Hackathon" />
       <div className="gallery-caption">Police Achievement Certificate</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/police-3.jpg" alt="Three hackathon participants in team T-shirts and lanyards posing outdoors with two uniformed Andhra Pradesh police officers" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/police-3.jpg" alt="Three hackathon participants in team T-shirts and lanyards posing outdoors with two uniformed Andhra Pradesh police officers" />
       <div className="gallery-caption">Police Department Award</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/scientia-2.jpg" alt="Group of seven students with event ID cards posing with a runner-up trophy from the Scientia competition" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/scientia-2.jpg" alt="Group of seven students with event ID cards posing with a runner-up trophy from the Scientia competition" />
       <div className="gallery-caption">Scientia Competition Success</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/blog.png" alt="Data Science Blogathon 49 winners page listing Nikhileswara Rao first in the Views category for 'A Comprehensive Guide to YOLOv11 Object Detection'" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/blog.png" alt="Data Science Blogathon 49 winners page listing Nikhileswara Rao first in the Views category for 'A Comprehensive Guide to YOLOv11 Object Detection'" />
       <div className="gallery-caption">Blog Writing Achievement</div>
     </div>
     <div className="gallery-item" data-category="achievements">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achivs/zoya-1.JPG" alt="Students receiving a certificate on stage with faculty at an RGUKT Nuzvid tech fest, with purple balloons and a large Tz logo" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/achievements/zoya-1.jpg" alt="Students receiving a certificate on stage with faculty at an RGUKT Nuzvid tech fest, with purple balloons and a large Tz logo" />
       <div className="gallery-caption">Zoya Project Achievement</div>
     </div>
 
@@ -160,7 +160,7 @@ export function Gallery() {
       <div className="gallery-caption">Hyderabad Army Unit - Military Visit</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/Hyder_army_unit.jpg" alt="Full-length photo of a young man with a backpack near a volleyball court on the grounds of an army unit in Hyderabad" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/hyder_army_unit.jpg" alt="Full-length photo of a young man with a backpack near a volleyball court on the grounds of an army unit in Hyderabad" />
       <div className="gallery-caption">Hyderabad Army Unit - Training Ground</div>
     </div>
     <div className="gallery-item" data-category="travelling">
@@ -168,11 +168,11 @@ export function Gallery() {
       <div className="gallery-caption">IISc Bangalore - Premier Institute</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/IITKGP.jpg" alt="Two participants beside the Intel AI Hackathon Grand Finale banner at IEEE INDICON 2024, IIT Kharagpur" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/iitkgp.jpg" alt="Two participants beside the Intel AI Hackathon Grand Finale banner at IEEE INDICON 2024, IIT Kharagpur" />
       <div className="gallery-caption">IIT Kharagpur - Campus Visit</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/Intel AI Hackathon.jpg" alt="Five people with event lanyards in front of IEEE INDICON 2024 and Intel AI Hackathon banners at IIT Kharagpur" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/intel_ai_hackathon.jpg" alt="Five people with event lanyards in front of IEEE INDICON 2024 and Intel AI Hackathon banners at IIT Kharagpur" />
       <div className="gallery-caption">Intel AI Hackathon - Competition</div>
     </div>
     <div className="gallery-item" data-category="travelling">
@@ -188,7 +188,7 @@ export function Gallery() {
       <div className="gallery-caption">Krishna Dam - Engineering Marvel</div>
     </div>
     <div className="gallery-item" data-category="travelling">
-      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/meet_with_GC_Indian_army.jpg" alt="Group photo outside a university building: students seated in front, with army officers, NCC cadets in uniform and staff standing behind" />
+      <img loading="lazy" decoding="async" className="gallery-img" src="/assets/img/travel/meet_with_gc_indian_army.jpg" alt="Group photo outside a university building: students seated in front, with army officers, NCC cadets in uniform and staff standing behind" />
       <div className="gallery-caption">Meeting with GC Indian Army - Military Interaction</div>
     </div>
     <div className="gallery-item" data-category="travelling">

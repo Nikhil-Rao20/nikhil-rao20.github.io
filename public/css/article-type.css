@@ -1,4 +1,4 @@
-/* Shared type scale for the project article pages (project_articles_v2/*).
+/* Shared type scale for the project article pages (articles/*).
    Matches the main site: h1 34/26px, h2 24/21px, h3 19/17px, body 16/15px.
    Each article page also has its own inline <style>; this file is linked
    after it so one place sets the sizes for all of them. Root font is 10px. */

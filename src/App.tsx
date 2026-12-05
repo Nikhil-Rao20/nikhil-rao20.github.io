@@ -9,7 +9,7 @@ const Loader = ({ className }: { className?: string }) => <div className={`page-
 
 const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
 const Research = lazy(() => import('./pages/Research').then(m => ({ default: m.Research })));
-const Experiences = lazy(() => import('./pages/Experiences').then(m => ({ default: m.Experiences })));
+const Experience = lazy(() => import('./pages/Experience').then(m => ({ default: m.Experience })));
 const Projects = lazy(() => import('./pages/Projects').then(m => ({ default: m.Projects })));
 const Gallery = lazy(() => import('./pages/Gallery').then(m => ({ default: m.Gallery })));
 const CV = lazy(() => import('./pages/CV').then(m => ({ default: m.CV })));
@@ -24,7 +24,7 @@ function readRoute(): RouteKey {
 function redirectLegacyHash() {
   const target = legacyHashTarget(window.location.hash);
   if (!target) return;
-  const isStaticFile = /^\/(project_articles_v2|cips-net|cxr-lt|ecg-free-echo|lung-digital-twin|taru-net)\//.test(target);
+  const isStaticFile = /^\/(articles|cips-net|cxr-lt|ecg-free-echo|lung-digital-twin|taru-net)\//.test(target);
   if (isStaticFile) {
     window.location.replace(target);
     return;
@@ -70,7 +70,7 @@ function PageShell({ route, children }: { route: RouteKey; children: React.React
   return (
     <SiteLayout route={route}>
       <main>
-        <div className="page-content" data-page={route.replace('.html', '')}>
+        <div className="page-content" data-page={route}>
           <Suspense fallback={<Loader className="h-[60vh] w-full" />}>{children}<ContentReady /></Suspense>
         </div>
       </main>
@@ -112,13 +112,13 @@ export default function App() {
   }, []);
 
   switch (route) {
-    case 'index.html': return <PageShell route={route}><Home /></PageShell>;
-    case 'research.html': return <PageShell route={route}><Research /></PageShell>;
-    case 'experiences.html': return <PageShell route={route}><Experiences /></PageShell>;
-    case 'projects.html': return <PageShell route={route}><Projects /></PageShell>;
-    case 'gallery.html': return <PageShell route={route}><Gallery /></PageShell>;
-    case 'cv.html': return <PageShell route={route}><CV /></PageShell>;
-    case 'products.html': return <PageShell route={route}><Products /></PageShell>;
+    case 'home': return <PageShell route={route}><Home /></PageShell>;
+    case 'research': return <PageShell route={route}><Research /></PageShell>;
+    case 'experience': return <PageShell route={route}><Experience /></PageShell>;
+    case 'projects': return <PageShell route={route}><Projects /></PageShell>;
+    case 'gallery': return <PageShell route={route}><Gallery /></PageShell>;
+    case 'cv': return <PageShell route={route}><CV /></PageShell>;
+    case 'products': return <PageShell route={route}><Products /></PageShell>;
     default: return <NotFound />;
   }
 }

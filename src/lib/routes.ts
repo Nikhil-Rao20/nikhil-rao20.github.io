@@ -3,23 +3,23 @@
 // engines and AI crawlers treat as one page.
 
 export type RouteKey =
-  | 'index.html'
-  | 'research.html'
-  | 'experiences.html'
-  | 'cv.html'
-  | 'projects.html'
-  | 'products.html'
-  | 'gallery.html'
+  | 'home'
+  | 'research'
+  | 'experience'
+  | 'cv'
+  | 'projects'
+  | 'products'
+  | 'gallery'
   | 'not-found';
 
 export const ROUTE_PATHS: Record<Exclude<RouteKey, 'not-found'>, string> = {
-  'index.html': '/',
-  'research.html': '/research/',
-  'experiences.html': '/experience/',
-  'cv.html': '/cv/',
-  'products.html': '/products/',
-  'projects.html': '/projects/',
-  'gallery.html': '/gallery/',
+  'home': '/',
+  'research': '/research/',
+  'experience': '/experience/',
+  'cv': '/cv/',
+  'products': '/products/',
+  'projects': '/projects/',
+  'gallery': '/gallery/',
 };
 
 const PATH_TO_KEY = new Map<string, RouteKey>(
@@ -27,7 +27,7 @@ const PATH_TO_KEY = new Map<string, RouteKey>(
 );
 
 // Old hash routes that were not plain pages map straight to static files.
-const LEGACY_STATIC = /^(project_articles_v2\/[\w-]+\.html|(cips-net|cxr-lt|ecg-free-echo|lung-digital-twin|taru-net)\/(index\.html)?)$/;
+const LEGACY_STATIC = /^(articles\/[\w-]+\.html|(cips-net|cxr-lt|ecg-free-echo|lung-digital-twin|taru-net)\/(index\.html)?)$/;
 
 /** Normalise "/research", "/research.html" and "/research/" to "/research/". */
 function normalisePath(pathname: string) {
@@ -51,7 +51,8 @@ export function legacyHashTarget(hash: string): string | null {
   const suffix = query ? `?${query}` : '';
   if (!rawPath || rawPath === 'index.html' || rawPath === 'contact.html') return `/${suffix}`;
   if (LEGACY_STATIC.test(rawPath)) return `/${rawPath.replace(/index\.html$/, '')}`;
-  const key = (rawPath === 'experience.html' ? 'experiences.html' : rawPath) as RouteKey;
+  const name = rawPath.replace(/\.html$/, '');
+  const key = (name === 'experiences' ? 'experience' : name) as RouteKey;
   if (key in ROUTE_PATHS) return `${ROUTE_PATHS[key as keyof typeof ROUTE_PATHS]}${suffix}`;
   return `/${suffix}`;
 }
