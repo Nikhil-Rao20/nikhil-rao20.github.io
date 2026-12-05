@@ -102,19 +102,38 @@ function startServer(template) {
   return new Promise((resolve) => server.listen(PORT, () => resolve(server)));
 }
 
-async function connectChrome(chromePath) {
+// Start headless Chrome and wait for its DevTools endpoint. CI runners can be
+// slow to cold-start Chrome, so wait up to 30 s and retry once; on failure,
+// print Chrome's own stderr so the cause shows up in the build log.
+async function launchChrome(chromePath) {
   const profile = mkdtempSync(join(tmpdir(), 'prerender-'));
   const chrome = spawn(chromePath, [
-    '--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check',
-    '--hide-scrollbars', `--remote-debugging-port=${DEBUG_PORT}`, `--user-data-dir=${profile}`, 'about:blank',
-  ], { stdio: 'ignore' });
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run',
+    '--no-default-browser-check', '--hide-scrollbars', `--remote-debugging-port=${DEBUG_PORT}`,
+    `--user-data-dir=${profile}`, 'about:blank',
+  ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  let stderr = '';
+  chrome.stderr.on('data', (chunk) => { stderr = (stderr + chunk).slice(-4000); });
+  let exited = false;
+  chrome.on('exit', () => { exited = true; });
+  chrome.on('error', (err) => { stderr += `\nspawn error: ${err.message}`; exited = true; });
 
-  let version;
-  for (let attempt = 0; attempt < 50 && !version; attempt += 1) {
+  let version = null;
+  for (let attempt = 0; attempt < 150 && !version && !exited; attempt += 1) {
     await sleep(200);
     version = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`).then((r) => r.json()).catch(() => null);
   }
-  if (!version) throw new Error('Chrome did not start');
+  if (!version) chrome.kill();
+  return { chrome, version, stderr };
+}
+
+async function connectChrome(chromePath) {
+  let { chrome, version, stderr } = await launchChrome(chromePath);
+  if (!version) {
+    console.warn('Chrome did not start on the first try, retrying once...');
+    ({ chrome, version, stderr } = await launchChrome(chromePath));
+  }
+  if (!version) throw new Error(`Chrome did not start (${chromePath}).\nChrome stderr:\n${stderr || '(empty)'}`);
   const target = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/new?about:blank`, { method: 'PUT' }).then((r) => r.json());
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
