@@ -35,12 +35,6 @@ export function Home() {
                     RGUKT Nuzvid
                   </td>
                 </tr>
-                {/*  <tr>
-              <td style={{"width":"30px"}}><i className="fas fa-university"></i></td>
-              <td>
-                University of California, Berkeley
-              </td>
-            </tr>  */}
                 <tr>
                   <td><i className="fas fa-at"></i></td>
                   <td><a href="mailto:nikhil01446@gmail.com">nikhil01446@gmail.com</a></td>
@@ -132,17 +126,6 @@ export function Home() {
               </ul>
             </div>
 
-            {/*  <h3 className="push-down-3"><span>Current Affiliations</span></h3>
-        <ul id="affiliations">
-          <li>
-            <a href="https://mbzuai.ac.ae/" target="_blank" rel="noopener noreferrer">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)</a>, Abu Dhabi, UAE<br />
-            <span className="workplace"><em>PhD Student</em></span>
-          </li>
-          <li>
-            <a href="https://humancompatible.ai/" target="_blank" rel="noopener noreferrer">Center for Human-Compatible AI (CHAI)</a>, UC Berkeley<br />
-            <span className="workplace"><em>Research Intern</em></span>
-          </li>
-        </ul>  */}
 
 
 

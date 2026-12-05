@@ -5,7 +5,6 @@ export function Projects() {
   
   <div className="spacer-div-3 hidden-xs hidden-xs"></div>
 
-  {/*  <div id="main-container" className="container"></div>  */}
 
   {/*  Main content  */}
   <div id="main-container" className="container">
@@ -24,23 +23,6 @@ export function Projects() {
     <div className="project-category">
       <h3 className="push-down-4"><span>Research Projects</span></h3>
 
-      {/*  <div className="project-item">
-        <div className="project-image">
-          <a href="/assets/project_articles/project1.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/brain_MRI.png" alt="Illustration of how MRI works: a patient lies inside the scanner magnets while radiofrequency coils pick up signals from aligned protons, for the Alzheimer's brain MRI project" /></a>
-        </div>
-        <div className="project-content">
-          <h4 className="project-title"><a href="/assets/project_articles/project1.html" target="_blank">Brain MRI Imaging: Alzheimer's Disease Detection</a></h4>
-          <p className="project-summary">A research project on the detection of Alzheimer's disease using brain MRI images. The project aims to develop a deep learning model that can accurately detect Alzheimer's disease from brain MRI images.</p>
-          <div className="project-tags">
-
-            <span className="project-tag">Alzheimer's Disease</span>
-            <span className="project-tag">Deep Learning</span>
-            <span className="project-tag">Medical Imaging</span>
-            <span className="project-tag">Computer Vision</span>
-          </div>
-          <a href="/assets/project_articles/project1.html" className="project-link" target="_blank">View Research Details &rarr;</a>
-        </div>
-      </div>  */}
 
 
       <div className="project-item">
@@ -128,22 +110,6 @@ export function Projects() {
         </div>
       </div>
 
-      {/*  <div className="project-item">
-        <div className="project-image">
-          <a href="/assets/project1.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/caslity.png" alt="Causality-aware OCT classification pipeline" /></a>
-        </div>
-        <div className="project-content">
-          <h4 className="project-title"><a href="/assets/project1.html" target="_blank">Stanford Molecular Imaging Fellowship Report</a></h4>
-          <p className="project-summary"> adsfasf asfasdf sadfsadf sdafa fas dfa sdf afdshfjkashf  fhjfkasf</p>
-          <div className="project-tags">
-            <span className="project-tag">Molecular Imaging</span>
-            <span className="project-tag">Brain MRI</span>
-            <span className="project-tag">Alzheimer's Disease</span>
-            <span className="project-tag">Deep Learning</span>
-          </div>
-          <a href="/assets/project1.html" className="project-link" target="_blank">View Research Details &rarr;</a>
-        </div>
-      </div>  */}
 
     </div>
 
