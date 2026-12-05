@@ -69,19 +69,23 @@
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="../research_paper_static/css/bulma.min.css">
-  <link rel="stylesheet" href="../research_paper_static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="../research_paper_static/css/bulma-slider.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="../research_paper_static/css/index.css">
   <link rel="stylesheet" href="../research_paper_static/css/gradcam-explorer.css">
   
   <!-- Scripts -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="../research_paper_static/js/fontawesome.all.min.js"></script>
-  <script src="../research_paper_static/js/bulma-carousel.min.js"></script>
-  <script src="../research_paper_static/js/bulma-slider.min.js"></script>
-  <script src="../research_paper_static/js/index.js"></script>
+  <script>
+    // Mobile menu: the burger toggles the navbar menu.
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.navbar-burger').forEach(function (burger) {
+        burger.addEventListener('click', function () {
+          var open = burger.classList.toggle('is-active');
+          document.querySelectorAll('.navbar-menu').forEach(function (menu) { menu.classList.toggle('is-active', open); });
+        });
+      });
+    });
+  </script>
   
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
