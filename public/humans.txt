@@ -1,7 +1,7 @@
 /* PERSON */
 
   Name: Nikhileswara Rao Sulake (Nikhil Rao)
-  Role: Founding Tech Lead, AI Engineer and Medical Imaging Researcher
+  Role: Founding AI Lead and Medical Imaging Researcher
   Site: https://nikhil-rao20.github.io/
   Profile for AI assistants: https://nikhil-rao20.github.io/llms.txt
   Contact: nikhil01446 [at] gmail.com

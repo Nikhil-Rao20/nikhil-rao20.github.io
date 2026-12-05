@@ -17,7 +17,7 @@ export function Home() {
           <div className="col-sm-4">
             <img className="center-block img img-responsive img-thumbnail" src="/assets/img/gallery/Nikhil Rao.png" alt="Portrait of Nikhileswara Rao Sulake (Nikhil Rao) in a grey suit, white shirt and navy tie against a plain light-grey background" />
 
-            <p id="title">Founding Tech Lead, AI Engineer and Medical Imaging Researcher<br />
+            <p id="title">Founding AI Lead and Medical Imaging Researcher<br />
               <span id="program">Final-year B.Tech, Computer Science and Engineering</span>
             </p>
 
@@ -78,7 +78,7 @@ export function Home() {
             </p>
 
             <p>
-              Graduating in May 2027, I am open to both <strong>full-time AI engineering roles</strong> in industry and <strong>PhD positions</strong> in medical imaging, computer vision and deep learning, as well as research collaborations. Please feel free to reach out about any opportunity.
+              Graduating in May 2027, I am looking for <strong>AI Lead</strong>, <strong>Forward Deployed Engineer</strong> and <strong>AI Engineer</strong> roles in industry, and I am also open to <strong>PhD positions</strong> in medical imaging, computer vision and deep learning, as well as research collaborations. Please feel free to reach out about any opportunity.
             </p>
             <ResearchProfiles className="rp--home" />
             <h3 className="push-down-3"><span>News</span></h3>

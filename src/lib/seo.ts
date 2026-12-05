@@ -17,7 +17,7 @@ const PAGES: Record<RouteKey, PageSeo> = {
   'index.html': {
     title: `${NAME} (Nikhil Rao) | AI and Medical Imaging`,
     description:
-      'Nikhileswara Rao Sulake (Nikhil Rao): founding tech lead, AI engineer and medical-imaging researcher at TANUH (IISc), Johns Hopkins University and MBZUAI.',
+      'Nikhileswara Rao Sulake (Nikhil Rao): founding AI lead and medical-imaging researcher at TANUH (IISc), Johns Hopkins University and MBZUAI.',
     index: true,
     pageType: 'ProfilePage',
   },

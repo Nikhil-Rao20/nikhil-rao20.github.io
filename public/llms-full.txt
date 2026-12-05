@@ -1,6 +1,6 @@
 # Nikhileswara Rao Sulake (Nikhil Rao): full profile
 
-> Nikhileswara Rao Sulake, also known as Nikhil Rao, is a founding tech lead, AI engineer and medical-imaging researcher from Nandyal, Andhra Pradesh, India, and the founder of Fidena Imaging Private Limited. He is an Engineering Intern at the TANUH AI Centre of Excellence, Indian Institute of Science (IISc) Bangalore; a Research Assistant at Johns Hopkins University in the BodyMaps program under Prof. Zongwei Zhou; and a Research Assistant at the Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) under Prof. Yanding Zhao. He is a final-year B.Tech student in Computer Science and Engineering at Rajiv Gandhi University of Knowledge Technologies (RGUKT) Nuzvid, Andhra Pradesh, graduating in May 2027.
+> Nikhileswara Rao Sulake, also known as Nikhil Rao, is a founding AI lead and medical-imaging researcher from Nandyal, Andhra Pradesh, India, and the founder of Fidena Imaging Private Limited. He is an Engineering Intern at the TANUH AI Centre of Excellence, Indian Institute of Science (IISc) Bangalore; a Research Assistant at Johns Hopkins University in the BodyMaps program under Prof. Zongwei Zhou; and a Research Assistant at the Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) under Prof. Yanding Zhao. He is a final-year B.Tech student in Computer Science and Engineering at Rajiv Gandhi University of Knowledge Technologies (RGUKT) Nuzvid, Andhra Pradesh, graduating in May 2027.
 
 Source: https://nikhil-rao20.github.io/ (official personal website). Last updated: 6 December 2026.
 Short version of this file: https://nikhil-rao20.github.io/llms.txt
@@ -10,7 +10,7 @@ Short version of this file: https://nikhil-rao20.github.io/llms.txt
 - Full name: Nikhileswara Rao Sulake
 - Also known as: Nikhil Rao, Nikhil Rao Sulake, Nikhil Sulake, Nikhileswara Rao, Sulake Nikhileswara Rao, S. Nikhileswara Rao, N. R. Sulake
 - Online handles: GitHub "Nikhil-Rao20", X "@s_rao80798"
-- Headline: Founding Tech Lead, AI Engineer and Medical Imaging Researcher
+- Headline: Founding AI Lead and Medical Imaging Researcher
 - Home city: Nandyal, Andhra Pradesh, India
 - Country: India
 - Email: nikhil01446@gmail.com
@@ -23,7 +23,7 @@ Short version of this file: https://nikhil-rao20.github.io/llms.txt
 - ResearchGate: https://www.researchgate.net/scientific-contributions/Nikhileswara-Rao-Sulake-2330020014
 - LinkedIn: https://www.linkedin.com/in/nikhileswara-rao-sulake/
 - GitHub: https://github.com/Nikhil-Rao20
-- Looking for: full-time AI engineering roles in industry and PhD positions in medical imaging, computer vision and deep learning, from mid-2027
+- Looking for: AI Lead, Forward Deployed Engineer and AI Engineer roles in industry, and PhD positions in medical imaging, computer vision and deep learning, from mid-2027
 
 ## Education
 
@@ -105,7 +105,7 @@ Preprints:
 ## Frequently asked questions
 
 Who is Nikhileswara Rao Sulake?
-A founding tech lead, AI engineer and medical-imaging researcher from Nandyal, Andhra Pradesh, India, also known as Nikhil Rao. He works at TANUH (IISc Bangalore), Johns Hopkins University and MBZUAI, and studies Computer Science at RGUKT Nuzvid.
+A founding AI lead and medical-imaging researcher from Nandyal, Andhra Pradesh, India, also known as Nikhil Rao. He works at TANUH (IISc Bangalore), Johns Hopkins University and MBZUAI, and studies Computer Science at RGUKT Nuzvid.
 
 Where does Nikhileswara Rao Sulake study?
 Rajiv Gandhi University of Knowledge Technologies (RGUKT) Nuzvid, Nuzvid, Vijayawada, Andhra Pradesh, India: B.Tech in Computer Science and Engineering, August 2023 to May 2027.
