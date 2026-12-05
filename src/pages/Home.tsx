@@ -1,3 +1,4 @@
+import '../styles/pages/home.css';
 import { ResearchProfiles } from '../components/ResearchProfiles';
 
 export function Home() {

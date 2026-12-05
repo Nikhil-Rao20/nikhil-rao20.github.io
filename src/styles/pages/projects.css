@@ -1,0 +1,138 @@
+/* Projects page styles. Scoped to the page with :where([data-page]) (adds no specificity),
+   so they do not leak onto other pages after client-side navigation. */
+:where([data-page="projects"]) .project-category {
+  margin-bottom: 3rem;
+}
+:where([data-page="projects"]) .project-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+:where([data-page="projects"]) .project-item:last-child {
+  border-bottom: none;
+}
+:where([data-page="projects"]) .project-image {
+  flex-shrink: 0;
+  width: 250px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  background-color: #ffffff;
+}
+:where([data-page="projects"]) .project-image img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: transform 0.3s ease;
+  border-radius: 8px;
+}
+:where([data-page="projects"]) .project-image a:hover img {
+  transform: scale(1.05);
+}
+:where([data-page="projects"]) .project-content {
+  flex-grow: 1;
+}
+:where([data-page="projects"]) .project-title {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #20364c;
+}
+:where([data-page="projects"]) .project-title a {
+  color: #20364c;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+:where([data-page="projects"]) .project-title a:hover {
+  color: #1585cf;
+  text-decoration: none;
+}
+:where([data-page="projects"]) .project-summary {
+  font-size: 1.5rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+:where([data-page="projects"]) .project-link {
+  font-weight: 500;
+  color: #1585cf;
+  text-decoration: none;
+  font-size: 1.5rem;
+  transition: all 0.2s;
+}
+:where([data-page="projects"]) .project-link:hover {
+  color: #1585cf;
+  border-bottom: 1px dashed #1585cf;
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+:where([data-page="projects"]) .project-tags {
+  margin-top: 0.5rem;
+}
+:where([data-page="projects"]) .project-tag {
+  display: inline-block;
+  background: #f0f0f0;
+  color: #666;
+  padding: 0.2rem 0.8rem;
+  border-radius: 15px;
+  font-size: 1.2rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+@media (max-width: 768px) {
+  :where([data-page="projects"]) .project-item {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  :where([data-page="projects"]) .project-image {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  :where([data-page="projects"]) .project-image img {
+    height: 200px;
+    object-fit: contain;
+    object-position: center;
+  }
+  :where([data-page="projects"]) .project-title {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+  :where([data-page="projects"]) .project-summary {
+    font-size: 1.35rem;
+    text-align: center;
+  }
+  :where([data-page="projects"]) .project-link {
+    font-size: 1.35rem;
+    display: block;
+    text-align: center;
+  }
+  :where([data-page="projects"]) .project-tags {
+    text-align: center;
+  }
+  :where([data-page="projects"]) #main-container h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+}
+@media (max-width: 480px) {
+  :where([data-page="projects"]) .project-title {
+    font-size: 1.3rem;
+  }
+  :where([data-page="projects"]) .project-summary,
+  :where([data-page="projects"]) .project-link {
+    font-size: 1.25rem;
+  }
+  :where([data-page="projects"]) .project-tag {
+    font-size: 1.1rem;
+    padding: 0.15rem 0.6rem;
+  }
+  :where([data-page="projects"]) #main-container h1 {
+    font-size: 1.8rem;
+  }
+}

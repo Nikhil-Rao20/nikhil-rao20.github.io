@@ -140,3 +140,20 @@ html.dark #main-container .rpt__link:hover { color: #6fa8dc; }
   #main-container .rpt__list { gap: 2px 13px; }
   #main-container .rpt__link { font-size: 1.34rem; }
 }
+
+/* Research page: mobile list and heading sizes (moved from the old generated page data). */
+@media (max-width: 767px) {
+  :where([data-page="research"]) #main-container ul li {
+    font-size: 1.35rem;
+    line-height: 1.6;
+  }
+  :where([data-page="research"]) #main-container h3 {
+    font-size: 1.6rem;
+    margin-top: 2rem !important;
+  }
+}
+@media (max-width: 480px) {
+  :where([data-page="research"]) #main-container ul li {
+    font-size: 1.25rem;
+  }
+}

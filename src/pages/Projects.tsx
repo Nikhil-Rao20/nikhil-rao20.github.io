@@ -1,3 +1,5 @@
+import '../styles/pages/projects.css';
+
 export function Projects() {
   return (
     <>

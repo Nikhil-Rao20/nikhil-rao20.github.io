@@ -1,4 +1,8 @@
+import '../styles/pages/gallery.css';
+import { useTabFilter } from '../hooks/useTabFilter';
+
 export function Gallery() {
+  useTabFilter('.gallery-tab', '.gallery-item', 'research');
   return (
     <>
       

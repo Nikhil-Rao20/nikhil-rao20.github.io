@@ -1,7 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
-import { usePageHead, usePageInteractions, usePageScripts } from './components/PageRenderer';
-import type { MigratedPage as MigratedPageData } from './generated/pages';
-import { usePages } from './lib/pages';
+import { useEffect, useState } from 'react';
 import { SiteLayout } from './components/SiteLayout';
 import { ScrollToTop } from './components/ScrollToTop';
 import { legacyHashTarget, navigate, routeFromPath, ROUTE_PATHS, type RouteKey } from './lib/routes';
@@ -70,36 +67,17 @@ function ContentReady() {
   return null;
 }
 
-function StandalonePageWrapper({ route, children }: { route: string; children: React.ReactNode }) {
+function PageShell({ route, children }: { route: RouteKey; children: React.ReactNode }) {
   return (
     <SiteLayout route={route}>
       <main>
-        <div className="page-content">
+        <div className="page-content" data-page={route.replace('.html', '')}>
           <Suspense fallback={<Loader className="h-[60vh] w-full" />}>{children}<ContentReady /></Suspense>
         </div>
       </main>
       <ScrollToTop />
     </SiteLayout>
   );
-}
-
-function MigratedPageWrapper({ route, children }: { route: string; children: React.ReactNode }) {
-  const pages = usePages();
-  if (!pages) {
-    return <SiteLayout route={route}><main><Loader className="h-[60vh] w-full" /></main></SiteLayout>;
-  }
-  return <MigratedPage page={pages.get(route)!}>{children}</MigratedPage>;
-}
-
-function MigratedPage({ page, children }: { page: MigratedPageData; children: React.ReactNode }) {
-  const container = useRef<HTMLDivElement>(null);
-  usePageHead(page);
-  usePageInteractions(container, page.route);
-  usePageScripts(page, container);
-
-  const content = <div ref={container} className="page-content"><Suspense fallback={<Loader className="h-[60vh] w-full" />}>{children}<ContentReady /></Suspense></div>;
-  if (!page.portfolioChrome) return <main>{content}</main>;
-  return <SiteLayout route={page.route}><main>{content}</main><ScrollToTop /></SiteLayout>;
 }
 
 function NotFound() {
@@ -135,14 +113,14 @@ export default function App() {
   }, []);
 
   switch (route) {
-    case 'index.html': return <MigratedPageWrapper route={route}><Home /></MigratedPageWrapper>;
-    case 'research.html': return <MigratedPageWrapper route={route}><Research /></MigratedPageWrapper>;
-    case 'experiences.html': return <MigratedPageWrapper route={route}><Experiences /></MigratedPageWrapper>;
-    case 'projects.html': return <MigratedPageWrapper route={route}><Projects /></MigratedPageWrapper>;
-    case 'prev_projects.html': return <MigratedPageWrapper route={route}><PrevProjects /></MigratedPageWrapper>;
-    case 'gallery.html': return <MigratedPageWrapper route={route}><Gallery /></MigratedPageWrapper>;
-    case 'cv.html': return <StandalonePageWrapper route={route}><CV /></StandalonePageWrapper>;
-    case 'products.html': return <StandalonePageWrapper route={route}><Products /></StandalonePageWrapper>;
+    case 'index.html': return <PageShell route={route}><Home /></PageShell>;
+    case 'research.html': return <PageShell route={route}><Research /></PageShell>;
+    case 'experiences.html': return <PageShell route={route}><Experiences /></PageShell>;
+    case 'projects.html': return <PageShell route={route}><Projects /></PageShell>;
+    case 'prev_projects.html': return <PageShell route={route}><PrevProjects /></PageShell>;
+    case 'gallery.html': return <PageShell route={route}><Gallery /></PageShell>;
+    case 'cv.html': return <PageShell route={route}><CV /></PageShell>;
+    case 'products.html': return <PageShell route={route}><Products /></PageShell>;
     default: return <NotFound />;
   }
 }

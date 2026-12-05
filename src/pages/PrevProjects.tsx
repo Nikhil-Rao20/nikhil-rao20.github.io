@@ -1,4 +1,8 @@
+import '../styles/pages/prev-projects.css';
+import { useTabFilter } from '../hooks/useTabFilter';
+
 export function PrevProjects() {
+  useTabFilter('.project-tab', '.project-card', 'research');
   return (
     <>
       
