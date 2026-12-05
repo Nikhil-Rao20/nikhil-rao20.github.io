@@ -11,7 +11,6 @@ const Home = lazy(() => import('./pages/Home').then(m => ({ default: m.Home })))
 const Research = lazy(() => import('./pages/Research').then(m => ({ default: m.Research })));
 const Experiences = lazy(() => import('./pages/Experiences').then(m => ({ default: m.Experiences })));
 const Projects = lazy(() => import('./pages/Projects').then(m => ({ default: m.Projects })));
-const PrevProjects = lazy(() => import('./pages/PrevProjects').then(m => ({ default: m.PrevProjects })));
 const Gallery = lazy(() => import('./pages/Gallery').then(m => ({ default: m.Gallery })));
 const CV = lazy(() => import('./pages/CV').then(m => ({ default: m.CV })));
 const Products = lazy(() => import('./pages/Products').then(m => ({ default: m.Products })));
@@ -117,7 +116,6 @@ export default function App() {
     case 'research.html': return <PageShell route={route}><Research /></PageShell>;
     case 'experiences.html': return <PageShell route={route}><Experiences /></PageShell>;
     case 'projects.html': return <PageShell route={route}><Projects /></PageShell>;
-    case 'prev_projects.html': return <PageShell route={route}><PrevProjects /></PageShell>;
     case 'gallery.html': return <PageShell route={route}><Gallery /></PageShell>;
     case 'cv.html': return <PageShell route={route}><CV /></PageShell>;
     case 'products.html': return <PageShell route={route}><Products /></PageShell>;

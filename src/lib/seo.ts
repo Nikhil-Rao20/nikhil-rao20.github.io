@@ -56,12 +56,6 @@ const PAGES: Record<RouteKey, PageSeo> = {
     index: true,
     pageType: 'CollectionPage',
   },
-  'prev_projects.html': {
-    title: `Previous Projects | ${NAME}`,
-    description: 'Earlier research and development projects by Nikhileswara Rao Sulake.',
-    index: false, // thin overlap with /projects/
-    pageType: 'CollectionPage',
-  },
   'gallery.html': { title: `Gallery | ${NAME}`, description: 'Photo gallery.', index: false, pageType: 'WebPage' },
   'not-found': { title: `Page not found | ${NAME}`, description: 'This page does not exist.', index: false, pageType: 'WebPage' },
 };

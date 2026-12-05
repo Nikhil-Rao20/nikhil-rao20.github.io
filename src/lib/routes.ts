@@ -9,7 +9,6 @@ export type RouteKey =
   | 'cv.html'
   | 'projects.html'
   | 'products.html'
-  | 'prev_projects.html'
   | 'gallery.html'
   | 'not-found';
 
@@ -20,7 +19,6 @@ export const ROUTE_PATHS: Record<Exclude<RouteKey, 'not-found'>, string> = {
   'cv.html': '/cv/',
   'products.html': '/products/',
   'projects.html': '/projects/',
-  'prev_projects.html': '/prev-projects/',
   'gallery.html': '/gallery/',
 };
 
@@ -36,7 +34,6 @@ function normalisePath(pathname: string) {
   let path = pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
   if (!path.endsWith('/')) path += '/';
   if (path === '/experiences/') path = '/experience/';
-  if (path === '/prev_projects/') path = '/prev-projects/';
   return path;
 }
 

@@ -16,7 +16,7 @@ export function Home() {
 
         <div className="row">
           <div className="col-sm-4">
-            <img className="center-block img img-responsive img-thumbnail" src="/assets/img/gallery/Nikhil Rao.png" alt="Portrait of Nikhileswara Rao Sulake (Nikhil Rao) in a grey suit, white shirt and navy tie against a plain light-grey background" />
+            <img className="center-block img img-responsive img-thumbnail" src="/assets/img/nikhileswara-rao-sulake.png" alt="Portrait of Nikhileswara Rao Sulake (Nikhil Rao) in a grey suit, white shirt and navy tie against a plain light-grey background" />
 
             <p id="title">Founding AI Lead and Medical Imaging Researcher<br />
               <span id="program">Final-year B.Tech, Computer Science and Engineering</span>

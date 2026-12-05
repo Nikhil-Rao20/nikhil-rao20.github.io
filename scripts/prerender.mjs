@@ -26,7 +26,6 @@ const ROUTES = [
   { path: '/cv/', sitemap: true, sources: ['src/pages/CV.tsx', 'public/assets/Nikhileswara_Rao_Sulake_Industry_CV.pdf', 'public/assets/Nikhileswara_Rao_Sulake_Academic_CV.pdf'] },
   { path: '/products/', sitemap: true, sources: ['src/pages/Products.tsx'] },
   { path: '/projects/', sitemap: true, sources: ['src/pages/Projects.tsx'] },
-  { path: '/prev-projects/', sitemap: false }, // thin overlap with /projects/, marked noindex
   { path: '/gallery/', sitemap: false }, // private page, marked noindex
 ];
 const NOT_FOUND_PROBE = '/__not-found__/';
