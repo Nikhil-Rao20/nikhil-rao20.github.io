@@ -207,3 +207,11 @@ body {
   /* Justified text leaves big gaps on narrow screens. */
   .has-text-justified { text-align: left !important; }
 }
+
+/* Phones: keep wide content inside the screen (no sideways page scroll). */
+@media (max-width: 768px) {
+  .tag.is-medium { white-space: normal; height: auto; line-height: 1.4; padding: 0.4em 0.8em; text-align: center; max-width: 100%; }
+  table.table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  pre { max-width: 100%; overflow-x: auto; }
+  pre code, code { white-space: pre-wrap; word-break: break-word; }
+}
