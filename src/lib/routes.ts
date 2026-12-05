@@ -32,7 +32,7 @@ const PATH_TO_KEY = new Map<string, RouteKey>(
 const LEGACY_STATIC = /^(project_articles_v2\/[\w-]+\.html|(cips-net|cxr-lt|ecg-free-echo|lung-digital-twin|taru-net)\/(index\.html)?)$/;
 
 /** Normalise "/research", "/research.html" and "/research/" to "/research/". */
-export function normalisePath(pathname: string) {
+function normalisePath(pathname: string) {
   let path = pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
   if (!path.endsWith('/')) path += '/';
   if (path === '/experiences/') path = '/experience/';

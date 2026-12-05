@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ROUTE_PATHS, type RouteKey } from './routes';
 
-export const SITE_URL = 'https://nikhil-rao20.github.io';
+const SITE_URL = 'https://nikhil-rao20.github.io';
 const NAME = 'Nikhileswara Rao Sulake';
 const PERSON = { '@id': `${SITE_URL}/#person` };
 const WEBSITE = { '@id': `${SITE_URL}/#website` };
