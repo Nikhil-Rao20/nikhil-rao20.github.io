@@ -180,7 +180,7 @@
 
       <div style="display:flex;gap:16px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin:20px 0 6px;">
         <div style="flex:1;min-width:180px;max-width:300px;text-align:center;">
-          <img class="article-img" src="../assets/img/projects/dristi/drone_flying.gif" alt="The DRISTI drone hovering in clear blue sky above tree-covered hills during a field test." style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
+          <video class="article-img" src="../assets/img/projects/dristi/drone_flying.mp4" poster="../assets/img/projects/dristi/drone_flying_poster.jpg" width="480" height="600" muted loop playsinline preload="none" data-autoplay aria-label="The DRISTI drone hovering in clear blue sky above tree-covered hills during a field test." style="width:100%;height:380px;object-fit:cover;margin:0;"></video>
         </div>
         <div style="flex:1;min-width:240px;max-width:460px;text-align:center;">
           <img class="article-img" src="../assets/img/projects/dristi/drone_closeup.png" alt="Close-up of the DRISTI drone's wired electronics on a table at the SIH Hardware Edition Grand Finale 2025, with team members and the event screen behind." style="width:100%;height:380px;object-fit:cover;margin:0;" onerror="this.style.display='none'">
@@ -196,7 +196,7 @@
       <p>Person detection is performed by Leaf YOLO, a lightweight variant of the YOLO (You Only Look Once) single-shot object detection family. YOLO processes the complete image in a single forward pass and directly regresses bounding box coordinates and class probabilities, making it substantially faster than two-stage detectors while maintaining competitive accuracy at small model sizes. The nano configuration was selected specifically for its minimal parameter count and memory footprint, enabling real-time inference at approximately <strong>15 frames per second</strong> on the Raspberry Pi's ARM processor without GPU acceleration — a non-negotiable constraint given that the companion computer must simultaneously sustain video capture, AI inference, MAVLink telemetry, and delivery actuation on a power-limited embedded platform.</p>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../assets/img/projects/dristi/drone_analysis_video.gif" alt="Drone camera frames over a grass field with green bounding boxes from the Leaf YOLO nano model around each detected person in groups of people." style="max-width:720px;display:inline-block;" onerror="this.style.display='none'">
+        <video class="article-img" src="../assets/img/projects/dristi/drone_analysis_video.mp4" poster="../assets/img/projects/dristi/drone_analysis_video_poster.jpg" width="480" height="272" muted loop playsinline preload="none" data-autoplay aria-label="Drone camera frames over a grass field with green bounding boxes from the Leaf YOLO nano model around each detected person in groups of people." style="max-width:720px;display:inline-block;height:auto;"></video>
         <div class="img-caption">Fig. 3: Leaf YOLO nano inference on the live drone camera feed at 3&ndash;5 m operational altitude.</div>
       </div>
 
@@ -387,5 +387,19 @@
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
   <script src="../js/main.js"></script>
 
+  <script>
+    // Looping clips start only when they scroll into view (they load nothing before that).
+    (function () {
+      var clips = document.querySelectorAll('video[data-autoplay]');
+      var start = function (v) { v.autoplay = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      if (!('IntersectionObserver' in window)) { clips.forEach(start); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) start(e.target); else e.target.pause();
+        });
+      }, { rootMargin: '200px 0px' });
+      clips.forEach(function (v) { io.observe(v); });
+    })();
+  </script>
 </body>
 </html>
