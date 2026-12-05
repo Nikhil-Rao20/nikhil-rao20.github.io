@@ -1,0 +1,29 @@
+/* Shared type scale for the project article pages (project_articles_v2/*).
+   Matches the main site: h1 34/26px, h2 24/21px, h3 19/17px, body 16/15px.
+   Each article page also has its own inline <style>; this file is linked
+   after it so one place sets the sizes for all of them. Root font is 10px. */
+.article-hero .hero-title { font-size: 3.4rem !important; line-height: 1.25 !important; }
+.article-body p,
+.article-body li,
+.article-body .abstract-box p { font-size: 1.6rem !important; line-height: 1.7 !important; }
+.article-body h2 { font-size: 2.4rem !important; line-height: 1.3 !important; }
+.article-body h3 { font-size: 1.9rem !important; line-height: 1.35 !important; }
+.article-body h4,
+.article-body .highlight-box h4 { font-size: 1.6rem !important; }
+.article-body .img-caption,
+.article-body figcaption { font-size: 1.4rem !important; line-height: 1.5 !important; }
+.article-body .table thead tr th,
+.article-body .table tbody tr td { font-size: 1.45rem !important; }
+
+@media (max-width: 767px) {
+  .article-hero .hero-title { font-size: 2.6rem !important; }
+  .article-body p,
+  .article-body li,
+  .article-body .abstract-box p { font-size: 1.5rem !important; }
+  .article-body h2 { font-size: 2.1rem !important; }
+  .article-body h3 { font-size: 1.7rem !important; }
+  .article-body .img-caption,
+  .article-body figcaption { font-size: 1.35rem !important; }
+  .article-body .table thead tr th,
+  .article-body .table tbody tr td { font-size: 1.35rem !important; }
+}

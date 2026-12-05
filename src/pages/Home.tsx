@@ -1,3 +1,5 @@
+import { ResearchProfiles } from '../components/ResearchProfiles';
+
 export function Home() {
   return (
     <>
@@ -13,9 +15,9 @@ export function Home() {
 
         <div className="row">
           <div className="col-sm-4">
-            <img className="center-block img img-responsive img-thumbnail" src="/assets/img/gallery/Nikhil Rao.png" alt="Nikhileswara Rao Sulake (Nikhil Rao)" />
+            <img className="center-block img img-responsive img-thumbnail" src="/assets/img/gallery/Nikhil Rao.png" alt="Portrait of Nikhileswara Rao Sulake (Nikhil Rao) in a grey suit, white shirt and navy tie against a plain light-grey background" />
 
-            <p id="title">AI Engineer &amp; Researcher<br />
+            <p id="title">Founding Tech Lead, AI Engineer and Medical Imaging Researcher<br />
               <span id="program">Final-year B.Tech, Computer Science and Engineering</span>
             </p>
 
@@ -24,7 +26,7 @@ export function Home() {
                 <tr>
                   <td style={{ "width": "30px" }}><i className="fas fa-home"></i></td>
                   <td>
-                    Vijayawada, India
+                    Nandyal, Andhra Pradesh, India
                   </td>
                 </tr>
                 <tr>
@@ -49,7 +51,7 @@ export function Home() {
                 </tr>
                 <tr>
                   <td><i className="fab fa-linkedin"></i></td>
-                  <td><a href="https://www.linkedin.com/in/nikhileswara-rao-sulake/" target="_blank">Linkedin</a></td>
+                  <td><a href="https://www.linkedin.com/in/nikhileswara-rao-sulake/" target="_blank">LinkedIn</a></td>
                 </tr>
                 <tr>
                   <td><i className="fas fa-file-pdf"></i></td>
@@ -63,12 +65,12 @@ export function Home() {
             <h1 className="home-name montserrat">Nikhileswara Rao Sulake <span className="home-name__alias">(Nikhil Rao)</span></h1>
             <p>
 
-              Hello, I'm a final-year undergraduate student in Computer Science and Engineering at <a href="https://rguktn.ac.in/" target="_blank" rel="noopener noreferrer">RGUKT (Rajiv Gandhi University of Knowledge Technologies)</a>, India. I build AI products and do research in deep learning, computer vision and medical imaging. I am currently an Engineering Intern at <a href="https://www.tanuh.ai/" target="_blank" rel="noopener noreferrer">TANUH AI CoE</a>, <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener noreferrer">IISc Bangalore</a> under the guidance of <a href="https://cds.iisc.ac.in/faculty/yalavarthy/">Prof. Phaneendra K. Yalavarthy</a> in the Renal Vertical. I am also a Research Assistant at <a href="https://www.jhu.edu/" target="_blank" rel="noopener noreferrer">Johns Hopkins University</a> in the BodyMaps program under the guidance of <a href="https://www.zongweiz.com/" target="_blank" rel="noopener noreferrer">Prof. Zongwei Zhou</a>, and at <a href="https://mbzuai.ac.ae/" target="_blank" rel="noopener noreferrer">MBZUAI</a>, Abu Dhabi under the guidance of <a href="https://mbzuai.ac.ae/academics/faculty-directory/yanding-zhao" target="_blank" rel="noopener noreferrer">Prof. Yanding Zhao</a>. Thank you for visiting my profile.<br /><br />
+              Hello, I'm a final-year undergraduate student in Computer Science and Engineering at <a href="https://rguktn.ac.in/" target="_blank" rel="noopener noreferrer">RGUKT (Rajiv Gandhi University of Knowledge Technologies)</a>, India. I build AI products and do research in deep learning, computer vision and medical imaging. I am currently an Engineering Intern at <a href="https://www.tanuh.ai/" target="_blank" rel="noopener noreferrer">TANUH AI CoE</a>, <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener noreferrer">IISc Bangalore</a> under the guidance of <a href="https://cds.iisc.ac.in/faculty/yalavarthy/">Prof. Phaneendra K. Yalavarthy</a> in the Renal Vertical. I am also a Research Assistant at <a href="https://www.jhu.edu/" target="_blank" rel="noopener noreferrer">Johns Hopkins University</a> in the BodyMaps program under the guidance of <a href="https://www.zongweiz.com/" target="_blank" rel="noopener noreferrer">Prof. Zongwei Zhou</a>, and at <a href="https://mbzuai.ac.ae/" target="_blank" rel="noopener noreferrer">MBZUAI</a>, Abu Dhabi under the guidance of <a href="https://mbzuai.ac.ae/academics/faculty-directory/yanding-zhao" target="_blank" rel="noopener noreferrer">Prof. Yanding Zhao</a>. I am also the founder of <a href="/products/#fidena">Fidena Imaging Pvt. Ltd.</a> Thank you for visiting my profile.<br /><br />
 
               I previously interned at <a href="https://med.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford Medicine</a> under the guidance of <a href="https://profiles.stanford.edu/arutselvan-natarajan" target="_blank" rel="noopener noreferrer">Dr. Arutselvan Natarajan</a> and{' '}
-              <a href="https://profiles.stanford.edu/frezghi-habte" target="_blank" rel="noopener noreferrer">Dr. Frezghi Habte</a>, and at <a href="http://www.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">IIT Kharagpur</a> with <a href="https://www.linkedin.com/in/partha-acharya-b7664b11/" target="_blank" rel="noopener noreferrer">Mr. Partha Acharya</a> (<a href="https://www.linkedin.com/company/tata-consultancy-services/" target="_blank" rel="noopener noreferrer">TCS Research, India</a>) and <a href="https://scholar.google.com/citations?user=yUEeCY0AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Subhamoy Mandal</a>.
-              I have also collaborated with <a href="https://iisc.ac.in/" target="_blank" rel="noopener noreferrer">IISc Bangalore</a> under the guidance of <a href="https://scholar.google.com/citations?user=8b7u3b8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Phaneendra Yalavarthy</a>, with <a href="https://hms.harvard.edu/" target="_blank" rel="noopener noreferrer">Harvard Medical School</a> under the guidance of <a href="https://scholar.google.com/citations?user=9u2zK7gAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Bhaskara Chintada</a> and also with <a href="https://www.ku.ac.ae/" target="_blank" rel="noopener noreferrer">Khalifa University of Science and Technology</a> under the guidance of <a href="https://scholar.google.com/citations?user=TMpGqLEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Iyyakutti Iyappan Ganapathi</a>, <a href="https://scholar.google.com/citations?user=M6QUSTwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Muhammad Owais</a> and <a href="https://scholar.google.com/citations?user=bCC3kdUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Irfan Hussain</a>.
-              In industry, I interned at  <a href="https://www.ntwo.ai/" target="_blank" rel="noopener noreferrer">Neural Nurture</a>, <a href="https://www.linkedin.com/company/parabola9/" target="_blank" rel="noopener noreferrer">Parabola9</a> & <a href="https://www.linkedin.com/company/coreai/" target="_blank" rel="noopener noreferrer">CoreAI</a>.
+              <a href="https://profiles.stanford.edu/frezghi-habte" target="_blank" rel="noopener noreferrer">Dr. Frezghi Habte</a>, and at <a href="http://www.iitkgp.ac.in/" target="_blank" rel="noopener noreferrer">IIT Kharagpur</a> with <a href="https://www.linkedin.com/in/partha-acharya-b7664b11/" target="_blank" rel="noopener noreferrer">Mr. Partha Acharya</a> (<a href="https://www.linkedin.com/company/tata-consultancy-services/" target="_blank" rel="noopener noreferrer">TCS Research, India</a>) and <a href="https://sites.google.com/site/smandalbiomed/home" target="_blank" rel="noopener noreferrer">Dr. Subhamoy Mandal</a>.
+              I have also collaborated with <a href="https://iisc.ac.in/" target="_blank" rel="noopener noreferrer">IISc Bangalore</a> under the guidance of <a href="https://cds.iisc.ac.in/faculty/yalavarthy/" target="_blank" rel="noopener noreferrer">Prof. Phaneendra K. Yalavarthy</a>, with <a href="https://hms.harvard.edu/" target="_blank" rel="noopener noreferrer">Harvard Medical School</a> under the guidance of <a href="https://scholar.google.com/citations?user=SRdx2PwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Bhaskara Chintada</a> and also with <a href="https://www.ku.ac.ae/" target="_blank" rel="noopener noreferrer">Khalifa University of Science and Technology</a> under the guidance of <a href="https://scholar.google.com/citations?user=TMpGqLEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Iyyakutti Iyappan Ganapathi</a>, <a href="https://scholar.google.com/citations?user=M6QUSTwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Dr. Muhammad Owais</a> and <a href="https://scholar.google.com/citations?user=bCC3kdUAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Prof. Irfan Hussain</a>.
+              In industry, I interned at <a href="https://www.ntwo.ai/" target="_blank" rel="noopener noreferrer">Neural Nurture</a> and worked at <a href="https://www.linkedin.com/company/parabola9/" target="_blank" rel="noopener noreferrer">Parabola9</a> & <a href="https://www.linkedin.com/company/coreai/" target="_blank" rel="noopener noreferrer">CoreAI</a>.
             </p>
 
             <p>
@@ -78,12 +80,15 @@ export function Home() {
             <p>
               Graduating in May 2027, I am open to both <strong>full-time AI engineering roles</strong> in industry and <strong>PhD positions</strong> in medical imaging, computer vision and deep learning, as well as research collaborations. Please feel free to reach out about any opportunity.
             </p>
+            <ResearchProfiles className="rp--home" />
             <h3 className="push-down-3"><span>News</span></h3>
             <div className="news-container">
               <ul id="news">
                 <li style={{ "marginBottom": "5px" }}><strong>[Nov 2026]</strong> Joined <a href="https://www.jhu.edu/" target="_blank" rel="noopener noreferrer">Johns Hopkins University</a> as a Research Assistant in the BodyMaps program under <a href="https://www.zongweiz.com/" target="_blank" rel="noopener noreferrer">Prof. Zongwei Zhou</a>, working on sparse-view CT reconstruction.</li>
 
                 <li style={{ "marginBottom": "5px" }}><strong>[Nov 2026]</strong> Our agentic tumour-board assistant <a href="https://vaidyx.tanuh.ai/" target="_blank" rel="noopener noreferrer"><strong>Vaidyx</strong></a> placed <strong>Top 3 of 1,400+ teams</strong> at the Health-a-thon 2026 Grand Finale (Cancer Care), Koita Foundation &amp; KCDH, IIT Bombay.</li>
+
+                <li style={{ "marginBottom": "5px" }}><strong>[Oct 2026]</strong> Founded <a href="/products/#fidena">Fidena Imaging Pvt. Ltd.</a></li>
 
                 <li style={{ "marginBottom": "5px" }}><strong>[Aug 2026]</strong> <a href="https://miccai.org/conference-awards/miccai-registration-and-travel-grants/" target="_blank" rel="noopener">MICCAI 2026 Travel Grant</a> awarded, one of 15 awarded.</li>
 
@@ -99,13 +104,13 @@ export function Home() {
                 <li style={{ "marginBottom": "5px" }}><strong>[May 2026]</strong> Joined as Engineering Intern in the Renal Vertical at <a href="https://www.tanuh.ai/" target="_blank" rel="noopener noreferrer">TANUH AI CoE</a>, <a href="https://www.iisc.ac.in/" target="_blank" rel="noopener noreferrer">IISc Bangalore</a> under the guidance of <a href="https://cds.iisc.ac.in/faculty/yalavarthy/">Prof. Phaneendra K. Yalavarthy</a>. Going to work on awesome kidney ultrasound projects, including eGFR estimation from US images and KFRE recalibration for the Indian population with patient-specific care.</li>
 
 
-                <li style={{ "marginBottom": "5px" }}><strong>[May 2026]</strong> We placed <a href="https://nha.gov.in/hackathon#:~:text=Nikhileswara%20Rao%20Sulake" target="_blank" rel="noopener">Top 2</a> at the <a href="https://nha.gov.in/hackathon" target="_blank" rel="noopener">AB PM-JAY Auto-Adjudication Hackathon</a> 2026 conducted by NHA and IISc Bangalore with IndiaAI for our solution on document forgery detection.</li>
+                <li style={{ "marginBottom": "5px" }}><strong>[May 2026]</strong> We won <a href="https://nha.gov.in/hackathon#:~:text=Nikhileswara%20Rao%20Sulake" target="_blank" rel="noopener">2nd Place (National)</a> at the <a href="https://nha.gov.in/hackathon" target="_blank" rel="noopener">AB PM-JAY Auto-Adjudication Hackathon</a> 2026 conducted by NHA and IISc Bangalore with IndiaAI for our solution on document forgery detection.</li>
 
 
                 <li style={{ "marginBottom": "5px" }}><strong>[Mar 2026]</strong> Two papers accepted at the IEEE Guwahati Subsection Conference (GCON) Conference 2026 presenting at IIT Guwahati, India. (<a href="https://ieeexplore.ieee.org/document/11648858" target="_blank" rel="noopener">[Paper1: Uncertainty Quantification]</a>, <a href="https://ieeexplore.ieee.org/document/11648417" target="_blank" rel="noopener">[Paper2: Multiphase MRI Segmentation]</a>)</li>
 
                 <li style={{ "marginBottom": "5px" }}>
-                  <strong>[Feb 2026]</strong> Top 5 at <a href="https://cxr-lt.github.io/CXR-LT-2026/#:~:text=5,0.0945" target="_blank" rel="noopener">CXR-LT 2026 Challenge</a> on Long-Tailed Chest X-ray Classification Benchmark at ISBI 2026.
+                  <strong>[Feb 2026]</strong> 5th place of 68 teams at the <a href="https://cxr-lt.github.io/CXR-LT-2026/#:~:text=5,0.0945" target="_blank" rel="noopener">CXR-LT 2026 Challenge</a> on Long-Tailed Chest X-ray Classification Benchmark at ISBI 2026.
                 </li>
 
                 <li style={{ "marginBottom": "5px" }}>
@@ -113,15 +118,15 @@ export function Home() {
                 </li>
 
                 <li style={{ "marginBottom": "5px" }}>
-                  <strong>[Jan 2026]</strong> Paper "YOLOv11 Architecture Explained" accepted as a Poster presentation at the Computer Vision Conference 2026, Netherlands.
+                  <strong>[Jan 2026]</strong> Released the preprint "YOLOv11 Architecture Explained".
                 </li>
 
                 <li style={{ "marginBottom": "5px" }}>
-                  <strong>[Nov 2025]</strong> Runner-Up at the Smart India Hackathon (SIH) finals on a disaster management project using drones and computer vision.
+                  <strong>[Nov 2025]</strong> Top 5 Finalists at the Smart India Hackathon (SIH) 2025 on a disaster management project using drones and computer vision.
                 </li>
 
                 <li style={{ "marginBottom": "5px" }}>
-                  <strong>[Nov 2025]</strong> Placed in the Top 10 of the IEEE EMBS BHI 2025 Data Challenge for depression analysis with our framework "<a href="https://github.com/Nikhil-Rao20/MINDER" target="_blank" rel="noopener">MINDER</a>".
+                  <strong>[Nov 2025]</strong> Finalist (Top 10, Track 1) at the IEEE EMBS BHI 2025 Data Challenge for depression analysis with our framework "<a href="https://github.com/Nikhil-Rao20/MINDER" target="_blank" rel="noopener">MINDER</a>".
                 </li>
 
               </ul>
@@ -144,13 +149,19 @@ export function Home() {
             <h3 className="push-down-3"><span>Education</span></h3>
             <ul id="education">
               <li>
-                Integrated B.Tech in Computer Science and Engineering (2021 – May 2027)<br />
-                <span className="university"><em>Rajiv Gandhi University of Knowledge Technologies, Andhra Pradesh, India</em></span>
+                B.Tech in Computer Science and Engineering (Aug 2023 – May 2027)<br />
+                <span className="university"><em>Rajiv Gandhi University of Knowledge Technologies, Nuzvid, Vijayawada, Andhra Pradesh, India</em></span>
                 <br />
-                <span className="university"><em>B.Tech CGPA: 8.96/10 &nbsp;|&nbsp; PUC CGPA: 9.88/10</em></span>
+                <span className="university"><em>CGPA: 8.96/10</em></span>
               </li>
               <li>
-                Certification in Artificial Intelligence and Machine Learning (June – Nov 2023)<br />
+                Pre-University Course (Dec 2021 – Aug 2023)<br />
+                <span className="university"><em>Rajiv Gandhi University of Knowledge Technologies, Nuzvid, Vijayawada, Andhra Pradesh, India</em></span>
+                <br />
+                <span className="university"><em>CGPA: 9.88/10</em></span>
+              </li>
+              <li>
+                DIAT Certified Artificial Intelligence Professional, Online Training and Certification Course on AI &amp; ML (June – Oct 2023)<br />
                 <span className="university"><em>Defence Research and Development Organisation (DRDO) & Defence Institute of Advanced Technology (DIAT), Pune</em></span>
                 <br />
                 <span className="university"><em>Grade: 9.2/10</em></span>

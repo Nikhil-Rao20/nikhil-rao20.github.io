@@ -158,7 +158,7 @@ body {
 
 /* Responsive Publication Title Sizing */
 .publication-title {
-  font-size: 2.5rem !important;
+  font-size: 2.25rem !important;
   line-height: 1.2 !important;
 }
 
@@ -172,7 +172,7 @@ body {
 /* Mobile view */
 @media screen and (max-width: 768px) {
   .publication-title {
-    font-size: 1.5rem !important;
+    font-size: 1.75rem !important;
     line-height: 1.3 !important;
   }
   
@@ -189,11 +189,21 @@ body {
 /* Small mobile view */
 @media screen and (max-width: 480px) {
   .publication-title {
-    font-size: 1.25rem !important;
-    line-height: 1.35 !important;
+    font-size: 1.6rem !important;
+    line-height: 1.3 !important;
   }
   
   .publication-authors {
     font-size: 0.85rem !important;
   }
+}
+
+/* Shared type scale (matches the main site): subtitle 24/19px, body ~17/16px. */
+.hero .subtitle.is-3 { font-size: 1.5rem !important; line-height: 1.35 !important; }
+.hero .content.is-medium { font-size: 1.05rem; }
+@media screen and (max-width: 768px) {
+  .hero .subtitle.is-3 { font-size: 1.2rem !important; }
+  .hero .content.is-medium { font-size: 1rem; }
+  /* Justified text leaves big gaps on narrow screens. */
+  .has-text-justified { text-align: left !important; }
 }

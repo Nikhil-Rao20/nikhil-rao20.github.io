@@ -317,6 +317,7 @@
   <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"CreativeWork","name":"Causality-Aware OCT Classification","url":"https://nikhil-rao20.github.io/project_articles_v2/casuality.html","description":"Causality-aware OCT classification by Nikhileswara Rao Sulake explores causal structure, uncertainty, and robust retinal image analysis for clinical deep learning.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
   <meta property="og:image" content="https://nikhil-rao20.github.io/og.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/article-type.css" />
 </head>
 <body>
 
@@ -367,7 +368,7 @@
         <p>Standard deep learning models for medical image analysis excel at learning correlational patterns but often fail to capture the underlying causal relationships inherent in disease pathology. This paper investigates a novel approach to enhance diagnostic accuracy by integrating principles of causal inference directly into a deep learning framework. We present a systematic study on the classification of retinal diseases from Optical Coherence Tomography (OCT) images using a ResNet18 architecture augmented with causality-aware modules. We explore two distinct mechanisms: a concatenation-based method ("Cat") and a feature-weighting method ("Mulcat"), along with different causality map computations (Lehmer mean vs. Max) and extraction modes (Full/Bool and Causes/Effects). Our key finding: a Mulcat model using a Lehmer-derived causality map with boolean weighting of causal features achieves <strong>88.90% accuracy</strong>, demonstrating that selective integration of causal signals, rather than amplification, is the key to improved performance.</p>
       </div>
       <div style="text-align: center; margin-top: 24px;">
-        <img class="article-img" src="../assets/img/projects/casuality.png" alt="Causality-Aware Architecture Overview" style="max-width: 780px; width: 100%; display: inline-block;">
+        <img class="article-img" src="../assets/img/projects/casuality.png" alt="Causality-Aware CNN diagram: convolution and pooling produce k feature maps, a causality map P(Fi|Fj) is computed by two options, flattened with the features into fully connected layers, with a worked 2x2 example." style="max-width: 780px; width: 100%; display: inline-block;">
         <div class="img-caption">Fig. 1, Overview of the causality-aware ResNet18 architecture integrating causal inference modules for enhanced OCT classification.</div>
       </div>
     </div>

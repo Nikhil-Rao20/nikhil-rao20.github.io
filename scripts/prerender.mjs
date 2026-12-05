@@ -8,7 +8,7 @@
 // protocol using Node's built-in WebSocket and HTTP server.
 
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync, mkdtempSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync, mkdtempSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { dirname, extname, join, normalize } from 'node:path';
@@ -178,7 +178,10 @@ async function renderRoute(chrome, path) {
     if (ready) break;
   }
   await sleep(800); // let effects (titles, page styles, structured data) settle
-  return chrome.evaluate(SNAPSHOT);
+  // Vite adds <link rel="modulepreload"> for shared chunks with absolute URLs on
+  // this build server; make them site-relative so the saved page works anywhere.
+  const html = await chrome.evaluate(SNAPSHOT);
+  return html.split(`http://localhost:${PORT}/`).join('/');
 }
 
 function outputFile(path) {
@@ -237,6 +240,60 @@ async function main() {
   }
   writeFileSync(join(DIST, 'sitemap.xml'), buildSitemap());
   console.log('wrote sitemap.xml');
+  writeLegacyRedirects();
+  checkTitles();
+}
+
+// Old URLs from the previous site (research.html, prev_projects.html, ...).
+// GitHub Pages cannot send a server redirect, so each gets a tiny page that
+// points crawlers at the new URL (canonical + instant refresh) and keeps any
+// ?query or #hash for visitors.
+const LEGACY_REDIRECTS = {
+  'research.html': '/research/',
+  'experience.html': '/experience/',
+  'experiences.html': '/experience/',
+  'cv.html': '/cv/',
+  'products.html': '/products/',
+  'projects.html': '/projects/',
+  'prev_projects.html': '/projects/',
+  'gallery.html': '/gallery/',
+};
+
+function writeLegacyRedirects() {
+  for (const [from, to] of Object.entries(LEGACY_REDIRECTS)) {
+    const url = SITE + to;
+    writeFileSync(join(DIST, from), `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moved to ${url}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${url}">
+<meta http-equiv="refresh" content="0; url=${to}">
+<script>location.replace(${JSON.stringify(to)} + location.search + location.hash);</script>
+</head><body><p>This page has moved to <a href="${to}">${url}</a>.</p></body></html>
+`);
+  }
+  console.log(`wrote ${Object.keys(LEGACY_REDIRECTS).length} legacy redirects`);
+}
+
+// Bing and Google truncate titles past ~70 characters; fail the build instead.
+function checkTitles() {
+  const long = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.endsWith('.html')) {
+        const page = readFileSync(path, 'utf8');
+        if (page.includes('http://localhost')) long.push(`localhost URL in ${path}`);
+        const title = (page.match(/<title>([^<]*)<\/title>/) || [])[1];
+        const text = title?.replace(/&amp;/g, '&').trim();
+        if (text && text.length > 70 && !text.startsWith('Moved to')) long.push(`${text.length}  ${path}  ${text}`);
+      }
+    }
+  };
+  walk(DIST);
+  if (long.length) throw new Error(`Titles over 70 characters:\n${long.join('\n')}`);
+  console.log('all titles <= 70 characters');
 }
 
 main().catch((error) => {

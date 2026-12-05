@@ -15,9 +15,9 @@ type PageSeo = {
 
 const PAGES: Record<RouteKey, PageSeo> = {
   'index.html': {
-    title: `${NAME} (Nikhil Rao) | AI Engineer and Medical Imaging Researcher`,
+    title: `${NAME} (Nikhil Rao) | AI and Medical Imaging`,
     description:
-      'Nikhileswara Rao Sulake (Nikhil Rao): AI engineer and medical-imaging researcher at TANUH (IISc), Johns Hopkins University and MBZUAI; B.Tech at RGUKT Nuzvid.',
+      'Nikhileswara Rao Sulake (Nikhil Rao): founding tech lead, AI engineer and medical-imaging researcher at TANUH (IISc), Johns Hopkins University and MBZUAI.',
     index: true,
     pageType: 'ProfilePage',
   },
@@ -43,7 +43,7 @@ const PAGES: Record<RouteKey, PageSeo> = {
     pageType: 'WebPage',
   },
   'products.html': {
-    title: `Products: Fidena, Vaidyx and NHA Forgery Detection | ${NAME}`,
+    title: `Products: Fidena, Vaidyx, Forgery Detection | ${NAME}`,
     description:
       'Fidena, the on-premise medical-imaging data platform founded by Nikhileswara Rao Sulake, plus Vaidyx and the NHA document-forgery detector he leads at TANUH.',
     index: true,
@@ -101,7 +101,7 @@ const PUBLICATIONS: {
     url: 'https://papers.miccai.org/miccai-2026/0280-Paper5574.html',
   },
   {
-    headline: 'CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation in Histopathology',
+    headline: 'CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology',
     authors: [ME, 'Sai Manikanta Eswar Machara', 'Sivaji Retta', 'Iyyakutti Iyappan Ganapathi', 'Muhammad Owais', 'Irfan Hussain'],
     venue: 'COMPAYL Workshop, MICCAI 2026',
     venueType: 'Event',

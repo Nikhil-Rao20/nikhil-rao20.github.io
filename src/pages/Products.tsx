@@ -27,6 +27,7 @@ type Product = {
   no: string;
   role: string;
   tile: string;
+  tileAlt: string;
   tileFull?: boolean;
   wordmark?: { light: string; dark?: string; className: string };
   tagline: string;
@@ -46,9 +47,10 @@ const PRODUCTS: Product[] = [
     no: '01',
     role: 'Founder',
     tile: IMG + 'fidena-icon.png',
+    tileAlt: 'Fidena logo: black shield with a teal accent forming a stylized letter F',
     wordmark: { light: IMG + 'fidena-wordmark.png', dark: IMG + 'fidena-wordmark-dark.png', className: 'product-brand__wordmark--fidena' },
     tagline: 'The trusted data layer for medical imaging',
-    org: 'Fidena Imaging Private Limited · October 2026 to present',
+    org: 'Fidena Imaging Private Limited · Oct 2026 – Present',
     ctas: [{ label: 'Visit fidena.in', href: 'https://www.fidena.in/' }],
     lede:
       "Fidena is an on-premise, PACS-connected annotation and dataset platform that turns a hospital's imaging archive into traceable, audit-ready training data for medical AI, without patient images ever leaving the hospital. I founded the company and built the product end to end, from the desktop application and backend to licensing and the website.",
@@ -94,9 +96,10 @@ const PRODUCTS: Product[] = [
     no: '02',
     role: 'Tech Lead',
     tile: IMG + 'vaidyx-icon.svg',
+    tileAlt: 'Vaidyx app icon: overlapping V and X strokes in a navy-to-teal gradient',
     wordmark: { light: IMG + 'vaidyx-wordmark.svg', className: 'product-brand__wordmark--vaidyx' },
     tagline: 'Multi-agent AI for hospital tumour boards',
-    org: 'TANUH AI Centre of Excellence, IISc Bangalore · November 2026 to present',
+    org: 'TANUH AI Centre of Excellence, IISc Bangalore · Nov 2026 – Present',
     tanuh: true,
     ctas: [{ label: 'Visit vaidyx.tanuh.ai', href: 'https://vaidyx.tanuh.ai/' }],
     lede:
@@ -132,16 +135,17 @@ const PRODUCTS: Product[] = [
     no: '03',
     role: 'Lead Developer',
     tile: IMG + 'forgery-glyph.png',
+    tileAlt: 'NHA Document Forgery Detection icon: green magnifying glass with a plus sign',
     tileFull: true,
     tagline: 'CPU-only forgery detection for health-insurance claims',
-    org: 'TANUH · May 2026 to present',
+    org: 'TANUH · May 2026 – Present',
     tanuh: true,
     ctas: [
       { label: 'Try the detector', href: 'https://dpi.tanuh.ai/ForgeryDetection' },
       { label: 'Read the docs', href: 'https://dpi.tanuh.ai/docs/forgery.html', ghost: true },
     ],
     lede:
-      "A purely mathematical, CPU-only detector for forged health-insurance claim documents such as bills, reports and licences. It flags suspicious documents and highlights the forged region on each page. I designed and built it in two weeks, and it placed 2nd nationally at the National Health Authority's Auto Adjudication Hackathon.",
+      "A purely mathematical, CPU-only detector for forged health-insurance claim documents such as bills, reports and licences. It flags suspicious documents and highlights the forged region on each page. I designed and built it in two weeks, and it won 2nd Place (National) at the AB PM-JAY Auto-Adjudication Hackathon by the National Health Authority (NHA).",
     facts: [
       { label: 'Scale', value: <>Being deployed on NHA's claims system to screen <strong>7-8 lakh documents a day</strong></> },
       { label: 'Impact', value: <>Estimated fraud savings of <strong>up to INR 600 crore</strong> (NHA estimate)</> },
@@ -161,13 +165,14 @@ const PRODUCTS: Product[] = [
 function Tile({ product, small = false }: { product: Product; small?: boolean }) {
   return (
     <span className={`product-tile${small ? ' product-tile--sm' : ''}${product.tileFull ? ' product-tile--full' : ''}`} aria-hidden="true">
-      <img src={product.tile} alt="" width="56" height="56" />
+      <img src={product.tile} alt={product.tileAlt} width="56" height="56" />
     </span>
   );
 }
 
 // Brand lockup: logo tile + wordmark. The h2 keeps the plain product name as text for
-// search engines and screen readers; the images are decorative (alt="").
+// search engines and screen readers. Images carry alt text for crawlers but stay
+// aria-hidden so screen readers do not read the name twice.
 function Brand({ product }: { product: Product }) {
   const { wordmark } = product;
   return (
@@ -177,9 +182,9 @@ function Brand({ product }: { product: Product }) {
         {wordmark ? (
           <>
             <span className="sr-only">{product.name}</span>
-            <img className={`product-brand__wordmark ${wordmark.className}${wordmark.dark ? ' only-light' : ''}`} src={wordmark.light} alt="" aria-hidden="true" />
+            <img className={`product-brand__wordmark ${wordmark.className}${wordmark.dark ? ' only-light' : ''}`} src={wordmark.light} alt={`${product.name} wordmark`} aria-hidden="true" />
             {wordmark.dark && (
-              <img className={`product-brand__wordmark ${wordmark.className} only-dark`} src={wordmark.dark} alt="" aria-hidden="true" />
+              <img className={`product-brand__wordmark ${wordmark.className} only-dark`} src={wordmark.dark} alt={`${product.name} wordmark`} aria-hidden="true" />
             )}
           </>
         ) : (
@@ -193,7 +198,7 @@ function Brand({ product }: { product: Product }) {
 function BuiltAtTanuh() {
   return (
     <a className="product-org" href="https://www.tanuh.ai/" target="_blank" rel="noopener">
-      <img src={IMG + 'tanuh-mark.png'} alt="" aria-hidden="true" width="18" height="17" />
+      <img src={IMG + 'tanuh-mark.png'} alt="TANUH logo" aria-hidden="true" width="18" height="17" />
       <span>Built at <strong>TANUH</strong>, IISc Bangalore</span>
     </a>
   );
@@ -282,6 +287,8 @@ function ProductCard({ product }: { product: Product }) {
 
 export function Products() {
   return (
+    <>
+    <div className="spacer-div-3 hidden-xs"></div>
     <div id="main-container" className="container products-page">
       <h1>Products</h1>
       <p className="products-lead">
@@ -316,5 +323,6 @@ export function Products() {
         <a href="/cv/?type=industry">industry CV</a>.
       </p>
     </div>
+    </>
   );
 }

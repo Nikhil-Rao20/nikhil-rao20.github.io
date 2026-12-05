@@ -711,3 +711,232 @@ html.dark .product-brand__wordmark--vaidyx { filter: invert(1) hue-rotate(180deg
   .products-page .product-facts dd { margin-top: 4px; }
   .product-feats { grid-template-columns: 1fr; }
 }
+
+/* ---------- Research page: profile strip -------------------------------- */
+#main-container .rp {
+  margin: 22px 0 8px;
+  padding: 16px 0;
+  border-top: 1px solid #e6eaf0;
+  border-bottom: 1px solid #e6eaf0;
+  display: grid;
+  gap: 14px;
+}
+#main-container .rp__row { display: grid; gap: 8px; }
+#main-container .rp__label {
+  font-size: 1.1rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: #6b7a89;
+}
+#main-container .rp__list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 7px;
+}
+#main-container .rp__list li { margin: 0; padding: 0; font-size: inherit; }
+#main-container .rp a.rp__link {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 34px; padding: 0 13px 0 10px !important;
+  border: 1px solid #dde3ea !important; border-radius: 999px;
+  background: #fff;
+  color: #20364c !important; font-size: 1.35rem; font-weight: 500; line-height: 1;
+  text-decoration: none !important;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+#main-container .rp a.rp__link:hover,
+#main-container .rp a.rp__link:focus-visible {
+  border-color: var(--brand) !important;
+  box-shadow: 0 2px 8px rgba(20, 40, 70, .10);
+  transform: translateY(-1px);
+}
+#main-container .rp a.rp__link:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+#main-container .rp__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; font-size: 18px; color: var(--brand);
+}
+#main-container .rp__icon .ai,
+#main-container .rp__icon .fab { font-size: 18px; line-height: 1; }
+#main-container .rp__svg { width: 15px; height: 15px; }
+#main-container .rp--scholar .rp__icon .ai,
+#main-container .rp--rg .rp__icon .ai,
+#main-container .rp--ssrn .rp__icon .ai { font-size: 22px; }
+#main-container .rp__badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 4px;
+  background: var(--brand); color: #fff;
+  font-size: 8.5px; font-weight: 800; letter-spacing: -.02em;
+}
+
+.rp--scholar    { --brand: #4285f4; }
+.rp--orcid      { --brand: #a6ce39; }
+.rp--s2         { --brand: #1857b6; }
+.rp--openreview { --brand: #8c1b13; }
+.rp--rg         { --brand: #00ccbb; }
+.rp--ssrn       { --brand: #1d5fa0; }
+.rp--linkedin   { --brand: #0a66c2; }
+.rp--github     { --brand: #181717; }
+.rp--x          { --brand: #000; }
+
+html.dark #main-container .rp { border-color: #25282d; }
+html.dark #main-container .rp__label { color: #9aa3ad; }
+html.dark #main-container .rp a.rp__link {
+  background: #1a1c20; border-color: #2c3036 !important; color: #e5e7eb !important;
+}
+html.dark #main-container .rp a.rp__link:hover { box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+html.dark .rp--s2         { --brand: #6ea0ff; }
+html.dark .rp--openreview { --brand: #c4473c; }
+html.dark .rp--ssrn       { --brand: #6fa8dc; }
+html.dark .rp--linkedin   { --brand: #3d8ee0; }
+html.dark .rp--github     { --brand: #f3f4f6; }
+html.dark .rp--x          { --brand: #f3f4f6; }
+html.dark #main-container .rp__badge { color: #fff; }
+
+@media (max-width: 640px) {
+  #main-container .rp a.rp__link { font-size: 1.35rem; height: 32px; }
+}
+
+/* ---------- Global type scale (all main pages) ---------------------------
+   The root font is 10px (Bootstrap 3), so 1.6rem = 16px. The legacy main.css
+   sets sizes on bare elements and shrinks them hard on phones (h1 to 18px,
+   body to 12.5px). These rules use "html :where(#main-container) el" so they
+   beat those bare-element rules but still lose to any component class rule
+   (cards, products, profile pills keep their own tuned sizes). */
+:root {
+  --fs-h1: 3.4rem;
+  --fs-h2: 2.4rem;
+  --fs-body: 1.6rem;
+  --fs-small: 1.4rem;
+}
+@media (max-width: 767px) {
+  :root { --fs-h1: 2.8rem; --fs-h2: 2.1rem; --fs-body: 1.5rem; --fs-small: 1.35rem; }
+}
+
+html :where(#main-container) h1 {
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 2.4rem;
+}
+/* Section headings: "Journal Papers", "News", "Research Projects", ... */
+html :where(#main-container) h3[class*="push-down"],
+html :where(#main-container) h2.section-title {
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+}
+html :where(#main-container) p,
+html :where(#main-container) li,
+html :where(#main-container) td,
+html :where(#main-container) dd {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+html :where(#main-container) small,
+html :where(#main-container) #news li {
+  font-size: var(--fs-small);
+}
+
+/* Experience cards: the old 12px text was hard to read. */
+.experience-grid .institution-name { font-size: 1.7rem; line-height: 1.3; }
+.experience-grid .experience-item p { font-size: var(--fs-small); line-height: 1.45; }
+.experience-grid .experience-item p.role-label { font-size: 1.3rem; }
+
+/* Some pages inject their own "#main-container h1" mobile sizes; keep page titles on the scale. */
+html body #main-container h1:not(.home-name) { font-size: var(--fs-h1); }
+html body #main-container h3[class*="push-down"] { font-size: var(--fs-h2); }
+
+/* ---------- Experience page: role ledger --------------------------------- */
+.xp-page { --xp-ink: #20364c; --xp-body: #3a4654; --xp-muted: #6b7a89; --xp-line: #e6eaf0; --xp-tile: #f6f7f9; }
+html.dark .xp-page { --xp-ink: #f3f4f6; --xp-body: #cdd3da; --xp-muted: #9aa3ad; --xp-line: #25282d; }
+.xp-section + .xp-section { margin-top: 12px; }
+.xp-list { list-style: none; margin: 0; padding: 0; }
+#main-container .xp-list > li.xp-role {
+  display: grid; grid-template-columns: 72px 1fr; gap: 22px;
+  padding: 24px 0; margin: 0; border-bottom: 1px solid var(--xp-line);
+}
+#main-container .xp-list > li.xp-role:last-child { border-bottom: 0; }
+.xp-logo {
+  width: 72px; height: 72px; border-radius: 14px; background: var(--xp-tile);
+  display: grid; place-items: center; padding: 10px; border: 1px solid var(--xp-line);
+}
+/* Logos stay on a light tile in dark mode so dark wordmarks remain readable. */
+html.dark .xp-logo { background: #f6f7f9; border-color: transparent; }
+.xp-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.xp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+#main-container .xp-org {
+  margin: 0 !important; font-size: 1.8rem; font-weight: 600; line-height: 1.3;
+  text-transform: none; color: var(--xp-ink) !important; letter-spacing: 0;
+}
+#main-container p.xp-title { margin: 2px 0 0 !important; font-size: 1.55rem; line-height: 1.45; color: var(--xp-body); }
+#main-container p.xp-dates {
+  margin: 2px 0 0 !important; flex: none; font-size: 1.4rem; line-height: 1.4; color: var(--xp-muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.xp-now { color: var(--xp-ink); font-weight: 600; }
+#main-container p.xp-adv { margin: 6px 0 0 !important; font-size: 1.4rem; line-height: 1.5; color: var(--xp-muted); }
+#main-container p.xp-did { margin: 10px 0 0 !important; font-size: 1.55rem; line-height: 1.6; color: var(--xp-body); max-width: 68ch; }
+#main-container .xp-adv a, #main-container .xp-did a { font-size: inherit; }
+
+@media (max-width: 640px) {
+  #main-container .xp-list > li.xp-role { grid-template-columns: 56px 1fr; gap: 14px; padding: 20px 0; }
+  .xp-logo { width: 56px; height: 56px; border-radius: 12px; padding: 7px; }
+  .xp-top { flex-direction: column; gap: 0; }
+  #main-container p.xp-dates { margin-top: 4px !important; font-size: 1.35rem; }
+  #main-container .xp-org { font-size: 1.65rem; }
+  #main-container .xp-adv a { display: inline-block; padding: 6px 0; }
+}
+
+/* Experience: logo tile fills the full row height (desktop); square on mobile. */
+#main-container .xp-list > li.xp-role { grid-template-columns: 112px 1fr; gap: 26px; align-items: stretch; }
+.xp-logo { width: 112px; height: auto; min-height: 112px; align-self: stretch; padding: 14px; border-radius: 16px; }
+.xp-logo img { max-height: 84px; }
+@media (max-width: 640px) {
+  #main-container .xp-list > li.xp-role { grid-template-columns: 64px 1fr; gap: 16px; align-items: start; }
+  .xp-logo { width: 64px; height: 64px; min-height: 0; align-self: start; padding: 8px; border-radius: 12px; }
+  .xp-logo img { max-height: 100%; }
+}
+
+/* ===== Site type scale (Dec 2026): one size per level of importance, on every page.
+   1 page title (--fs-h1) · 2 section (--fs-h2) · 3 item title · 4 body · 5 links/actions · 6 secondary · 7 labels */
+:root { --t-item: 1.8rem; --t-body: 1.7rem; --t-link: 1.6rem; --t-2nd: 1.5rem; --t-label: 1.3rem; --fs-body: var(--t-body); --fs-small: var(--t-2nd); }
+@media (max-width: 640px) { :root { --t-item: 1.7rem; --t-body: 1.6rem; --t-link: 1.55rem; --t-2nd: 1.45rem; --t-label: 1.25rem; } }
+
+/* 3 Item titles */
+html body #main-container .res-title, html body #main-container .res-title a,
+html body #main-container .xp-org, html body #main-container .project-title,
+html body #main-container .product__story h3, html body #main-container .cv-door__title {
+  font-size: var(--t-item) !important; font-weight: 600 !important; line-height: 1.35 !important;
+}
+/* 4 Body */
+html body #main-container #news li, html body #main-container .xp-title, html body #main-container .xp-did,
+html body #main-container .res-event, html body #main-container .res-rank, html body #main-container .res-service,
+html body #main-container .cv-door__summary, html body #main-container .cv-lede,
+html body #main-container .product__lede, html body #main-container .product__tagline, html body #main-container .project-summary {
+  font-size: var(--t-body) !important;
+}
+/* 5 Links and actions */
+html body #main-container .res-link, html body #main-container .rpt__link, html body #main-container .res-jump a,
+html body #main-container .cv-btn, html body #main-container .project-link, html body #main-container .product__cta {
+  font-size: var(--t-link) !important;
+}
+html body #main-container .res-jump li { font-size: var(--t-link) !important; }
+/* 6 Secondary */
+html body #main-container .res-authors, html body #main-container .res-venue-full, html body #main-container .res-note,
+html body #main-container .res-year, html body #main-container .res-footnote, html body #main-container .res-n,
+html body #main-container .xp-adv, html body #main-container .xp-dates, html body #main-container .xp-now,
+html body #main-container .cv-hint, html body #main-container .cv-meta, html body #main-container .cv-viewer__name,
+html body #main-container .product__meta, html body #main-container .product-facts dd {
+  font-size: var(--t-2nd) !important;
+}
+/* 7 Labels (small caps lines) */
+html body #main-container .res-venue, html body #main-container .rpt__label, html body #main-container .res-awards th,
+html body #main-container .cv-door__audience, html body #main-container .cv-tag,
+html body #main-container .product__eyebrow, html body #main-container .product-facts dt,
+html body #main-container .product-org, html body #main-container .project-tag {
+  font-size: var(--t-label) !important;
+}
+
+/* Research profile row: label above, all 9 links on one line at link size. */
+html body #main-container .rpt { grid-template-columns: 1fr !important; gap: 6px !important; }
+html body #main-container .rpt__list { gap: 2px 16px !important; }
+@media (min-width: 992px) { html body #main-container .rpt__list { flex-wrap: nowrap !important; } }
+
+/* Products: story paragraphs are body text; feature boxes are secondary. */
+html body #main-container .product__story p, html body #main-container .product-callout p { font-size: var(--t-body) !important; }
+html body #main-container .product-feats li { font-size: var(--t-2nd) !important; }

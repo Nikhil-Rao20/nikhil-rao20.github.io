@@ -1,7 +1,7 @@
 /* PERSON */
 
   Name: Nikhileswara Rao Sulake (Nikhil Rao)
-  Role: AI engineer and medical-imaging researcher
+  Role: Founding Tech Lead, AI Engineer and Medical Imaging Researcher
   Site: https://nikhil-rao20.github.io/
   Profile for AI assistants: https://nikhil-rao20.github.io/llms.txt
   Contact: nikhil01446 [at] gmail.com
@@ -9,11 +9,11 @@
   Google Scholar: https://scholar.google.com/citations?user=zE6f8d8AAAAJ
   GitHub: https://github.com/Nikhil-Rao20
   ORCID: https://orcid.org/0009-0005-8316-0951
-  Location: India
+  Location: Nandyal, Andhra Pradesh, India
 
 /* SITE */
 
-  Last update: 2026-12-04
+  Last update: 2026-12-06
   Standards: HTML5, CSS3, schema.org JSON-LD, llms.txt
   Components: React, Vite, TypeScript, Tailwind CSS, Bootstrap 3, pdf.js
   Hosting: GitHub Pages

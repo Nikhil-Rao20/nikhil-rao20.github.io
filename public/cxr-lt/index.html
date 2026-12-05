@@ -11,7 +11,7 @@
   <!-- Primary Meta Tags -->
   <title>Loss Design and Architecture Selection | Nikhileswara Rao Sulake</title>
   <meta name="title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification">
-  <meta name="description" content="Systematic evaluation of loss functions, CNN architectures and post-training strategies for long-tailed multi-label CXR classification. 5th place in CXR-LT 2026 Challenge with 0.3950 mAP. ConvNeXt-Large + LDAM-DRW achieves 0.5220 mAP on development set.">
+  <meta name="description" content="Systematic evaluation of loss functions, CNN architectures and post-training strategies for long-tailed multi-label CXR classification. 5th place of 68 teams in the CXR-LT 2026 Challenge (ISBI 2026) with 0.3950 mAP. ConvNeXt-Large + LDAM-DRW achieves 0.5220 mAP on development set.">
   <meta name="keywords" content="CXR-LT, Chest X-ray, Long-tailed Classification, Multi-label Learning, Deep Learning, Class Imbalance, LDAM-DRW, ConvNeXt, Medical Imaging, Nikhileswara Rao Sulake, Nikhil Rao">
   <meta name="author" content="Nikhileswara Rao Sulake">
   <meta name="creator" content="Nikhileswara Rao Sulake">
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="Nikhileswara Rao Sulake - Research">
   <meta property="og:url" content="https://nikhil-rao20.github.io/cxr-lt/">
   <meta property="og:title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification">
-  <meta property="og:description" content="Systematic evaluation of loss functions and architectures for long-tailed CXR classification. 5th place in CXR-LT 2026 Challenge.">
+  <meta property="og:description" content="Systematic evaluation of loss functions and architectures for long-tailed CXR classification. 5th place of 68 teams in the CXR-LT 2026 Challenge (ISBI 2026).">
   <meta property="og:image" content="https://nikhil-rao20.github.io/cxr-lt/media/cxr-lt-qualitative.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -42,7 +42,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nikhil-rao20.github.io/cxr-lt/">
   <meta name="twitter:title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification">
-  <meta name="twitter:description" content="Systematic evaluation of loss functions and architectures for long-tailed CXR classification. 5th place in CXR-LT 2026 Challenge.">
+  <meta name="twitter:description" content="Systematic evaluation of loss functions and architectures for long-tailed CXR classification. 5th place of 68 teams in the CXR-LT 2026 Challenge (ISBI 2026).">
   <meta name="twitter:image" content="https://nikhil-rao20.github.io/cxr-lt/media/cxr-lt-qualitative.png">
   <meta name="twitter:image:alt" content="Class activation maps on chest X-ray images">
   <meta name="twitter:creator" content="@nikhil_rao20">
@@ -139,7 +139,7 @@
         "@type": "ListItem",
         "position": 2,
         "name": "Research",
-        "item": "https://nikhil-rao20.github.io/research.html"
+        "item": "https://nikhil-rao20.github.io/research/"
       },
       {
         "@type": "ListItem",
@@ -210,7 +210,7 @@
 
           <div class="is-size-5 publication-authors">
             <span class="author-block">RGUKT Nuzvid, India</span> <br>
-            <span class="tag is-info is-medium">CXR-LT 2026 Challenge (ISBI 2026) : 5th Place</span>
+            <span class="tag is-info is-medium">5th place of 68 teams, CXR-LT 2026 Challenge (ISBI 2026)</span>
           </div>
 
 
@@ -553,7 +553,7 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Qualitative Results</h2>
         <div class="has-text-centered">
-          <img src="./media/cxr-lt-qualitative.png" alt="Class activation maps on CXR images" style="max-width: 100%; border-radius: 8px;">
+          <img src="./media/cxr-lt-qualitative.png" alt="Grid of 18 chest X-rays with class-activation heatmaps: lateral views for kyphosis and frontal views for hernia and azygos lobe, each labelled with its predicted probability." style="max-width: 100%; border-radius: 8px;">
           <p class="is-size-6" style="margin-top: 0.5rem; color: #666;">
             Class-activation maps overlaid on test images. The model localizes findings correctly (kyphosis, hernia, azygos lobe) but probability calibration causes instance-level misses.
           </p>
@@ -622,7 +622,7 @@
     <div class="lightbox-overlay" id="lightbox-overlay">
       <div class="lightbox-content">
         <button class="lightbox-close">&times;</button>
-        <img id="lightbox-img" src="" alt="GradCAM visualization">
+        <img id="lightbox-img" src="" alt="Enlarged GradCAM heatmap over a chest X-ray, for the model and class chosen in the explorer above.">
         <p class="lightbox-caption" id="lightbox-caption"></p>
       </div>
     </div>
@@ -638,7 +638,7 @@ document.addEventListener('DOMContentLoaded', function() {
       { id: 'Resnet-101', name: 'ResNet-101' },
       { id: 'DenseNet-121', name: 'DenseNet-121' },
       { id: 'DenseNet-169', name: 'DenseNet-169' },
-      { id: 'EfficientNet-V2-S', name: 'EfficientNetV2-S' },
+      { id: 'EfficientFormerV2-S', name: 'EfficientFormerV2-S' },
       { id: 'ConvNext-Base', name: 'ConvNeXt-Base' },
       { id: 'ConvNext-Large', name: 'ConvNeXt-Large' }
     ],

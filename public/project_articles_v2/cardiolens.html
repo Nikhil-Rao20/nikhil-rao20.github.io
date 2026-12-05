@@ -416,6 +416,7 @@
   <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"CreativeWork","name":"CardioLens: Automated Cardiac Analysis","url":"https://nikhil-rao20.github.io/project_articles_v2/cardiolens.html","description":"CardioLens is a cardiovascular imaging project by Nikhileswara Rao Sulake for left ventricle segmentation and ejection fraction estimation from echocardiography.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
   <meta property="og:image" content="https://nikhil-rao20.github.io/og.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/article-type.css" />
 </head>
 <body>
 
@@ -459,7 +460,7 @@
 
     <p class="hero-meta">
       Research Article &nbsp;·&nbsp; November 2024
-      <span class="award-badge"><i class="fas fa-trophy"></i> Top 3 &nbsp;·&nbsp; Intel AI Hackathon 2024, IIT Kharagpur</span>
+      <span class="award-badge"><i class="fas fa-trophy"></i> 2nd Runner-Up &nbsp;·&nbsp; Intel AI Hackathon, IEEE INDICON 2024, IIT Kharagpur</span>
     </p>
 
     <div class="hero-links">
@@ -501,15 +502,15 @@
       <h3 style="margin-top: 32px;">Project Outcomes</h3>
       <div class="row">
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/imgs/video1.gif" alt="Echocardiography Video" class="img-responsive article-img">
+          <img src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/imgs/video1.gif" alt="Apical four-chamber echocardiogram clip from the CardioLens demo, the raw ultrasound video given as model input." class="img-responsive article-img">
           <div class="img-caption">Input Raw Echo Video</div>
         </div>
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/imgs/mask1.gif" alt="Segmentation Mask" class="img-responsive article-img">
+          <img src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/imgs/mask1.gif" alt="Same echocardiogram clip with the predicted left-ventricle segmentation mask overlaid in red, frame by frame." class="img-responsive article-img">
           <div class="img-caption">Predicted Mask of Left Ventricle</div>
         </div>
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/imgs/ecg1.gif" alt="ECG" class="img-responsive article-img">
+          <img src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/imgs/ecg1.gif" alt="ECG-like waveform traced as white dotted lines on black, generated algorithmically from the left-ventricle mask over the cardiac cycle." class="img-responsive article-img">
           <div class="img-caption">Algorithmic ECG from Mask</div>
         </div>
       </div>
@@ -523,7 +524,7 @@
       <p>Cardiovascular Diseases (CVDs) remain the leading cause of mortality worldwide, making accurate and timely diagnosis a critical global health priority. Echocardiography stands as the most widely used non-invasive imaging modality for assessing cardiac function. A key biomarker derived from these scans is the <strong>Left Ventricular Ejection Fraction (LVEF)</strong> — the percentage of blood pumped out of the left ventricle with each contraction. LVEF is a fundamental indicator of cardiac health and is crucial for diagnosing and managing conditions like heart failure.</p>
 
       <div style="text-align: center;">
-        <img class="article-img" src="../assets/img/projects/heart.png" alt="Heart" style="max-width: 560px; width: 100%; display: inline-block;">
+        <img class="article-img" src="../assets/img/projects/heart.png" alt="Diagram of the human heart with callouts asking 'Why not Right Ventricle?' and 'Why Left Ventricle? Oxygenated blood', motivating CardioLens' focus on the left ventricle." style="max-width: 560px; width: 100%; display: inline-block;">
         <div class="img-caption">Fig. 1 — Anatomical diagram of the human heart, emphasizing the left ventricle's role in systemic circulation.</div>
       </div>
 
@@ -536,7 +537,7 @@
 
       <p>Our methodology is built around a comprehensive pipeline that automates the entire process from video input to diagnostic output, using the <strong>EchoNet-Dynamic Dataset</strong> — a large, publicly available collection of echocardiogram videos with associated LVEF labels and left-ventricle tracings.</p>
 
-      <img class="article-img" src="../assets/img/projects/CardioLens_Arch.png" alt="CardioLens System Architecture">
+      <img class="article-img" src="../assets/img/projects/CardioLens_Arch.png" alt="CardioLens architecture: EchoNet videos feed a DPT-Large segmentation model and an R(2+1)D ejection-fraction model, whose segment, ECG and EF outputs reach a web interface with cardiac information pages.">
       <div class="img-caption">Fig. 2 — End-to-end architecture of CardioLens, detailing the data flow from input video to final diagnostic outputs.</div>
 
       <h3>Dataset</h3>
@@ -553,7 +554,7 @@
       </div>
 
       <div style="text-align:center; margin:24px 0;">
-        <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/EFvsEDVvsESV.png" alt="EF Distribution" style="max-width:580px; width:100%;">
+        <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/EFvsEDVvsESV.png" alt="Two scatter plots of ejection fraction against end-systolic volume (ESV) and end-diastolic volume (EDV) in EchoNet-Dynamic, coloured by train, validation and test split; EF falls as volume rises." style="max-width:580px; width:100%;">
         <div class="img-caption">Fig. 3 — Distribution of Ejection Fraction values; the scatter plots explore the relationship between EF and volumetric measurements (EDV / ESV).</div>
       </div>
 
@@ -571,7 +572,7 @@
       <p>Training was accelerated with the <strong>Intel® Extension for PyTorch (IPEX)</strong>. For deployment, models were converted to OpenVINO™ Intermediate Representation (IR) format, applying graph pruning, quantization, and kernel fusion — enabling real-time analysis on standard CPUs without requiring specialized hardware.</p>
 
       <div style="text-align:center;">
-        <img class="article-img" src="../assets/img/projects/openvino.png" alt="OpenVINO" style="max-width:480px; width:100%; display:inline-block;">
+        <img class="article-img" src="../assets/img/projects/openvino.png" alt="OpenVINO toolkit logo, the Intel inference engine CardioLens uses for fast CPU deployment." style="max-width:480px; width:100%; display:inline-block;">
         <div class="img-caption">Fig. 4 — Intel® OpenVINO™ Toolkit for optimizing and deploying deep learning models at the edge.</div>
       </div>
     </div>
@@ -607,19 +608,19 @@
       <p>The plots below show Dice Score and loss progression over 40 epochs for the selected model. Both EDV and ESV Dice scores improve rapidly before stabilising, confirming successful learning of cardiac structure boundaries.</p>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0;">
         <div style="text-align:center;">
-          <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/loss_edv_dice.png" alt="EDV Dice" style="height:230px; object-fit:contain; width:100%;">
+          <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/loss_edv_dice.png" alt="Line chart of end-diastolic (EDV) Dice score over 40 epochs for ResNet101, MobileNetV3 and DPT-Large; ResNet101 stays highest near 0.9 while DPT-Large fluctuates widely." style="height:230px; object-fit:contain; width:100%;">
           <div class="img-caption" style="font-size:1.2rem;">(a) EDV Dice Score vs Epoch</div>
         </div>
         <div style="text-align:center;">
-          <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/loss_epoch.png" alt="Loss" style="height:230px; object-fit:contain; width:100%;">
+          <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/loss_epoch.png" alt="Line chart of training loss over 40 epochs for ResNet101, MobileNetV3 and DPT-Large; ResNet101 and MobileNetV3 converge smoothly while DPT-Large shows large spikes." style="height:230px; object-fit:contain; width:100%;">
           <div class="img-caption" style="font-size:1.2rem;">(b) Training Loss vs Epoch</div>
         </div>
         <div style="text-align:center;">
-          <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/loss_esv_dice.png" alt="ESV Dice" style="height:230px; object-fit:contain; width:100%;">
+          <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/loss_esv_dice.png" alt="Line chart of end-systolic (ESV) Dice score over 40 epochs for ResNet101, MobileNetV3 and DPT-Large; ResNet101 leads at about 0.93, DPT-Large is unstable." style="height:230px; object-fit:contain; width:100%;">
           <div class="img-caption" style="font-size:1.2rem;">(c) ESV Dice Score vs Epoch</div>
         </div>
         <div style="text-align:center;">
-          <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/loss_overall_dice.png" alt="Overall Dice" style="height:230px; object-fit:contain; width:100%;">
+          <img class="article-img" src="https://github.com/Nikhil-Rao20/Three_of_Hearts/raw/main/Model%20Training%20and%20Development/analysis_images/loss_overall_dice.png" alt="Line chart of overall Dice score over 40 epochs for ResNet101, MobileNetV3 and DPT-Large; ResNet101 is highest and steadiest, DPT-Large oscillates." style="height:230px; object-fit:contain; width:100%;">
           <div class="img-caption" style="font-size:1.2rem;">(d) Overall Dice Score vs Epoch</div>
         </div>
       </div>
@@ -627,24 +628,24 @@
 
       <h3>Inference Speedup with OpenVINO™</h3>
 
-      <img class="article-img" src="../assets/img/projects/seg.png" alt="Segmentation Inference Comparison">
+      <img class="article-img" src="../assets/img/projects/seg.png" alt="Grouped bar chart of segmentation inference time in seconds on 10 echo videos for PyTorch, OpenVINO and IPEX; OpenVINO is fastest on most videos.">
       <div class="img-caption">Fig. 6 — Inference time for the segmentation task. OpenVINO™ consistently outperforms native PyTorch and IPEX-optimized inference.</div>
 
-      <img class="article-img" src="../assets/img/projects/ef.png" alt="EF Inference Comparison">
+      <img class="article-img" src="../assets/img/projects/ef.png" alt="Grouped bar chart of ejection-fraction inference time in seconds on 10 echo videos for PyTorch, OpenVINO and IPEX; OpenVINO roughly halves the PyTorch time on most videos.">
       <div class="img-caption">Fig. 7 — Inference time for the LVEF estimation task. OpenVINO™ reduces processing time by nearly half.</div>
 
       <h3>Demo Outputs</h3>
       <div class="row">
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="../assets/img/projects/video2.gif" alt="Echo Video" class="img-responsive article-img">
+          <img src="../assets/img/projects/video2.gif" alt="Demo input: a raw apical four-chamber echocardiogram clip processed by CardioLens." class="img-responsive article-img">
           <div class="img-caption">Input Raw Echo Video</div>
         </div>
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="../assets/img/projects/mask2.gif" alt="Segmentation Mask" class="img-responsive article-img">
+          <img src="../assets/img/projects/mask2.gif" alt="Demo output: the echocardiogram clip with the predicted left-ventricle mask overlaid in red." class="img-responsive article-img">
           <div class="img-caption">Predicted LV Mask</div>
         </div>
         <div class="col-md-4 col-sm-12 text-center">
-          <img src="../assets/img/projects/ecg2.gif" alt="ECG" class="img-responsive article-img">
+          <img src="../assets/img/projects/ecg2.gif" alt="Demo output: ECG-style waveform of white dotted traces generated from the left-ventricle mask." class="img-responsive article-img">
           <div class="img-caption">Generated ECG Visualization</div>
         </div>
       </div>

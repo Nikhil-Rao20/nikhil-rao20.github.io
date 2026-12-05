@@ -8,7 +8,7 @@ export function Projects() {
   {/*  <div id="main-container" className="container"></div>  */}
 
   {/*  Main content  */}
-  <div id="main-container" className="container-fluid" style={{"maxWidth":"1200px","margin":"0 auto","padding":"0 20px"}}>
+  <div id="main-container" className="container">
 
     <div className="row">
       <div className="col-sm-12">
@@ -26,7 +26,7 @@ export function Projects() {
 
       {/*  <div className="project-item">
         <div className="project-image">
-          <a href="/assets/project_articles/project1.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/brain_MRI.png" alt="Brain MRI analysis" /></a>
+          <a href="/assets/project_articles/project1.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/brain_MRI.png" alt="Illustration of how MRI works: a patient lies inside the scanner magnets while radiofrequency coils pick up signals from aligned protons, for the Alzheimer's brain MRI project" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/assets/project_articles/project1.html" target="_blank">Brain MRI Imaging: Alzheimer's Disease Detection</a></h4>
@@ -45,7 +45,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image">
-          <a href="/project_articles_v2/multi_backbone_yolo.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/yolobackbone.png" alt="Backbones of YOLO: comparison of CNN, Transformer and Mamba backbones" /></a>
+          <a href="/project_articles_v2/multi_backbone_yolo.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/yolobackbone.png" alt="Architecture diagrams compared in Backbones of YOLO: a Darknet-53 CNN backbone, a Vision Mamba encoder and a hybrid convolution-Transformer backbone" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/multi_backbone_yolo.html" target="_blank">Backbones of YOLO: A Comprehensive Analysis</a></h4>
@@ -62,7 +62,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image" style={{"backgroundColor":"#000000"}}>
-          <a href="/project_articles_v2/thyroid.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/thyroid.jpg" alt="Thyroid Detection" /></a>
+          <a href="/project_articles_v2/thyroid.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/thyroid.jpg" alt="Grayscale ultrasound scan of the thyroid gland in transverse view, labelled LT TRANS THYROID MID/INF, the type of image used for thyroid disease detection" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/thyroid.html" target="_blank">Thyroid Disease Detection using Medical Imaging</a></h4>
@@ -79,7 +79,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image">
-          <a href="/project_articles_v2/casuality.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/casuality.png" alt="Causality Analysis" /></a>
+          <a href="/project_articles_v2/casuality.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/casuality.png" alt="Diagram of a Causality-Aware CNN: convolution feature maps are turned into a causality map of conditional probabilities between features, with a worked example" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/casuality.html" target="_blank">Causality Analysis in Complex Datasets</a></h4>
@@ -96,7 +96,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image">
-          <a href="/project_articles_v2/multitask_echo.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/multitask_echo.png" alt="Multi-task 3D left ventricular analysis in echocardiography" /></a>
+          <a href="/project_articles_v2/multitask_echo.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/multitask_echo.png" alt="Flowchart of the echocardiography multitask study: 2D segmentation ensemble on EchoNet-Dynamic, synthetic 3D volumes, a 3D multitask network, and tests on MITEA 3D data" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/multitask_echo.html" target="_blank">Multi tasking in Echocardiography</a></h4>
@@ -113,7 +113,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image">
-          <a href="/project_articles_v2/umbraUnet.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/umbranet.png" alt="Umbra UNet architecture for remote-sensing image segmentation" /></a>
+          <a href="/project_articles_v2/umbraUnet.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/umbranet.png" alt="Umbra UNet architecture: an aerial image of an airport passes through Umbra Conv encoder blocks and Umbra DSD decoder blocks to a colour-coded segmentation map" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/umbraUnet.html" target="_blank">Umbra UNet: Remote Sensing Image Segmentation</a></h4>
@@ -133,7 +133,7 @@ export function Projects() {
           <a href="/assets/project1.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/caslity.png" alt="Causality-aware OCT classification pipeline" /></a>
         </div>
         <div className="project-content">
-          <h4 className="project-title"><a href="/assets/project1.html" target="_blank">Stanford University Fellowship Report</a></h4>
+          <h4 className="project-title"><a href="/assets/project1.html" target="_blank">Stanford Molecular Imaging Fellowship Report</a></h4>
           <p className="project-summary"> adsfasf asfasdf sadfsadf sdafa fas dfa sdf afdshfjkashf  fhjfkasf</p>
           <div className="project-tags">
             <span className="project-tag">Molecular Imaging</span>
@@ -153,7 +153,7 @@ export function Projects() {
       
       <div className="project-item">
         <div className="project-image">
-          <a href="/project_articles_v2/sih_drone.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/Dristi/Drone.png" alt="DRISTI Drone" /></a>
+          <a href="/project_articles_v2/sih_drone.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/Dristi/Drone.png" alt="The DRISTI quadcopter drone in flight, with its electronics, camera and a red FRAGILE-taped payload box mounted under the frame" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/sih_drone.html" target="_blank">DRISTI: Autonomous Disaster-Response Drone System</a></h4>
@@ -170,7 +170,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image">
-          <a href="/project_articles_v2/cardiolens.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/CardioLens_Arch.png" alt="CardioLens architecture diagram" /></a>
+          <a href="/project_articles_v2/cardiolens.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/CardioLens_Arch.png" alt="CardioLens architecture: EchoNet videos train an Intel DPT Large segmentation model and an R(2+1)D ejection fraction model, with results shown in a web interface" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/cardiolens.html" target="_blank">CardioLens: LVEF Analysis from Echocardiography</a></h4>
@@ -187,11 +187,11 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image">
-          <a href="/project_articles_v2/doc2data.html" target="_blank"><img loading="lazy" decoding="async" src="https://github.com/Nikhil-Rao20/TripleD-AI4AP-Police_Doc2Data/blob/main/pics/2.jpg?raw=true" alt="Digitization of Offline Documents" /></a>
+          <a href="/project_articles_v2/doc2data.html" target="_blank"><img loading="lazy" decoding="async" src="https://github.com/Nikhil-Rao20/TripleD-AI4AP-Police_Doc2Data/blob/main/pics/2.jpg?raw=true" alt="Doc2Data team receiving the Rs 75,000 first-prize cheque for placing Top 1 at the AI 4 Andhra Police Hackathon from police officers and officials on stage" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/doc2data.html" target="_blank">Doc2Data: Towards Digitization of AP Police Handwritten Documents</a></h4>
-          <p className="project-summary">An information-extraction system that converts unstructured, handwritten multilingual documents into structured data, with a user and admin web interface. Winner of the AI 4 Andhra Police Hackathon.</p>
+          <p className="project-summary">An information-extraction system that converts unstructured, handwritten multilingual documents into structured data, with a user and admin web interface. Top 1 at the AI 4 Andhra Police Hackathon.</p>
           <div className="project-tags">
             <span className="project-tag">Medical AI</span>
             <span className="project-tag">Computer Vision</span>
@@ -205,7 +205,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image" style={{"backgroundColor":"#000000"}}>
-          <a href="/project_articles_v2/staws.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/staws.gif" alt="STAWS AI traffic monitoring demo" /></a>
+          <a href="/project_articles_v2/staws.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/staws.gif" alt="Screen recording of the STAWS web app: a 'Welcome to STAWS' page for monitoring traffic cameras with real-time captions, plus a mobile view and chatbot panel" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/staws.html" target="_blank">STAWS: Smart Traffic Analysis System</a></h4>
@@ -222,7 +222,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image" style={{"backgroundColor":"#85A19F"}}>
-          <a href="/project_articles_v2/zoya.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/zoya-working.JPG" alt="ZOYA AI humanoid student counsellor robot" /></a>
+          <a href="/project_articles_v2/zoya.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/zoya-working.JPG" alt="Three students with ZOYA, a talking robot built on a mannequin in a pink saree with a small screen, next to a sign reading 'AI ZOYA The Talk Bot'" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/zoya.html" target="_blank">ZOYA: Interactive Talking Robot</a></h4>
@@ -239,7 +239,7 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image" style={{"backgroundColor":"#000000"}}>
-          <a href="/project_articles_v2/ai-calc.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/ai-cal.png" alt="AI Calculator" /></a>
+          <a href="/project_articles_v2/ai-calc.html" target="_blank"><img loading="lazy" decoding="async" src="/assets/img/projects/ai-cal.png" alt="AI Calculator demo: a hand-drawn physics problem with a distance of 33.4 km and 'time = ?' on a black digital canvas, with the presenter on webcam" /></a>
         </div>
         <div className="project-content">
           <h4 className="project-title"><a href="/project_articles_v2/ai-calc.html" target="_blank">AI Calculator: Intelligent Mathematical Assistant</a></h4>
