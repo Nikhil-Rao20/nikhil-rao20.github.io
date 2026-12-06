@@ -38,6 +38,7 @@ const STATIC_PAGES = [
   '/lung-digital-twin/',
   '/articles/sih-drone.html',
   '/articles/multitask-echo.html',
+  '/articles/multitask-oct.html',
   '/articles/umbra-unet.html',
   '/articles/cardiolens.html',
   '/articles/multi-backbone-yolo.html',

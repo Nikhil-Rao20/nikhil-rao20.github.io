@@ -682,7 +682,7 @@ html body #main-container .product__story h3, html body #main-container .cv-door
 }
 /* 4 Body */
 html body #main-container #news li, html body #main-container .xp-title, html body #main-container .xp-did,
-html body #main-container .res-event, html body #main-container .res-rank, html body #main-container .res-service,
+html body #main-container .res-event, html body #main-container .res-rank,
 html body #main-container .cv-door__summary, html body #main-container .cv-lede,
 html body #main-container .product__lede, html body #main-container .product__tagline, html body #main-container .project-summary {
   font-size: var(--t-body) !important;

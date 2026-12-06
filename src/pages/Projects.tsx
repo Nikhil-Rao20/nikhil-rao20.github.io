@@ -97,6 +97,24 @@ export function Projects() {
 
       <div className="project-item">
         <div className="project-image">
+          <a href="/articles/multitask-oct.html" target="_blank"><img loading="lazy" decoding="async" width="1200" height="668" src="/assets/img/projects/multitask-oct/hds-unet.png" alt="HDS-UNet architecture: a shared U-Net encoder and bottleneck whose last two decoder stages split into a denoising branch that outputs a cleaned OCT B-scan and a segmentation branch that outputs a retinal layer map" /></a>
+        </div>
+        <div className="project-content">
+          <h4 className="project-title"><a href="/articles/multitask-oct.html" target="_blank">Where to Branch? Multi-Task U-Nets for Retinal OCT and OCTA</a></h4>
+          <p className="project-summary">Research collaboration with Dr. Bhaskara Chintada (Harvard Medical School &amp; MGH) on single networks that denoise and segment retinal OCT and OCTA images. Three U-Nets that differ only in where the decoder splits, tested on NR206, OCTA-500 and ROSE-1, show that segmentation tolerates sharing while denoising needs its own layers; a half-decoder split comes within 0.5 dB of a dedicated denoiser for 2.3% more parameters.</p>
+          <div className="project-tags">
+            <span className="project-tag">Medical Imaging</span>
+            <span className="project-tag">OCT / OCTA</span>
+            <span className="project-tag">Multi-task Learning</span>
+            <span className="project-tag">Denoising</span>
+            <span className="project-tag">Segmentation</span>
+          </div>
+          <a href="/articles/multitask-oct.html" className="project-link" target="_blank">View Research Details &rarr;</a>
+        </div>
+      </div>
+
+      <div className="project-item">
+        <div className="project-image">
           <a href="/articles/umbra-unet.html" target="_blank"><img loading="lazy" decoding="async" width="1402" height="637" src="/assets/img/projects/umbranet.png" alt="Umbra UNet architecture: an aerial image of an airport passes through Umbra Conv encoder blocks and Umbra DSD decoder blocks to a colour-coded segmentation map" /></a>
         </div>
         <div className="project-content">

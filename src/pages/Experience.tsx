@@ -70,6 +70,7 @@ const ACADEMIC: Role[] = [
     alt: 'Harvard Medical School logo: red shield with three open books reading VERITAS above a white rampant lion',
     role: 'Research Collaborator',
     advisors: <a href="https://scholar.google.com/citations?user=SRdx2PwAAAAJ&hl=en" {...ext}>Dr. Bhaskara Chintada</a>,
+    did: <>Multi-task U-Nets for <a href="/articles/multitask-oct.html">joint denoising and segmentation of retinal OCT and OCTA images</a>, studying where the decoder should split between the two tasks.</>,
     dates: 'Feb 2025 – Jan 2026',
   },
   {
@@ -77,6 +78,7 @@ const ACADEMIC: Role[] = [
     alt: 'IISER Thiruvananthapuram logo: blue and black curved lines forming a stylized fish shape between the words IISER and THIRUVANANTHAPURAM',
     role: 'Research Collaborator',
     advisors: <a href="https://www.iisertvm.ac.in/faculty/rajisusanmathew" {...ext}>Asst. Prof. Raji Susan Mathew</a>,
+    did: 'Thyroid nodule segmentation in ultrasound, with a quantitative comparison of U-Net family models and loss functions.',
     dates: 'Apr 2024 – Sep 2024',
   },
 ];
@@ -99,12 +101,16 @@ const INDUSTRY: Role[] = [
   {
     org: 'CoreAI Technologies', logo: 'coreai.png',
     alt: 'CoreAI Technologies logo: the word Core in dark red followed by AI in a circular badge',
-    role: 'AI Research Engineer', dates: 'Jan 2025 – Mar 2025',
+    role: 'AI Research Engineer',
+    did: 'Deep learning for brain MRI based Alzheimer’s disease classification, and a presentation on brain MRI acquisition theory.',
+    dates: 'Jan 2025 – Mar 2025',
   },
   {
     org: 'Parabola9', logo: 'parabola.png',
     alt: 'Parabola9 logo: navy pinwheel of circuit-trace shapes ending in small circles',
-    role: 'AI Developer', dates: 'Dec 2024 – Mar 2025',
+    role: 'AI Developer',
+    did: 'Real-time traffic accident and incident detection from video using video captioning models, from data annotation to the model pipeline.',
+    dates: 'Dec 2024 – Mar 2025',
   },
 ];
 

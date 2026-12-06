@@ -73,12 +73,6 @@ html.dark .res-thumb img { background: #f6f7f9; border-color: transparent; }
 }
 #main-container .res-awards a { font-size: inherit; }
 
-/* Services */
-#main-container ul.res-service { list-style: none; margin: 0; padding: 0; }
-#main-container ul.res-service li { padding: 12px 0; border-top: 1px solid var(--res-line); font-size: 1.5rem; line-height: 1.5; color: var(--res-body); }
-#main-container ul.res-service li:first-child { border-top: 0; padding-top: 4px; }
-#main-container ul.res-service a { font-size: inherit; }
-.res-year-inline { color: var(--res-muted); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 640px) {
   #main-container .res-pubs > li.res-pub { grid-template-columns: 1fr; gap: 12px; padding: 20px 0; }

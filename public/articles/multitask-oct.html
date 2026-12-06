@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="A research project by Nikhileswara Rao Sulake on multi-task U-Nets that denoise and segment retinal OCT and OCTA images, testing where the decoder should split into task branches.">
+  <meta name="keywords" content="OCT, OCT angiography, OCTA, retinal segmentation, speckle reduction, denoising, multi-task learning, U-Net, Self2Self, NR206, OCTA-500, ROSE-1, medical imaging, Nikhileswara Rao Sulake, Nikhil Rao Sulake">
+  <link rel="canonical" href="https://nikhil-rao20.github.io/articles/multitask-oct.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Where to Branch? Multi-Task U-Nets for Retinal OCT and OCTA">
+  <meta property="og:description" content="Three multi-task U-Nets that differ only in where the decoder splits, tested on joint denoising and segmentation of retinal OCT and OCTA images.">
+  <meta property="og:url" content="https://nikhil-rao20.github.io/articles/multitask-oct.html">
+  <meta property="og:site_name" content="Nikhileswara Rao Sulake">
+  <title>Where to Branch? Multi-Task U-Nets for OCT | Nikhileswara Rao Sulake</title>
+
+  <!-- Favicons -->
+  <link rel="shortcut icon" href="../favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="57x57" href="../favicon/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="../favicon/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="../favicon/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="../favicon/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="../favicon/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="../favicon/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="../favicon/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="../favicon/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../favicon/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+  <link rel="manifest" href="../favicon/manifest.json">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="theme-color" content="#ffffff">
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,700" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,600,700" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+
+  <style>
+    body { background:#fff; font-family:"Open Sans",Arial,sans-serif; font-size:15.5px; line-height:1.75; color:#333; }
+    .article-hero { background:#ffffff; border-bottom:1px solid #e5e8ed; padding:48px 20px 36px; text-align:center; position:relative; }
+    .hero-title { font-family:"Montserrat",Helvetica,sans-serif; font-size:3rem; font-weight:700; color:#20364c; line-height:1.22; margin:0 auto 12px; max-width:860px; }
+    .hero-subtitle { font-size:1.6rem; color:#3d5166; max-width:720px; margin:0 auto 18px; line-height:1.55; }
+    .hero-authors { font-family:"Open Sans",sans-serif; font-size:1.45rem; color:#333; margin-bottom:6px; }
+    .hero-authors a { color:#1585cf; text-decoration:none; font-weight:600; border-bottom:1px dashed transparent; transition:border-color 0.2s; }
+    .hero-authors a:hover { border-bottom-color:#1585cf; }
+    .hero-affiliations { font-size:1.3rem; color:slategray; font-family:"Open Sans",sans-serif; margin-bottom:14px; }
+    .hero-meta { font-size:1.25rem; color:slategray; font-family:"Open Sans",sans-serif; margin-bottom:28px; }
+    .article-body { max-width:860px; margin:0 auto; padding:48px 20px 72px; }
+    .article-body h2 { font-family:"Montserrat",Helvetica,sans-serif; font-size:1.9rem; font-weight:600; color:#20364c; margin-top:0; margin-bottom:16px !important; padding-bottom:8px; border-bottom:2px solid slategray; }
+    .article-body h3 { font-family:"Montserrat",Helvetica,sans-serif; font-size:1.55rem; font-weight:600; color:#3d5166; margin-top:30px; margin-bottom:10px !important; }
+    .article-body h3::after { display:none !important; content:none !important; }
+    .article-body h3 span { background:transparent; padding-right:0; }
+    .article-body h4 { font-family:"Montserrat",Helvetica,sans-serif; font-size:1.35rem; font-weight:600; color:slategray; margin-top:22px; margin-bottom:8px !important; text-transform:uppercase; letter-spacing:0.04em; }
+    .article-section { margin-bottom:52px; }
+    .tag-list { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:36px; }
+    .tag { background:#eaf4fb; color:#1585cf; border:1px solid #b8ddf5; padding:4px 14px; border-radius:20px; font-size:1.2rem; font-weight:500; font-family:"Montserrat",sans-serif; }
+    .article-img { width:100%; height:auto; border-radius:8px; margin:20px 0 6px; box-shadow:0 2px 12px rgba(0,0,0,0.09); }
+    .img-caption { text-align:center; font-style:italic; color:slategray; font-size:1.3rem; margin-bottom:20px; }
+    .highlight-box { background:#f4f7fb; border-left:4px solid #1585cf; padding:18px 22px; border-radius:0 8px 8px 0; margin:22px 0; }
+    .highlight-box h4 { color:#20364c; text-transform:none; letter-spacing:0; font-size:1.4rem; margin-top:0; }
+    .highlight-box ul { margin-bottom:0; padding-left:20px; }
+    .tldr-box { background:#f4f7fb; border-left:4px solid #20364c; padding:20px 26px; border-radius:0 8px 8px 0; }
+    .tldr-box h2 { border-bottom:none !important; padding-bottom:0 !important; margin-bottom:10px !important; }
+    .tldr-box ul { margin:0; padding-left:20px; }
+    .tldr-box li { margin-bottom:6px; color:#2c3e50; }
+    .takeaway { background:#eef7ee; border-left:4px solid #009E73; padding:12px 18px; border-radius:0 8px 8px 0; margin:6px 0 16px; color:#24332a; }
+    .takeaway strong { color:#1b5e3f; }
+    .article-body h3 span.rq-label { display:inline-block; font-family:"Montserrat",sans-serif; font-size:0.8em; font-weight:700; color:#fff; background:#20364c; border-radius:4px; padding:1px 8px; margin-right:8px; vertical-align:2px; }
+    .split-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 8px; }
+    .split-card { border:1px solid #e0e6ef; border-top:4px solid #20364c; border-radius:6px; padding:12px 14px; background:#fff; }
+    .split-card h4 { margin:0 0 4px !important; text-transform:none !important; letter-spacing:0 !important; color:#20364c !important; }
+    .split-card p { margin:0; font-size:1.4rem !important; line-height:1.5 !important; }
+    .split-card.bm { border-top-color:#E69F00; } .split-card.hds { border-top-color:#0072B2; } .split-card.bns { border-top-color:#009E73; }
+    .fig-label { font-family:"Montserrat",sans-serif; font-weight:600; color:#20364c; font-size:1.4rem; margin:26px 0 0; }
+    .article-body .table thead tr th { background:#ffffff; color:#20364c; font-family:"Montserrat",sans-serif; font-size:1.3rem; border-bottom:2px solid #20364c; }
+    .article-body .table tbody tr td { font-size:1.3rem; vertical-align:middle; }
+    .article-body .table td.num, .article-body .table th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .article-body .table tr.hl td { background:#f4f9fd; }
+    .hero-back-link { position:absolute; top:18px; left:20px; display:inline-flex; align-items:center; gap:6px; font-size:1.3rem; color:#1585cf; font-family:"Montserrat",sans-serif; font-weight:500; text-decoration:none; transition:color 0.2s; }
+    .hero-back-link:hover { color:#20364c; text-decoration:none; }
+    .references-section { background:#f4f7fb; padding:26px 24px; border-left:5px solid #20364c; border-radius:0 8px 8px 0; margin:40px 0; overflow-wrap:break-word; word-break:break-word; }
+    .references-section h2 { border-bottom:none; font-size:1.7rem; padding-bottom:0; margin-bottom:16px !important; }
+    .references-section ol { padding-left:20px; }
+    .references-section ol li { font-size:1.25rem; line-height:1.65; color:#3d4147; margin-bottom:10px; }
+    .references-section ol li a { color:#1585cf; }
+    .section-sep { text-align:center; margin:48px 0 36px; color:#c8d3de; letter-spacing:0.5em; font-size:1.1rem; }
+    /* Inline SVG charts */
+    .chart-wrap { --chart-bg:#ffffff; background:var(--chart-bg); border:1px solid #e5e8ed; border-radius:8px; padding:14px 12px 6px; margin:20px 0 6px; color:#2c3e50; }
+    .chart { display:block; width:100%; height:auto; font-family:"Open Sans",Arial,sans-serif; }
+    .chart + .chart { margin-top:10px; }
+    .chart-pair .chart + .chart { margin-top:0; }
+    .chart-legend svg { width:26px; height:10px; }
+    .chart-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .chart .ch-title { font-family:"Montserrat",sans-serif; font-weight:600; font-size:14px; fill:#20364c; }
+    .chart .ch-tick { font-size:11.5px; fill:#5b6b7b; }
+    .chart .ch-cat { font-size:12px; fill:#2c3e50; }
+    .chart .ch-axis { font-size:12px; fill:#3d5166; }
+    .chart .ch-grp-t { font-size:11.5px; font-weight:600; fill:#5b6b7b; }
+    .chart .ch-grid { stroke:#e3e8ee; stroke-width:1; }
+    .chart .ch-zero, .chart .ch-axisline { stroke:#3d4147; stroke-width:1.2; }
+    .chart .ch-grp { stroke:#b7c3cf; stroke-width:1; }
+    .chart .ch-err { stroke:#333; stroke-width:1.1; }
+    .chart .ch-base { stroke:#555; stroke-width:1.6; stroke-dasharray:1.5 4; stroke-linecap:round; }
+    .chart-legend { display:flex; flex-wrap:wrap; gap:6px 18px; justify-content:center; font-size:1.3rem; margin:2px 0 8px; }
+    .chart-legend span { display:inline-flex; align-items:center; gap:7px; }
+    .chart-legend i { display:inline-block; width:22px; height:12px; border-radius:2px; }
+    /* Qualitative example grids */
+    .qual { margin:20px 0 6px; }
+    .qual-head { display:grid; gap:0; text-align:center; font-family:"Montserrat",sans-serif; font-size:1.15rem; font-weight:600; color:#3d5166; margin-bottom:4px; }
+    .qual-head.c5 { grid-template-columns:repeat(5,1fr); } .qual-head.c6 { grid-template-columns:repeat(6,1fr); }
+    .qual img { display:block; width:100%; height:auto; border-radius:0; }
+    /* Dark mode (applies only if the page ever runs with a dark class) */
+    html.dark .chart-wrap { --chart-bg:#16202b; border-color:#2b3a4a; color:#d5dde6; }
+    html.dark .chart .ch-title { fill:#e6edf4; }
+    html.dark .chart .ch-tick, html.dark .chart .ch-grp-t { fill:#a9b6c3; }
+    html.dark .chart .ch-cat, html.dark .chart .ch-axis { fill:#d5dde6; }
+    html.dark .chart .ch-grid { stroke:#2b3a4a; }
+    html.dark .chart .ch-zero, html.dark .chart .ch-axisline, html.dark .chart .ch-err { stroke:#d5dde6; }
+    html.dark .chart .ch-base { stroke:#c2ccd6; }
+    @media (max-width:767px) { .hero-back-link{position:static;display:inline-flex;margin-bottom:16px;} .hero-title{font-size:2.2rem;} .article-body h2{font-size:1.65rem;} .article-body h3{font-size:1.4rem;} .article-body{padding:32px 15px 60px;} .split-cards{grid-template-columns:1fr;} .chart-pair{grid-template-columns:1fr;} .qual-head{font-size:0.95rem;} }
+    @media (max-width:480px) { .hero-title{font-size:1.85rem;} }
+  </style>
+  <link rel="describedby" type="text/markdown" href="/llms.txt" title="Profile for AI assistants">
+  <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"CreativeWork","name":"Where to Branch? Multi-Task U-Nets for Retinal OCT and OCTA","url":"https://nikhil-rao20.github.io/articles/multitask-oct.html","description":"A research project by Nikhileswara Rao Sulake on multi-task U-Nets that denoise and segment retinal OCT and OCTA images, testing where the decoder should split into task branches.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
+  <meta property="og:image" content="https://nikhil-rao20.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/article-type.css" />
+</head>
+<body>
+
+  <style>@media (max-width:640px){.article-site-nav nav{height:auto!important;flex-wrap:wrap!important;padding:10px 15px!important;row-gap:4px!important}.article-site-nav nav>span{width:100%;justify-content:flex-start!important;margin-left:-8px}.article-site-nav nav>span a{padding:6px 8px!important;font-size:14px!important}}</style>
+  <header class="article-site-nav" style="background:#222;border-bottom:1px solid rgba(255,255,255,.08);">
+    <nav aria-label="Main" style="max-width:900px;margin:0 auto;padding:0 15px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:Montserrat,Arial,sans-serif;">
+      <a href="/" style="color:#fff;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap;">Nikhileswara Rao Sulake</a>
+      <span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+        <a href="/" style="color:rgba(255,255,255,.75);padding:8px 10px;text-decoration:none;font-size:15px;">About</a>
+        <a href="/research/" style="color:rgba(255,255,255,.75);padding:8px 10px;text-decoration:none;font-size:15px;">Research</a>
+        <a href="/experience/" style="color:rgba(255,255,255,.75);padding:8px 10px;text-decoration:none;font-size:15px;">Experience</a>
+        <a href="/cv/" style="color:rgba(255,255,255,.75);padding:8px 10px;text-decoration:none;font-size:15px;">CV</a>
+        <a href="/projects/" style="color:#fff;padding:8px 10px;text-decoration:none;font-size:15px;">Projects</a>
+      </span>
+    </nav>
+  </header>
+
+  <section class="article-hero">
+    <a href="/projects/" class="hero-back-link">
+      <i class="fas fa-arrow-left"></i> Back to Projects
+    </a>
+    <h1 class="hero-title">Where to Branch? Multi-Task U-Nets for Joint Denoising and Segmentation of Retinal OCT and OCTA</h1>
+    <p class="hero-subtitle">One network that cleans up a retinal scan and outlines its structures at the same time: how much of the network should the two jobs share?</p>
+    <p class="hero-authors">
+      <a href="https://nikhil-rao20.github.io" target="_blank">Nikhileswara Rao Sulake</a>
+      &nbsp;·&nbsp;
+      <a href="https://scholar.google.com/citations?user=SRdx2PwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Dr. Bhaskara Chintada</a>
+    </p>
+    <p class="hero-affiliations">Nikhileswara Rao Sulake: RGUKT Nuzvid, India &nbsp;·&nbsp; Dr. Bhaskara Chintada: Harvard Medical School &amp; Massachusetts General Hospital</p>
+    <p class="hero-meta">Research Project &nbsp;·&nbsp; Feb 2025 – Jan 2026 &nbsp;·&nbsp; Research collaboration with Dr. Bhaskara Chintada</p>
+  </section>
+
+  <div class="article-body">
+
+    <div class="tag-list">
+      <span class="tag">OCT</span>
+      <span class="tag">OCT Angiography</span>
+      <span class="tag">Denoising</span>
+      <span class="tag">Retinal Segmentation</span>
+      <span class="tag">Multi-Task Learning</span>
+      <span class="tag">U-Net</span>
+      <span class="tag">Self-Supervised Targets</span>
+      <span class="tag">NR206</span>
+      <span class="tag">OCTA-500</span>
+      <span class="tag">ROSE-1</span>
+    </div>
+
+    <div class="article-section" id="tldr">
+      <div class="tldr-box">
+        <h2>TL;DR</h2>
+        <ul>
+          <li>Three multi-task U-Nets that differ <strong>only</strong> in where the decoder splits into a denoising branch and a segmentation branch.</li>
+          <li>No multi-task model lowered segmentation Dice by more than <strong>1.2 points</strong> compared with a single-task U-Net.</li>
+          <li>Denoising needs task-specific decoder layers; segmentation does not.</li>
+          <li>A <strong>half-decoder split</strong> comes within <strong>0.5 dB</strong> of a dedicated denoiser on NR206, for only 2.3% more parameters.</li>
+          <li>A fully shared decoder makes denoising sensitive to the loss weight (a swing of more than 6 dB on NR206).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-sep">&bull; &bull; &bull;</div>
+
+    <div class="article-section" id="problem">
+      <h2>The problem</h2>
+      <p><strong>Optical coherence tomography (OCT)</strong> takes depth-resolved cross-sections of the retina, called B-scans [1]. <strong>OCT angiography (OCTA)</strong> repeats the scan and uses the changes between repeats to map blood flow, giving en-face (top-down) images of the retinal vessels without any dye [2].</p>
+      <p>Many clinical measurements come from <strong>segmentation</strong>, i.e. outlining structures pixel by pixel: retinal layer thicknesses from B-scans, and vessel density, vessel calibre and the size of the foveal avascular zone (FAZ) from OCTA images.</p>
+      <p>Both kinds of image are <strong>noisy</strong>. OCT B-scans carry speckle, a grainy pattern that hides layer boundaries. OCTA images carry leftover background signal, projection artefacts and motion, which mask the finest capillaries.</p>
+      <p>Usually, one network denoises and a second network segments. That doubles model size and inference cost, and the two networks learn overlapping features of the same anatomy without sharing anything. The denoiser also does not know which structures the segmenter needs, so it can smooth away thin boundaries or capillaries while still scoring well on image-quality metrics.</p>
+      <div class="highlight-box">
+        <h4>The open questions</h4>
+        <p style="margin-bottom:0;">Multi-task networks that do both jobs at once exist (e.g. DenoiSeg [7], and OCT work by Ye et al. [8] and Liao et al. [9]), but each uses one fixed design. So it was unclear <strong>how much of the network the two tasks should share</strong>, whether <strong>clean denoising targets</strong> are needed, and whether the answers carry over from OCT B-scans to OCTA images.</p>
+      </div>
+    </div>
+
+    <div class="section-sep">&bull; &bull; &bull;</div>
+
+    <div class="article-section" id="idea">
+      <h2>The idea: where should the decoder split?</h2>
+      <p>All models use the standard U-Net [6]: an encoder with four stages (64 to 512 channels), a 1024-channel bottleneck, and a decoder with skip connections. Each multi-task model outputs a segmentation map and a one-channel denoised image. The three variants are identical except for <strong>where the decoder splits</strong> into the two task branches:</p>
+
+      <div class="split-cards">
+        <div class="split-card bm"><h4>BM-UNet</h4><p>Splits at the <strong>last layer</strong>. The whole network is shared; two 1×1 heads read the final feature map.</p></div>
+        <div class="split-card hds"><h4>HDS-UNet</h4><p>Splits <strong>half-way</strong> through the decoder. The last two decoder stages (128 and 64 channels) are duplicated, one copy per task.</p></div>
+        <div class="split-card bns"><h4>BNS-UNet</h4><p>Splits at the <strong>bottleneck</strong>. Only the encoder is shared; each task gets its own full decoder.</p></div>
+      </div>
+
+      <p class="fig-label">BM-UNet: split at the last layer</p>
+      <img class="article-img" src="../assets/img/projects/multitask-oct/bm-unet.png" width="1200" height="662" loading="lazy" decoding="async" alt="BM-UNet diagram: a 512 by 512 OCT B-scan passes through a shared U-Net encoder, bottleneck and decoder; only at the final 64-channel layer does it split into two output heads, one giving a denoised B-scan and one giving a colour-coded retinal layer map.">
+      <p class="fig-label">HDS-UNet: split half-way through the decoder</p>
+      <img class="article-img" src="../assets/img/projects/multitask-oct/hds-unet.png" width="1200" height="668" loading="lazy" decoding="async" alt="HDS-UNet diagram: the encoder, bottleneck and first decoder stages are shared; the last two decoder stages (128 and 64 channels) are duplicated into a denoising branch and a segmentation branch, each receiving the encoder skip connection.">
+      <p class="fig-label">BNS-UNet: split at the bottleneck</p>
+      <img class="article-img" src="../assets/img/projects/multitask-oct/bns-unet.png" width="1200" height="678" loading="lazy" decoding="async" alt="BNS-UNet diagram: only the encoder and bottleneck are shared; two complete decoders, one for denoising and one for segmentation, each receive all four encoder skip connections.">
+      <div class="img-caption">Fig. 1: The three multi-task U-Nets, shown for a B-scan input (the OCTA models are the same apart from the input and the number of segmentation channels). Numbers above the blocks are channel counts, numbers beside them are feature-map sizes; dashed arrows and circled numbers mark skip connections from the encoder, which feed both branches wherever the decoder is duplicated. The encoder is identical in all three.</div>
+
+      <p>Moving the split earlier gives each task more of its own layers, but also makes the model bigger:</p>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>Model</th><th>Type</th><th class="num">Parameters</th><th class="num">Size (MB)</th></tr></thead>
+          <tbody>
+            <tr><td>Seg-UNet</td><td>Single-task (segmentation)</td><td class="num">31,031,178</td><td class="num">124.13</td></tr>
+            <tr><td>Denoise-UNet</td><td>Single-task (denoising)</td><td class="num">31,030,595</td><td class="num">124.12</td></tr>
+            <tr><td>BM-UNet</td><td>Multi-task</td><td class="num">31,031,178</td><td class="num">124.12</td></tr>
+            <tr class="hl"><td>HDS-UNet</td><td>Multi-task</td><td class="num">31,748,554 (+2.3%)</td><td class="num">126.99</td></tr>
+            <tr><td>BNS-UNet</td><td>Multi-task</td><td class="num">43,219,658 (+39%)</td><td class="num">172.88</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="img-caption">Table 1: Model sizes for the NR206 (multi-class) configuration. BM-UNet adds only a one-channel 1×1 denoising head (65 parameters) to Seg-UNet.</div>
+    </div>
+
+    <div class="section-sep">&bull; &bull; &bull;</div>
+
+    <div class="article-section" id="setup">
+      <h2>Setup</h2>
+      <h3>Datasets</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>Dataset</th><th>Modality</th><th>Images</th><th>What is segmented</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://doi.org/10.3389/fbioe.2023.1191803" target="_blank" rel="noopener">NR206</a> [3]</td><td>OCT B-scan</td><td>206 (healthy eyes)</td><td>Eight retinal layers, NFL to RPE (multi-class)</td></tr>
+            <tr><td><a href="https://doi.org/10.1016/j.media.2024.103092" target="_blank" rel="noopener">OCTA-500</a> [4]</td><td>OCTA en-face</td><td>300 (6 mm subset, ILM–OPL projection; 69.7% with retinal disease)</td><td>Large vessels, arteries, veins, capillaries, FAZ (five separate binary tasks)</td></tr>
+            <tr><td><a href="https://doi.org/10.1109/tmi.2020.3042802" target="_blank" rel="noopener">ROSE-1</a> [5]</td><td>OCTA en-face</td><td>39 subjects × 2 projections (26 with Alzheimer's disease, 13 controls)</td><td>Vessels in the SVC and SVC+DVC projections (binary)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="img-caption">Table 2: Public datasets used.</div>
+
+      <h3>Denoising targets without clean images</h3>
+      <p>None of the datasets has clean reference images, so two kinds of denoising target were compared:</p>
+      <ul>
+        <li><strong>NC (noisy-to-clean):</strong> the target is a <em>pseudo-clean</em> image made once per image by Self2Self [10], a self-supervised denoiser that works from a single image.</li>
+        <li><strong>NN (noisy-to-noisy):</strong> the target is the noisy input itself.</li>
+      </ul>
+      <p>Denoising quality (PSNR, SSIM, MS-SSIM) is always measured against the Self2Self images. It therefore measures <strong>agreement with a pseudo-reference</strong>, not fidelity to a true clean image.</p>
+
+      <h3>Training</h3>
+      <ul>
+        <li>Loss: <strong>α · L<sub>seg</sub> + (1 − α) · L<sub>den</sub></strong>, with binary cross-entropy for segmentation and mean squared error for denoising; α = 0.5 by default.</li>
+        <li>Images resized to 512×512; Adam, learning rate 10<sup>−4</sup>, batch size 4, 50 epochs, PyTorch on an NVIDIA Tesla P100.</li>
+        <li>Five runs per model (five-fold cross-validation); all numbers are means over the five runs.</li>
+        <li>Baselines: same-backbone single-task U-Nets for segmentation (<strong>Seg-UNet</strong>) and denoising (<strong>Denoise-UNet</strong>).</li>
+      </ul>
+    </div>
+
+    <div class="section-sep">&bull; &bull; &bull;</div>
+
+    <div class="article-section" id="results">
+      <h2>Results</h2>
+      <p>Four questions, each with the short answer first.</p>
+
+      <h3><span class="rq-label">RQ1</span>Does sharing hurt segmentation?</h3>
+      <p class="takeaway"><strong>No.</strong> Across all 15 evaluated dataset–target combinations, Dice dropped by at most 1.2 points and rose by up to 5.3 points versus the single-task U-Net.</p>
+      <ul>
+        <li>On <strong>NR206</strong>, all three models stay within half a Dice point of Seg-UNet (−0.06 to +0.44): no loss, but no relevant gain either.</li>
+        <li>On <strong>OCTA-500</strong> with pseudo-clean targets, all three models beat Seg-UNet on all five structures, most for arteries (+4.1 to +4.9) and veins (+3.7 to +5.3), mainly through higher recall. This is a consistent trend, but it did not survive correction for multiple comparisons and the confidence intervals are wide.</li>
+        <li>On <strong>ROSE-1</strong>, all differences are within ±0.6 points.</li>
+      </ul>
+
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>Task (NC target)</th><th class="num">Seg-UNet</th><th class="num">BM-UNet</th><th class="num">HDS-UNet</th><th class="num">BNS-UNet</th></tr></thead>
+          <tbody>
+            <tr><td>NR206 retinal layers</td><td class="num">91.66</td><td class="num"><strong>91.91</strong></td><td class="num">91.89</td><td class="num">91.60</td></tr>
+            <tr><td>OCTA-500 arteries</td><td class="num">74.80</td><td class="num">78.88</td><td class="num">79.56</td><td class="num"><strong>79.71</strong></td></tr>
+            <tr><td>OCTA-500 veins</td><td class="num">73.11</td><td class="num"><strong>78.40</strong></td><td class="num">76.85</td><td class="num">77.89</td></tr>
+            <tr><td>OCTA-500 FAZ</td><td class="num">82.44</td><td class="num">84.51</td><td class="num">86.69</td><td class="num"><strong>87.03</strong></td></tr>
+            <tr><td>ROSE-1 SVC vessels</td><td class="num">65.18</td><td class="num">64.96</td><td class="num">64.80</td><td class="num"><strong>65.76</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="img-caption">Table 3: Segmentation Dice (%) with pseudo-clean (NC) targets, mean of five runs. Best per row in bold.</div>
+
+      <div class="chart-wrap">
+        <div class="chart-legend"><span><i style="background:#E69F00"></i>BM-UNet (last-layer split)</span><span><i style="background:#0072B2"></i>HDS-UNet (half-decoder split)</span><span><i style="background:#009E73"></i>BNS-UNet (bottleneck split)</span></div><svg class="chart" viewBox="0 0 820 300" role="img" aria-labelledby="dNC-t dNC-d" xmlns="http://www.w3.org/2000/svg"><title id="dNC-t">(a) Pseudo-clean target (NC)</title><desc id="dNC-d">Bar chart of the Dice difference, in percentage points, between each multi-task U-Net and the single-task Seg-UNet for eight tasks, with 95% confidence intervals.</desc><text class="ch-title" x="56" y="20">(a) Pseudo-clean target (NC)</text><line class="ch-grid" x1="56" x2="810" y1="236" y2="236"/><text class="ch-tick" x="48" y="240" text-anchor="end">-4</text><line class="ch-grid" x1="56" x2="810" y1="208" y2="208"/><text class="ch-tick" x="48" y="212" text-anchor="end">-2</text><line class="ch-zero" x1="56" x2="810" y1="180" y2="180"/><text class="ch-tick" x="48" y="184" text-anchor="end">0</text><line class="ch-grid" x1="56" x2="810" y1="152" y2="152"/><text class="ch-tick" x="48" y="156" text-anchor="end">+2</text><line class="ch-grid" x1="56" x2="810" y1="124" y2="124"/><text class="ch-tick" x="48" y="128" text-anchor="end">+4</text><line class="ch-grid" x1="56" x2="810" y1="96" y2="96"/><text class="ch-tick" x="48" y="100" text-anchor="end">+6</text><line class="ch-grid" x1="56" x2="810" y1="68" y2="68"/><text class="ch-tick" x="48" y="72" text-anchor="end">+8</text><line class="ch-grid" x1="56" x2="810" y1="40" y2="40"/><text class="ch-tick" x="48" y="44" text-anchor="end">+10</text><text class="ch-axis" transform="translate(16 138) rotate(-90)" text-anchor="middle">ΔDice vs Seg-UNet (points)</text><rect x="69.13" y="176.5" width="20" height="3.5" fill="#E69F00"><title>BM-UNet, NR206: +0.25 (95% CI 0.04 to 0.46)</title></rect><line class="ch-err" x1="79.13" x2="79.13" y1="173.56" y2="179.44"/><line class="ch-err" x1="75.13" x2="83.13" y1="173.56" y2="173.56"/><line class="ch-err" x1="75.13" x2="83.13" y1="179.44" y2="179.44"/><rect x="93.13" y="176.78" width="20" height="3.22" fill="#0072B2"><title>HDS-UNet, NR206: +0.23 (95% CI 0.11 to 0.35)</title></rect><line class="ch-err" x1="103.13" x2="103.13" y1="175.1" y2="178.46"/><line class="ch-err" x1="99.13" x2="107.13" y1="175.1" y2="175.1"/><line class="ch-err" x1="99.13" x2="107.13" y1="178.46" y2="178.46"/><rect x="117.13" y="180" width="20" height="1" fill="#009E73"><title>BNS-UNet, NR206: -0.06 (95% CI -0.37 to 0.25)</title></rect><line class="ch-err" x1="127.13" x2="127.13" y1="176.5" y2="185.18"/><line class="ch-err" x1="123.13" x2="131.13" y1="176.5" y2="176.5"/><line class="ch-err" x1="123.13" x2="131.13" y1="185.18" y2="185.18"/><text class="ch-cat" x="103.13" y="256" text-anchor="middle">NR206</text><rect x="163.38" y="160.12" width="20" height="19.88" fill="#E69F00"><title>BM-UNet, Large vessel: +1.42 (95% CI -0.22 to 3.06)</title></rect><line class="ch-err" x1="173.38" x2="173.38" y1="137.16" y2="183.08"/><line class="ch-err" x1="169.38" x2="177.38" y1="137.16" y2="137.16"/><line class="ch-err" x1="169.38" x2="177.38" y1="183.08" y2="183.08"/><rect x="187.38" y="164.04" width="20" height="15.96" fill="#0072B2"><title>HDS-UNet, Large vessel: +1.14 (95% CI -0.27 to 2.55)</title></rect><line class="ch-err" x1="197.38" x2="197.38" y1="144.3" y2="183.78"/><line class="ch-err" x1="193.38" x2="201.38" y1="144.3" y2="144.3"/><line class="ch-err" x1="193.38" x2="201.38" y1="183.78" y2="183.78"/><rect x="211.38" y="157.18" width="20" height="22.82" fill="#009E73"><title>BNS-UNet, Large vessel: +1.63 (95% CI 0.26 to 3.00)</title></rect><line class="ch-err" x1="221.38" x2="221.38" y1="138" y2="176.36"/><line class="ch-err" x1="217.38" x2="225.38" y1="138" y2="138"/><line class="ch-err" x1="217.38" x2="225.38" y1="176.36" y2="176.36"/><text class="ch-cat" x="197.38" y="256" text-anchor="middle">Large vessel</text><rect x="257.63" y="122.88" width="20" height="57.12" fill="#E69F00"><title>BM-UNet, Artery: +4.08 (95% CI 0.48 to 7.68)</title></rect><line class="ch-err" x1="267.63" x2="267.63" y1="72.48" y2="173.28"/><line class="ch-err" x1="263.63" x2="271.63" y1="72.48" y2="72.48"/><line class="ch-err" x1="263.63" x2="271.63" y1="173.28" y2="173.28"/><rect x="281.63" y="113.36" width="20" height="66.64" fill="#0072B2"><title>HDS-UNet, Artery: +4.76 (95% CI 0.78 to 8.74)</title></rect><line class="ch-err" x1="291.63" x2="291.63" y1="57.64" y2="169.08"/><line class="ch-err" x1="287.63" x2="295.63" y1="57.64" y2="57.64"/><line class="ch-err" x1="287.63" x2="295.63" y1="169.08" y2="169.08"/><rect x="305.63" y="111.26" width="20" height="68.74" fill="#009E73"><title>BNS-UNet, Artery: +4.91 (95% CI 1.16 to 8.66)</title></rect><line class="ch-err" x1="315.63" x2="315.63" y1="58.76" y2="163.76"/><line class="ch-err" x1="311.63" x2="319.63" y1="58.76" y2="58.76"/><line class="ch-err" x1="311.63" x2="319.63" y1="163.76" y2="163.76"/><text class="ch-cat" x="291.63" y="256" text-anchor="middle">Artery</text><rect x="351.88" y="105.94" width="20" height="74.06" fill="#E69F00"><title>BM-UNet, Vein: +5.29 (95% CI 1.56 to 9.02)</title></rect><line class="ch-err" x1="361.88" x2="361.88" y1="53.72" y2="158.16"/><line class="ch-err" x1="357.88" x2="365.88" y1="53.72" y2="53.72"/><line class="ch-err" x1="357.88" x2="365.88" y1="158.16" y2="158.16"/><rect x="375.88" y="127.64" width="20" height="52.36" fill="#0072B2"><title>HDS-UNet, Vein: +3.74 (95% CI 0.14 to 7.34)</title></rect><line class="ch-err" x1="385.88" x2="385.88" y1="77.24" y2="178.04"/><line class="ch-err" x1="381.88" x2="389.88" y1="77.24" y2="77.24"/><line class="ch-err" x1="381.88" x2="389.88" y1="178.04" y2="178.04"/><rect x="399.88" y="113.08" width="20" height="66.92" fill="#009E73"><title>BNS-UNet, Vein: +4.78 (95% CI 1.07 to 8.49)</title></rect><line class="ch-err" x1="409.88" x2="409.88" y1="61.14" y2="165.02"/><line class="ch-err" x1="405.88" x2="413.88" y1="61.14" y2="61.14"/><line class="ch-err" x1="405.88" x2="413.88" y1="165.02" y2="165.02"/><text class="ch-cat" x="385.88" y="256" text-anchor="middle">Vein</text><rect x="446.13" y="157.74" width="20" height="22.26" fill="#E69F00"><title>BM-UNet, Capillary: +1.59 (95% CI -0.17 to 3.35)</title></rect><line class="ch-err" x1="456.13" x2="456.13" y1="133.1" y2="182.38"/><line class="ch-err" x1="452.13" x2="460.13" y1="133.1" y2="133.1"/><line class="ch-err" x1="452.13" x2="460.13" y1="182.38" y2="182.38"/><rect x="470.13" y="170.76" width="20" height="9.24" fill="#0072B2"><title>HDS-UNet, Capillary: +0.66 (95% CI -0.45 to 1.77)</title></rect><line class="ch-err" x1="480.13" x2="480.13" y1="155.22" y2="186.3"/><line class="ch-err" x1="476.13" x2="484.13" y1="155.22" y2="155.22"/><line class="ch-err" x1="476.13" x2="484.13" y1="186.3" y2="186.3"/><rect x="494.13" y="162.78" width="20" height="17.22" fill="#009E73"><title>BNS-UNet, Capillary: +1.23 (95% CI 0.51 to 1.95)</title></rect><line class="ch-err" x1="504.13" x2="504.13" y1="152.7" y2="172.86"/><line class="ch-err" x1="500.13" x2="508.13" y1="152.7" y2="152.7"/><line class="ch-err" x1="500.13" x2="508.13" y1="172.86" y2="172.86"/><text class="ch-cat" x="480.13" y="256" text-anchor="middle">Capillary</text><rect x="540.38" y="151.02" width="20" height="28.98" fill="#E69F00"><title>BM-UNet, FAZ: +2.07 (95% CI -1.37 to 5.51)</title></rect><line class="ch-err" x1="550.38" x2="550.38" y1="102.86" y2="199.18"/><line class="ch-err" x1="546.38" x2="554.38" y1="102.86" y2="102.86"/><line class="ch-err" x1="546.38" x2="554.38" y1="199.18" y2="199.18"/><rect x="564.38" y="120.5" width="20" height="59.5" fill="#0072B2"><title>HDS-UNet, FAZ: +4.25 (95% CI -0.60 to 9.10)</title></rect><line class="ch-err" x1="574.38" x2="574.38" y1="52.6" y2="188.4"/><line class="ch-err" x1="570.38" x2="578.38" y1="52.6" y2="52.6"/><line class="ch-err" x1="570.38" x2="578.38" y1="188.4" y2="188.4"/><rect x="588.38" y="115.74" width="20" height="64.26" fill="#009E73"><title>BNS-UNet, FAZ: +4.59 (95% CI -0.33 to 9.51)</title></rect><line class="ch-err" x1="598.38" x2="598.38" y1="46.86" y2="184.62"/><line class="ch-err" x1="594.38" x2="602.38" y1="46.86" y2="46.86"/><line class="ch-err" x1="594.38" x2="602.38" y1="184.62" y2="184.62"/><text class="ch-cat" x="574.38" y="256" text-anchor="middle">FAZ</text><rect x="634.63" y="180" width="20" height="3.08" fill="#E69F00"><title>BM-UNet, SVC: -0.22 (95% CI -1.21 to 0.77)</title></rect><line class="ch-err" x1="644.63" x2="644.63" y1="169.22" y2="196.94"/><line class="ch-err" x1="640.63" x2="648.63" y1="169.22" y2="169.22"/><line class="ch-err" x1="640.63" x2="648.63" y1="196.94" y2="196.94"/><rect x="658.63" y="180" width="20" height="5.32" fill="#0072B2"><title>HDS-UNet, SVC: -0.38 (95% CI -1.20 to 0.44)</title></rect><line class="ch-err" x1="668.63" x2="668.63" y1="173.84" y2="196.8"/><line class="ch-err" x1="664.63" x2="672.63" y1="173.84" y2="173.84"/><line class="ch-err" x1="664.63" x2="672.63" y1="196.8" y2="196.8"/><rect x="682.63" y="171.88" width="20" height="8.12" fill="#009E73"><title>BNS-UNet, SVC: +0.58 (95% CI -0.27 to 1.43)</title></rect><line class="ch-err" x1="692.63" x2="692.63" y1="159.98" y2="183.78"/><line class="ch-err" x1="688.63" x2="696.63" y1="159.98" y2="159.98"/><line class="ch-err" x1="688.63" x2="696.63" y1="183.78" y2="183.78"/><text class="ch-cat" x="668.63" y="256" text-anchor="middle">SVC</text><rect x="728.88" y="180" width="20" height="1" fill="#E69F00"><title>BM-UNet, SVC+DVC: -0.07 (95% CI -1.12 to 0.98)</title></rect><line class="ch-err" x1="738.88" x2="738.88" y1="166.28" y2="195.68"/><line class="ch-err" x1="734.88" x2="742.88" y1="166.28" y2="166.28"/><line class="ch-err" x1="734.88" x2="742.88" y1="195.68" y2="195.68"/><rect x="752.88" y="180" width="20" height="4.62" fill="#0072B2"><title>HDS-UNet, SVC+DVC: -0.33 (95% CI -1.49 to 0.83)</title></rect><line class="ch-err" x1="762.88" x2="762.88" y1="168.38" y2="200.86"/><line class="ch-err" x1="758.88" x2="766.88" y1="168.38" y2="168.38"/><line class="ch-err" x1="758.88" x2="766.88" y1="200.86" y2="200.86"/><rect x="776.88" y="180" width="20" height="1.4" fill="#009E73"><title>BNS-UNet, SVC+DVC: -0.10 (95% CI -1.29 to 1.09)</title></rect><line class="ch-err" x1="786.88" x2="786.88" y1="164.74" y2="198.06"/><line class="ch-err" x1="782.88" x2="790.88" y1="164.74" y2="164.74"/><line class="ch-err" x1="782.88" x2="790.88" y1="198.06" y2="198.06"/><text class="ch-cat" x="762.88" y="256" text-anchor="middle">SVC+DVC</text><line class="ch-grp" x1="62" x2="144.25" y1="268" y2="268"/><text class="ch-grp-t" x="103.13" y="286" text-anchor="middle">NR206 (OCT)</text><line class="ch-grp" x1="156.25" x2="615.5" y1="268" y2="268"/><text class="ch-grp-t" x="385.88" y="286" text-anchor="middle">OCTA-500 (OCTA)</text><line class="ch-grp" x1="627.5" x2="804" y1="268" y2="268"/><text class="ch-grp-t" x="715.75" y="286" text-anchor="middle">ROSE-1 (OCTA)</text></svg><svg class="chart" viewBox="0 0 820 300" role="img" aria-labelledby="dNN-t dNN-d" xmlns="http://www.w3.org/2000/svg"><title id="dNN-t">(b) Noisy target (NN)</title><desc id="dNN-d">Bar chart of the Dice difference, in percentage points, between each multi-task U-Net and the single-task Seg-UNet for eight tasks, with 95% confidence intervals.</desc><text class="ch-title" x="56" y="20">(b) Noisy target (NN)</text><line class="ch-grid" x1="56" x2="810" y1="236" y2="236"/><text class="ch-tick" x="48" y="240" text-anchor="end">-4</text><line class="ch-grid" x1="56" x2="810" y1="208" y2="208"/><text class="ch-tick" x="48" y="212" text-anchor="end">-2</text><line class="ch-zero" x1="56" x2="810" y1="180" y2="180"/><text class="ch-tick" x="48" y="184" text-anchor="end">0</text><line class="ch-grid" x1="56" x2="810" y1="152" y2="152"/><text class="ch-tick" x="48" y="156" text-anchor="end">+2</text><line class="ch-grid" x1="56" x2="810" y1="124" y2="124"/><text class="ch-tick" x="48" y="128" text-anchor="end">+4</text><line class="ch-grid" x1="56" x2="810" y1="96" y2="96"/><text class="ch-tick" x="48" y="100" text-anchor="end">+6</text><line class="ch-grid" x1="56" x2="810" y1="68" y2="68"/><text class="ch-tick" x="48" y="72" text-anchor="end">+8</text><line class="ch-grid" x1="56" x2="810" y1="40" y2="40"/><text class="ch-tick" x="48" y="44" text-anchor="end">+10</text><text class="ch-axis" transform="translate(16 138) rotate(-90)" text-anchor="middle">ΔDice vs Seg-UNet (points)</text><rect x="69.13" y="173.84" width="20" height="6.16" fill="#E69F00"><title>BM-UNet, NR206: +0.44 (95% CI -0.11 to 0.99)</title></rect><line class="ch-err" x1="79.13" x2="79.13" y1="166.14" y2="181.54"/><line class="ch-err" x1="75.13" x2="83.13" y1="166.14" y2="166.14"/><line class="ch-err" x1="75.13" x2="83.13" y1="181.54" y2="181.54"/><rect x="93.13" y="177.34" width="20" height="2.66" fill="#0072B2"><title>HDS-UNet, NR206: +0.19 (95% CI -0.39 to 0.77)</title></rect><line class="ch-err" x1="103.13" x2="103.13" y1="169.22" y2="185.46"/><line class="ch-err" x1="99.13" x2="107.13" y1="169.22" y2="169.22"/><line class="ch-err" x1="99.13" x2="107.13" y1="185.46" y2="185.46"/><rect x="117.13" y="175.52" width="20" height="4.48" fill="#009E73"><title>BNS-UNet, NR206: +0.32 (95% CI -0.23 to 0.87)</title></rect><line class="ch-err" x1="127.13" x2="127.13" y1="167.82" y2="183.22"/><line class="ch-err" x1="123.13" x2="131.13" y1="167.82" y2="167.82"/><line class="ch-err" x1="123.13" x2="131.13" y1="183.22" y2="183.22"/><text class="ch-cat" x="103.13" y="256" text-anchor="middle">NR206</text><rect x="163.38" y="180" width="20" height="1" fill="#E69F00"><title>BM-UNet, Large vessel: -0.02 (95% CI -1.76 to 1.72)</title></rect><line class="ch-err" x1="173.38" x2="173.38" y1="155.92" y2="204.64"/><line class="ch-err" x1="169.38" x2="177.38" y1="155.92" y2="155.92"/><line class="ch-err" x1="169.38" x2="177.38" y1="204.64" y2="204.64"/><rect x="187.38" y="174.54" width="20" height="5.46" fill="#0072B2"><title>HDS-UNet, Large vessel: +0.39 (95% CI -1.24 to 2.02)</title></rect><line class="ch-err" x1="197.38" x2="197.38" y1="151.72" y2="197.36"/><line class="ch-err" x1="193.38" x2="201.38" y1="151.72" y2="151.72"/><line class="ch-err" x1="193.38" x2="201.38" y1="197.36" y2="197.36"/><rect x="211.38" y="173.84" width="20" height="6.16" fill="#009E73"><title>BNS-UNet, Large vessel: +0.44 (95% CI -1.21 to 2.09)</title></rect><line class="ch-err" x1="221.38" x2="221.38" y1="150.74" y2="196.94"/><line class="ch-err" x1="217.38" x2="225.38" y1="150.74" y2="150.74"/><line class="ch-err" x1="217.38" x2="225.38" y1="196.94" y2="196.94"/><text class="ch-cat" x="197.38" y="256" text-anchor="middle">Large vessel</text><rect x="257.63" y="180" width="20" height="7.14" fill="#E69F00"><title>BM-UNet, Artery: -0.51 (95% CI -1.79 to 0.77)</title></rect><line class="ch-err" x1="267.63" x2="267.63" y1="169.22" y2="205.06"/><line class="ch-err" x1="263.63" x2="271.63" y1="169.22" y2="169.22"/><line class="ch-err" x1="263.63" x2="271.63" y1="205.06" y2="205.06"/><rect x="281.63" y="180" width="20" height="1" fill="#0072B2"><title>HDS-UNet, Artery: -0.06 (95% CI -1.47 to 1.35)</title></rect><line class="ch-err" x1="291.63" x2="291.63" y1="161.1" y2="200.58"/><line class="ch-err" x1="287.63" x2="295.63" y1="161.1" y2="161.1"/><line class="ch-err" x1="287.63" x2="295.63" y1="200.58" y2="200.58"/><rect x="305.63" y="180" width="20" height="16.52" fill="#009E73"><title>BNS-UNet, Artery: -1.18 (95% CI -3.18 to 0.82)</title></rect><line class="ch-err" x1="315.63" x2="315.63" y1="168.52" y2="224.52"/><line class="ch-err" x1="311.63" x2="319.63" y1="168.52" y2="168.52"/><line class="ch-err" x1="311.63" x2="319.63" y1="224.52" y2="224.52"/><text class="ch-cat" x="291.63" y="256" text-anchor="middle">Artery</text><rect x="351.88" y="166.84" width="20" height="13.16" fill="#E69F00"><title>BM-UNet, Vein: +0.94 (95% CI -1.77 to 3.65)</title></rect><line class="ch-err" x1="361.88" x2="361.88" y1="128.9" y2="204.78"/><line class="ch-err" x1="357.88" x2="365.88" y1="128.9" y2="128.9"/><line class="ch-err" x1="357.88" x2="365.88" y1="204.78" y2="204.78"/><rect x="375.88" y="162.78" width="20" height="17.22" fill="#0072B2"><title>HDS-UNet, Vein: +1.23 (95% CI -1.55 to 4.01)</title></rect><line class="ch-err" x1="385.88" x2="385.88" y1="123.86" y2="201.7"/><line class="ch-err" x1="381.88" x2="389.88" y1="123.86" y2="123.86"/><line class="ch-err" x1="381.88" x2="389.88" y1="201.7" y2="201.7"/><rect x="399.88" y="159.84" width="20" height="20.16" fill="#009E73"><title>BNS-UNet, Vein: +1.44 (95% CI -1.19 to 4.07)</title></rect><line class="ch-err" x1="409.88" x2="409.88" y1="123.02" y2="196.66"/><line class="ch-err" x1="405.88" x2="413.88" y1="123.02" y2="123.02"/><line class="ch-err" x1="405.88" x2="413.88" y1="196.66" y2="196.66"/><text class="ch-cat" x="385.88" y="256" text-anchor="middle">Vein</text><text class="ch-tick" x="480.13" y="172" text-anchor="middle">not evaluated</text><text class="ch-cat" x="480.13" y="256" text-anchor="middle">Capillary</text><rect x="540.38" y="180" width="20" height="5.46" fill="#E69F00"><title>BM-UNet, FAZ: -0.39 (95% CI -3.72 to 2.94)</title></rect><line class="ch-err" x1="550.38" x2="550.38" y1="138.84" y2="232.08"/><line class="ch-err" x1="546.38" x2="554.38" y1="138.84" y2="138.84"/><line class="ch-err" x1="546.38" x2="554.38" y1="232.08" y2="232.08"/><rect x="564.38" y="180" width="20" height="1.54" fill="#0072B2"><title>HDS-UNet, FAZ: -0.11 (95% CI -3.19 to 2.97)</title></rect><line class="ch-err" x1="574.38" x2="574.38" y1="138.42" y2="224.66"/><line class="ch-err" x1="570.38" x2="578.38" y1="138.42" y2="138.42"/><line class="ch-err" x1="570.38" x2="578.38" y1="224.66" y2="224.66"/><rect x="588.38" y="176.78" width="20" height="3.22" fill="#009E73"><title>BNS-UNet, FAZ: +0.23 (95% CI -2.95 to 3.41)</title></rect><line class="ch-err" x1="598.38" x2="598.38" y1="132.26" y2="221.3"/><line class="ch-err" x1="594.38" x2="602.38" y1="132.26" y2="132.26"/><line class="ch-err" x1="594.38" x2="602.38" y1="221.3" y2="221.3"/><text class="ch-cat" x="574.38" y="256" text-anchor="middle">FAZ</text><rect x="634.63" y="176.92" width="20" height="3.08" fill="#E69F00"><title>BM-UNet, SVC: +0.22 (95% CI -0.61 to 1.05)</title></rect><line class="ch-err" x1="644.63" x2="644.63" y1="165.3" y2="188.54"/><line class="ch-err" x1="640.63" x2="648.63" y1="165.3" y2="165.3"/><line class="ch-err" x1="640.63" x2="648.63" y1="188.54" y2="188.54"/><rect x="658.63" y="180" width="20" height="4.9" fill="#0072B2"><title>HDS-UNet, SVC: -0.35 (95% CI -1.25 to 0.55)</title></rect><line class="ch-err" x1="668.63" x2="668.63" y1="172.3" y2="197.5"/><line class="ch-err" x1="664.63" x2="672.63" y1="172.3" y2="172.3"/><line class="ch-err" x1="664.63" x2="672.63" y1="197.5" y2="197.5"/><rect x="682.63" y="176.78" width="20" height="3.22" fill="#009E73"><title>BNS-UNet, SVC: +0.23 (95% CI -0.63 to 1.09)</title></rect><line class="ch-err" x1="692.63" x2="692.63" y1="164.74" y2="188.82"/><line class="ch-err" x1="688.63" x2="696.63" y1="164.74" y2="164.74"/><line class="ch-err" x1="688.63" x2="696.63" y1="188.82" y2="188.82"/><text class="ch-cat" x="668.63" y="256" text-anchor="middle">SVC</text><rect x="728.88" y="180" width="20" height="3.64" fill="#E69F00"><title>BM-UNet, SVC+DVC: -0.26 (95% CI -1.03 to 0.51)</title></rect><line class="ch-err" x1="738.88" x2="738.88" y1="172.86" y2="194.42"/><line class="ch-err" x1="734.88" x2="742.88" y1="172.86" y2="172.86"/><line class="ch-err" x1="734.88" x2="742.88" y1="194.42" y2="194.42"/><rect x="752.88" y="180" width="20" height="1" fill="#0072B2"><title>HDS-UNet, SVC+DVC: -0.01 (95% CI -1.06 to 1.04)</title></rect><line class="ch-err" x1="762.88" x2="762.88" y1="165.44" y2="194.84"/><line class="ch-err" x1="758.88" x2="766.88" y1="165.44" y2="165.44"/><line class="ch-err" x1="758.88" x2="766.88" y1="194.84" y2="194.84"/><rect x="776.88" y="177.34" width="20" height="2.66" fill="#009E73"><title>BNS-UNet, SVC+DVC: +0.19 (95% CI -0.64 to 1.02)</title></rect><line class="ch-err" x1="786.88" x2="786.88" y1="165.72" y2="188.96"/><line class="ch-err" x1="782.88" x2="790.88" y1="165.72" y2="165.72"/><line class="ch-err" x1="782.88" x2="790.88" y1="188.96" y2="188.96"/><text class="ch-cat" x="762.88" y="256" text-anchor="middle">SVC+DVC</text><line class="ch-grp" x1="62" x2="144.25" y1="268" y2="268"/><text class="ch-grp-t" x="103.13" y="286" text-anchor="middle">NR206 (OCT)</text><line class="ch-grp" x1="156.25" x2="615.5" y1="268" y2="268"/><text class="ch-grp-t" x="385.88" y="286" text-anchor="middle">OCTA-500 (OCTA)</text><line class="ch-grp" x1="627.5" x2="804" y1="268" y2="268"/><text class="ch-grp-t" x="715.75" y="286" text-anchor="middle">ROSE-1 (OCTA)</text></svg>
+      </div>
+      <div class="img-caption">Fig. 2: Dice difference of each multi-task model from the single-task Seg-UNet trained under the same target regime, in Dice points, with 95% confidence intervals (five runs per model). Large vessel to FAZ are OCTA-500 structures; SVC and SVC+DVC are ROSE-1 projections. Hover a bar for its exact value.</div>
+
+      <h3><span class="rq-label">RQ2</span>Where should the decoder split for good denoising?</h3>
+      <p class="takeaway"><strong>Not at the last layer.</strong> The fully shared BM-UNet agrees 2.2–6.6 dB less closely with the reference than the deeper splits on NR206 and ROSE-1. Once the last two decoder stages belong to the denoising task (HDS-UNet), it gets close to a dedicated denoiser.</p>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>PSNR (dB), NC target</th><th class="num">BM-UNet</th><th class="num">HDS-UNet</th><th class="num">BNS-UNet</th><th class="num">Denoise-UNet</th></tr></thead>
+          <tbody>
+            <tr><td>NR206</td><td class="num">36.13</td><td class="num">38.40</td><td class="num">38.35</td><td class="num"><strong>38.89</strong></td></tr>
+            <tr><td>OCTA-500 (large-vessel model)</td><td class="num">19.53</td><td class="num">19.83</td><td class="num"><strong>20.17</strong></td><td class="num">20.11</td></tr>
+            <tr><td>ROSE-1 SVC</td><td class="num">23.85</td><td class="num">29.98</td><td class="num">30.41</td><td class="num"><strong>32.01</strong></td></tr>
+            <tr><td>ROSE-1 SVC+DVC</td><td class="num">23.98</td><td class="num">29.09</td><td class="num">29.09</td><td class="num"><strong>30.44</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="img-caption">Table 4: Denoising agreement with the Self2Self reference (PSNR, higher is closer), mean of five runs.</div>
+      <ul>
+        <li>On NR206, HDS-UNet and BNS-UNet are only 0.49 and 0.54 dB below Denoise-UNet; BM-UNet is 2.76 dB below.</li>
+        <li>On ROSE-1 even the deeper splits remain 1.4–2.0 dB below Denoise-UNet.</li>
+        <li>HDS-UNet adds 2.3% parameters and BNS-UNet 39%, yet their PSNR differs by less than 0.5 dB on every dataset. The gain over BM-UNet is better explained by <strong>task-specific layers</strong> than by extra capacity.</li>
+        <li>BM-UNet outputs also show horizontal banding (Fig. 4), and on NR206 it flattens the background the most while departing furthest from the reference.</li>
+      </ul>
+
+      <h3><span class="rq-label">RQ3</span>Do we need pseudo-clean targets?</h3>
+      <p class="takeaway"><strong>For denoising, mostly not; for the OCTA-500 segmentation gains, yes.</strong> Training on the noisy image itself barely changed denoising on NR206, but erased most of the OCTA-500 Dice gains.</p>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>PSNR (dB)</th><th class="num">HDS-UNet NC</th><th class="num">HDS-UNet NN</th><th class="num">Denoise-UNet NC</th><th class="num">Denoise-UNet NN</th></tr></thead>
+          <tbody>
+            <tr><td>NR206</td><td class="num">38.40</td><td class="num">38.32</td><td class="num">38.89</td><td class="num">38.83</td></tr>
+            <tr><td>ROSE-1 SVC</td><td class="num">29.98</td><td class="num">29.78</td><td class="num">32.01</td><td class="num">27.81</td></tr>
+            <tr><td>ROSE-1 SVC+DVC</td><td class="num">29.09</td><td class="num">28.26</td><td class="num">30.44</td><td class="num">24.21</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="img-caption">Table 5: Pseudo-clean (NC) versus noisy (NN) targets, agreement with the Self2Self reference.</div>
+      <ul>
+        <li><strong>NR206:</strong> PSNR moves by at most 0.2 dB for every model. Even Denoise-UNet, which never sees a Self2Self image under NN, stays almost as close (38.83 vs 38.89 dB), which suggests the NR206 inputs are already close to their references.</li>
+        <li><strong>ROSE-1:</strong> Denoise-UNet loses 4.2 dB (SVC) and 6.2 dB (SVC+DVC), while HDS- and BNS-UNet lose less than 0.9 dB. This may reflect stronger smoothing by the multi-task models or a failure of the single-task model.</li>
+        <li><strong>OCTA-500 segmentation:</strong> with noisy targets, the artery gain turns slightly negative (−0.06 to −1.18) and only veins stay positive (+0.9 to +1.4). The pseudo-clean target, in which vessels stand out, seems to act as a helpful auxiliary signal.</li>
+      </ul>
+
+      <h3><span class="rq-label">RQ4</span>How sensitive is each design to the loss weight?</h3>
+      <p class="takeaway"><strong>Segmentation does not care; denoising does, but only in the fully shared design.</strong> On NR206, Dice moved by at most 0.44 points across α for every model, while BM-UNet's PSNR swung by more than 6 dB.</p>
+      <div class="chart-wrap">
+        <div class="chart-legend"><span><i style="background:#E69F00"></i>BM-UNet</span><span><i style="background:#0072B2"></i>HDS-UNet</span><span><i style="background:#009E73"></i>BNS-UNet</span><span><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="currentColor" stroke-width="2.4" /></svg>solid = pseudo-clean (NC)</span><span><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="currentColor" stroke-width="2.4" stroke-dasharray="6 4"/></svg>dashed = noisy (NN)</span><span><svg viewBox="0 0 26 10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="currentColor" stroke-width="2.4" stroke-dasharray="1.5 4" stroke-linecap="round"/></svg>dotted = single-task U-Net (NC)</span></div><div class="chart-pair"><svg class="chart" viewBox="0 0 400 290" role="img" aria-labelledby="ap-t ap-d" xmlns="http://www.w3.org/2000/svg"><title id="ap-t">(a) Denoising, NR206</title><desc id="ap-d">PSNR (dB) on NR206 for each multi-task U-Net at loss weights alpha 0.10, 0.25, 0.50, 0.75 and 0.90; solid lines pseudo-clean targets, dashed lines noisy targets; dotted line is the single-task baseline.</desc><text class="ch-title" x="58" y="18">(a) Denoising, NR206</text><line class="ch-grid" x1="58" x2="388" y1="236" y2="236"/><text class="ch-tick" x="51" y="240" text-anchor="end">30</text><line class="ch-grid" x1="58" x2="388" y1="196" y2="196"/><text class="ch-tick" x="51" y="200" text-anchor="end">32</text><line class="ch-grid" x1="58" x2="388" y1="156" y2="156"/><text class="ch-tick" x="51" y="160" text-anchor="end">34</text><line class="ch-grid" x1="58" x2="388" y1="116" y2="116"/><text class="ch-tick" x="51" y="120" text-anchor="end">36</text><line class="ch-grid" x1="58" x2="388" y1="76" y2="76"/><text class="ch-tick" x="51" y="80" text-anchor="end">38</text><line class="ch-grid" x1="58" x2="388" y1="36" y2="36"/><text class="ch-tick" x="51" y="40" text-anchor="end">40</text><line class="ch-axisline" x1="76.33" x2="76.33" y1="236" y2="241"/><text class="ch-tick" x="76.33" y="255" text-anchor="middle">0.10</text><line class="ch-axisline" x1="131.33" x2="131.33" y1="236" y2="241"/><text class="ch-tick" x="131.33" y="255" text-anchor="middle">0.25</text><line class="ch-axisline" x1="223" x2="223" y1="236" y2="241"/><text class="ch-tick" x="223" y="255" text-anchor="middle">0.50</text><line class="ch-axisline" x1="314.67" x2="314.67" y1="236" y2="241"/><text class="ch-tick" x="314.67" y="255" text-anchor="middle">0.75</text><line class="ch-axisline" x1="369.67" x2="369.67" y1="236" y2="241"/><text class="ch-tick" x="369.67" y="255" text-anchor="middle">0.90</text><line class="ch-axisline" x1="58" x2="388" y1="236" y2="236"/><text class="ch-axis" x="223" y="278" text-anchor="middle">α (weight on segmentation loss)</text><text class="ch-axis" transform="translate(14 136) rotate(-90)" text-anchor="middle">PSNR (dB)</text><line class="ch-base" x1="58" x2="388" y1="57.4" y2="57.4"><title>Single-task Denoise-UNet: 38.93 dB</title></line><polyline fill="none" stroke="#E69F00" stroke-width="2.2"  points="76.33,210.8 131.33,145.2 223,113.4 314.67,98 369.67,79.6"/><circle cx="76.33" cy="210.8" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.10: 31.26 dB</title></circle><circle cx="131.33" cy="145.2" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.25: 34.54 dB</title></circle><circle cx="223" cy="113.4" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.50: 36.13 dB</title></circle><circle cx="314.67" cy="98" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.75: 36.90 dB</title></circle><circle cx="369.67" cy="79.6" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.90: 37.82 dB</title></circle><polyline fill="none" stroke="#0072B2" stroke-width="2.2"  points="76.33,77 131.33,67 223,68 314.67,66.8 369.67,64"/><circle cx="76.33" cy="77" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.10: 37.95 dB</title></circle><circle cx="131.33" cy="67" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.25: 38.45 dB</title></circle><circle cx="223" cy="68" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.50: 38.40 dB</title></circle><circle cx="314.67" cy="66.8" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.75: 38.46 dB</title></circle><circle cx="369.67" cy="64" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.90: 38.60 dB</title></circle><polyline fill="none" stroke="#009E73" stroke-width="2.2"  points="76.33,69.4 131.33,74.4 223,69 314.67,66.6 369.67,63.4"/><circle cx="76.33" cy="69.4" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.10: 38.33 dB</title></circle><circle cx="131.33" cy="74.4" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.25: 38.08 dB</title></circle><circle cx="223" cy="69" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.50: 38.35 dB</title></circle><circle cx="314.67" cy="66.6" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.75: 38.47 dB</title></circle><circle cx="369.67" cy="63.4" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.90: 38.63 dB</title></circle><polyline fill="none" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="6 4" points="76.33,215 131.33,165.6 223,116.4 314.67,94.6 369.67,78.6"/><circle cx="76.33" cy="215" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.10: 31.05 dB</title></circle><circle cx="131.33" cy="165.6" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.25: 33.52 dB</title></circle><circle cx="223" cy="116.4" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.50: 35.98 dB</title></circle><circle cx="314.67" cy="94.6" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.75: 37.07 dB</title></circle><circle cx="369.67" cy="78.6" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.90: 37.87 dB</title></circle><polyline fill="none" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="6 4" points="76.33,77.6 131.33,69.6 223,69.6 314.67,66 369.67,63.8"/><circle cx="76.33" cy="77.6" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.10: 37.92 dB</title></circle><circle cx="131.33" cy="69.6" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.25: 38.32 dB</title></circle><circle cx="223" cy="69.6" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.50: 38.32 dB</title></circle><circle cx="314.67" cy="66" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.75: 38.50 dB</title></circle><circle cx="369.67" cy="63.8" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.90: 38.61 dB</title></circle><polyline fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="6 4" points="76.33,64.8 131.33,72.2 223,65 314.67,67.4 369.67,61.8"/><circle cx="76.33" cy="64.8" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.10: 38.56 dB</title></circle><circle cx="131.33" cy="72.2" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.25: 38.19 dB</title></circle><circle cx="223" cy="65" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.50: 38.55 dB</title></circle><circle cx="314.67" cy="67.4" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.75: 38.43 dB</title></circle><circle cx="369.67" cy="61.8" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.90: 38.71 dB</title></circle></svg><svg class="chart" viewBox="0 0 400 290" role="img" aria-labelledby="ad-t ad-d" xmlns="http://www.w3.org/2000/svg"><title id="ad-t">(b) Segmentation, NR206</title><desc id="ad-d">Dice (%) on NR206 for each multi-task U-Net at loss weights alpha 0.10, 0.25, 0.50, 0.75 and 0.90; solid lines pseudo-clean targets, dashed lines noisy targets; dotted line is the single-task baseline.</desc><text class="ch-title" x="58" y="18">(b) Segmentation, NR206</text><line class="ch-grid" x1="58" x2="388" y1="236" y2="236"/><text class="ch-tick" x="51" y="240" text-anchor="end">91.2</text><line class="ch-grid" x1="58" x2="388" y1="196" y2="196"/><text class="ch-tick" x="51" y="200" text-anchor="end">91.4</text><line class="ch-grid" x1="58" x2="388" y1="156" y2="156"/><text class="ch-tick" x="51" y="160" text-anchor="end">91.6</text><line class="ch-grid" x1="58" x2="388" y1="116" y2="116"/><text class="ch-tick" x="51" y="120" text-anchor="end">91.8</text><line class="ch-grid" x1="58" x2="388" y1="76" y2="76"/><text class="ch-tick" x="51" y="80" text-anchor="end">92.0</text><line class="ch-grid" x1="58" x2="388" y1="36" y2="36"/><text class="ch-tick" x="51" y="40" text-anchor="end">92.2</text><line class="ch-axisline" x1="76.33" x2="76.33" y1="236" y2="241"/><text class="ch-tick" x="76.33" y="255" text-anchor="middle">0.10</text><line class="ch-axisline" x1="131.33" x2="131.33" y1="236" y2="241"/><text class="ch-tick" x="131.33" y="255" text-anchor="middle">0.25</text><line class="ch-axisline" x1="223" x2="223" y1="236" y2="241"/><text class="ch-tick" x="223" y="255" text-anchor="middle">0.50</text><line class="ch-axisline" x1="314.67" x2="314.67" y1="236" y2="241"/><text class="ch-tick" x="314.67" y="255" text-anchor="middle">0.75</text><line class="ch-axisline" x1="369.67" x2="369.67" y1="236" y2="241"/><text class="ch-tick" x="369.67" y="255" text-anchor="middle">0.90</text><line class="ch-axisline" x1="58" x2="388" y1="236" y2="236"/><text class="ch-axis" x="223" y="278" text-anchor="middle">α (weight on segmentation loss)</text><text class="ch-axis" transform="translate(14 136) rotate(-90)" text-anchor="middle">Dice (%)</text><line class="ch-base" x1="58" x2="388" y1="144" y2="144"><title>Single-task Seg-UNet: 91.66%</title></line><polyline fill="none" stroke="#E69F00" stroke-width="2.2"  points="76.33,132 131.33,112 223,94 314.67,124 369.67,132"/><circle cx="76.33" cy="132" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.10: 91.72%</title></circle><circle cx="131.33" cy="112" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.25: 91.82%</title></circle><circle cx="223" cy="94" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.50: 91.91%</title></circle><circle cx="314.67" cy="124" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.75: 91.76%</title></circle><circle cx="369.67" cy="132" r="3.4" fill="#E69F00" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NC), α = 0.90: 91.72%</title></circle><polyline fill="none" stroke="#0072B2" stroke-width="2.2"  points="76.33,186 131.33,172 223,98 314.67,112 369.67,106"/><circle cx="76.33" cy="186" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.10: 91.45%</title></circle><circle cx="131.33" cy="172" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.25: 91.52%</title></circle><circle cx="223" cy="98" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.50: 91.89%</title></circle><circle cx="314.67" cy="112" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.75: 91.82%</title></circle><circle cx="369.67" cy="106" r="3.4" fill="#0072B2" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NC), α = 0.90: 91.85%</title></circle><polyline fill="none" stroke="#009E73" stroke-width="2.2"  points="76.33,122 131.33,142 223,156 314.67,98 369.67,126"/><circle cx="76.33" cy="122" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.10: 91.77%</title></circle><circle cx="131.33" cy="142" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.25: 91.67%</title></circle><circle cx="223" cy="156" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.50: 91.60%</title></circle><circle cx="314.67" cy="98" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.75: 91.89%</title></circle><circle cx="369.67" cy="126" r="3.4" fill="#009E73" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NC), α = 0.90: 91.75%</title></circle><polyline fill="none" stroke="#E69F00" stroke-width="2.2" stroke-dasharray="6 4" points="76.33,146 131.33,88 223,102 314.67,110 369.67,138"/><circle cx="76.33" cy="146" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.10: 91.65%</title></circle><circle cx="131.33" cy="88" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.25: 91.94%</title></circle><circle cx="223" cy="102" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.50: 91.87%</title></circle><circle cx="314.67" cy="110" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.75: 91.83%</title></circle><circle cx="369.67" cy="138" r="3.4" fill="var(--chart-bg,#fff)" stroke="#E69F00" stroke-width="1.6"><title>BM-UNet (NN), α = 0.90: 91.69%</title></circle><polyline fill="none" stroke="#0072B2" stroke-width="2.2" stroke-dasharray="6 4" points="76.33,154 131.33,108 223,152 314.67,166 369.67,98"/><circle cx="76.33" cy="154" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.10: 91.61%</title></circle><circle cx="131.33" cy="108" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.25: 91.84%</title></circle><circle cx="223" cy="152" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.50: 91.62%</title></circle><circle cx="314.67" cy="166" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.75: 91.55%</title></circle><circle cx="369.67" cy="98" r="3.4" fill="var(--chart-bg,#fff)" stroke="#0072B2" stroke-width="1.6"><title>HDS-UNet (NN), α = 0.90: 91.89%</title></circle><polyline fill="none" stroke="#009E73" stroke-width="2.2" stroke-dasharray="6 4" points="76.33,152 131.33,110 223,126 314.67,120 369.67,84"/><circle cx="76.33" cy="152" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.10: 91.62%</title></circle><circle cx="131.33" cy="110" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.25: 91.83%</title></circle><circle cx="223" cy="126" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.50: 91.75%</title></circle><circle cx="314.67" cy="120" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.75: 91.78%</title></circle><circle cx="369.67" cy="84" r="3.4" fill="var(--chart-bg,#fff)" stroke="#009E73" stroke-width="1.6"><title>BNS-UNet (NN), α = 0.90: 91.96%</title></circle></svg></div>
+      </div>
+      <div class="img-caption">Fig. 3: Effect of the loss weight α on NR206. Note the different vertical scales: Dice varies by less than 0.5 points for every model, whereas BM-UNet PSNR varies by more than 6 dB. Hover a point for its exact value.</div>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead><tr><th>PSNR range across α (dB)</th><th class="num">BM-UNet</th><th class="num">HDS-UNet</th><th class="num">BNS-UNet</th></tr></thead>
+          <tbody>
+            <tr><td>NC target</td><td class="num">31.26 – 37.82</td><td class="num">37.95 – 38.60</td><td class="num">38.08 – 38.63</td></tr>
+            <tr><td>NN target</td><td class="num">31.05 – 37.87</td><td class="num">37.92 – 38.61</td><td class="num">38.19 – 38.71</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="img-caption">Table 6: Denoising across α ∈ {0.10, 0.25, 0.50, 0.75, 0.90} on NR206 (single-task Denoise-UNet: 38.93 dB in these runs).</div>
+      <p>BM-UNet denoised best when segmentation carried most of the weight, which is the opposite of what one would expect. Possible reasons include gradient conflict in the shared decoder, checkpoint selection on the weighted validation loss, or an inverted weighting convention that could not be verified. Whatever the cause, the deeper splits vary by less than 0.7 dB across α, so there is no weight to tune.</p>
+
+      <h3>What the outputs look like</h3>
+      <div class="qual">
+        <div class="qual-head c6"><span>Noisy input</span><span>Denoise-UNet</span><span>Self2Self</span><span>BM-UNet</span><span>HDS-UNet</span><span>BNS-UNet</span></div>
+        <img src="../assets/img/projects/multitask-oct/nr206-denoising-1.jpg" width="1003" height="164" loading="lazy" decoding="async" alt="Six NR206 OCT B-scans side by side: the noisy input, then outputs of Denoise-UNet, Self2Self, BM-UNet, HDS-UNet and BNS-UNet, each with an enlarged inset; the BM-UNet inset shows horizontal banding.">
+        <img src="../assets/img/projects/multitask-oct/nr206-denoising-2.jpg" width="1003" height="164" loading="lazy" decoding="async" alt="A second NR206 B-scan with the same six columns: noisy input and the denoised outputs of each model, with enlarged insets of the retinal layers.">
+      </div>
+      <div class="img-caption">Fig. 4: Denoising examples on NR206 test B-scans (illustrative checkpoints, shown at the 512×512 network resolution, so the B-scans look compressed horizontally). White insets enlarge the region in the red box. Note the banding in the BM-UNet column.</div>
+
+      <div class="qual">
+        <div class="qual-head c5"><span>Ground truth</span><span>Seg-UNet</span><span>BM-UNet</span><span>HDS-UNet</span><span>BNS-UNet</span></div>
+        <img src="../assets/img/projects/multitask-oct/octa500-segmentation.jpg" width="858" height="640" loading="lazy" decoding="async" alt="Grid of OCTA-500 segmentation results: five columns (ground truth, Seg-UNet, BM-UNet, HDS-UNet, BNS-UNet) and five rows (large vessels, arteries, veins, capillaries, foveal avascular zone), each with an enlarged inset.">
+      </div>
+      <div class="img-caption">Fig. 5: Segmentation on an OCTA-500 test image. Rows from top: large vessels, arteries, veins, capillaries, FAZ. Predictions are probability maps (not thresholded masks) from illustrative checkpoints.</div>
+    </div>
+
+    <div class="section-sep">&bull; &bull; &bull;</div>
+
+    <div class="article-section" id="practice">
+      <h2>What this means in practice</h2>
+      <p>If an application needs both a denoised image and a segmentation, one multi-task network can replace two single-task U-Nets (62.1 M parameters in total) with a single forward pass through 31.0–43.2 M parameters. Both outputs come from the same features, so they line up spatially by construction.</p>
+      <p>Because segmentation barely depends on the split, <strong>choose the design by how much the denoised image matters</strong>:</p>
+      <ul>
+        <li><strong>Denoised image is only a by-product:</strong> BM-UNet costs nothing extra over a segmentation U-Net, but should not be used for images people will look at (lower agreement with the reference, banding).</li>
+        <li><strong>Denoised image matters:</strong> <strong>HDS-UNet (half-decoder split)</strong> gives nearly all the denoising quality of BNS-UNet with 27% fewer parameters and, on NR206, no need to tune the loss weight. This is the recommended default.</li>
+        <li><strong>Targets:</strong> pseudo-clean targets need a self-supervised denoiser run once on every training image. They paid off for the OCTA-500 vessel tasks; on NR206 and ROSE-1, noisy targets work at little cost.</li>
+      </ul>
+    </div>
+
+    <div class="section-sep">&bull; &bull; &bull;</div>
+
+    <div class="article-section" id="limitations">
+      <h2>Limitations</h2>
+      <ul>
+        <li><strong>No true clean reference.</strong> PSNR, SSIM and MS-SSIM measure agreement with Self2Self outputs, and Self2Self assumes pixel-independent noise, which OCT speckle does not strictly satisfy. Frame-averaged references would resolve this.</li>
+        <li><strong>Below published OCTA baselines.</strong> Absolute Dice on OCTA-500 and ROSE-1 is clearly below published U-Net results (e.g. 4.4 points for large vessels, 5–10 points on ROSE-1), likely due to the protocol: 512×512 resampling, a BCE-only loss, 50 instead of 200–300 epochs, and a different OCTA-500 split. The relative comparisons hold because every model shares this protocol, but gains may shrink for fully converged baselines. On NR206 the best model (91.91) is on par with the best published result (91.3) [3]; no improvement is claimed.</li>
+        <li><strong>Limited statistics.</strong> The five runs are dependent cross-validation folds, and the OCTA-500 gains do not survive multiple-comparison correction.</li>
+        <li><strong>Scope.</strong> Split depth and model capacity are partly confounded; the α ablation covers NR206 only; capillaries were not evaluated with noisy targets; NR206 contains healthy eyes only; clinical measurements (layer thickness, vessel density, FAZ area) were not evaluated; one backbone and one loss setup were studied.</li>
+      </ul>
+    </div>
+
+    <div class="section-sep">&bull; &bull; &bull;</div>
+
+    <div class="article-section" id="takeaways">
+      <h2>Key takeaways</h2>
+      <div class="highlight-box">
+        <ul>
+          <li>Joint denoising and segmentation caused <strong>no detectable loss</strong> in segmentation accuracy versus a single-task U-Net.</li>
+          <li><strong>Denoising quality depends on the split</strong>: sharing the whole decoder costs 2.2–6.6 dB of agreement on NR206 and ROSE-1.</li>
+          <li>A <strong>half-decoder split (HDS-UNet)</strong> gets within 0.5 dB of a dedicated denoiser on NR206 for 2.3% more parameters and is insensitive to the loss weight.</li>
+          <li><strong>Pseudo-clean targets</strong> helped OCTA-500 artery and vein segmentation (a trend, not yet conclusive); noisy targets were enough elsewhere.</li>
+          <li>Next steps: true clean references, stronger segmentation protocols, more runs and clinical endpoints.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="references-section" id="references">
+      <h2>References</h2>
+      <ol>
+        <li>Huang, D., et al. "Optical coherence tomography." <em>Science</em> 254.5035 (1991): 1178–1181. <a href="https://doi.org/10.1126/science.1957169" target="_blank" rel="noopener">doi:10.1126/science.1957169</a></li>
+        <li>Spaide, R. F., et al. "Optical coherence tomography angiography." <em>Progress in Retinal and Eye Research</em> 64 (2018): 1–55. <a href="https://doi.org/10.1016/j.preteyeres.2017.11.003" target="_blank" rel="noopener">doi:10.1016/j.preteyeres.2017.11.003</a></li>
+        <li>He, X., et al. "Exploiting multi-granularity visual features for retinal layer segmentation in human eyes." <em>Frontiers in Bioengineering and Biotechnology</em> 11 (2023): 1191803. (NR206 dataset) <a href="https://doi.org/10.3389/fbioe.2023.1191803" target="_blank" rel="noopener">doi:10.3389/fbioe.2023.1191803</a> · <a href="https://github.com/Medical-Image-Analysis/Retinal-layer-segmentation" target="_blank" rel="noopener">data</a></li>
+        <li>Li, M., et al. "OCTA-500: A retinal dataset for optical coherence tomography angiography study." <em>Medical Image Analysis</em> 93 (2024): 103092. <a href="https://doi.org/10.1016/j.media.2024.103092" target="_blank" rel="noopener">doi:10.1016/j.media.2024.103092</a> · <a href="https://ieee-dataport.org/open-access/octa-500" target="_blank" rel="noopener">data</a></li>
+        <li>Ma, Y., et al. "ROSE: A retinal OCT-angiography vessel segmentation dataset and new model." <em>IEEE Transactions on Medical Imaging</em> 40.3 (2021): 928–939. <a href="https://doi.org/10.1109/tmi.2020.3042802" target="_blank" rel="noopener">doi:10.1109/tmi.2020.3042802</a> · <a href="https://zenodo.org/records/12775880" target="_blank" rel="noopener">data</a></li>
+        <li>Ronneberger, O., P. Fischer, and T. Brox. "U-Net: Convolutional networks for biomedical image segmentation." <em>MICCAI</em> 2015: 234–241. <a href="https://doi.org/10.1007/978-3-319-24574-4_28" target="_blank" rel="noopener">doi:10.1007/978-3-319-24574-4_28</a></li>
+        <li>Buchholz, T.-O., et al. "DenoiSeg: Joint denoising and segmentation." <em>ECCV 2020 Workshops</em>: 324–337. <a href="https://doi.org/10.1007/978-3-030-66415-2_21" target="_blank" rel="noopener">doi:10.1007/978-3-030-66415-2_21</a></li>
+        <li>Ye, T., J. Wang, and J. Yi. "Deep learning network for parallel self-denoising and segmentation in visible light optical coherence tomography of the human retina." <em>Biomedical Optics Express</em> 14.11 (2023): 6088. <a href="https://doi.org/10.1364/boe.501848" target="_blank" rel="noopener">doi:10.1364/boe.501848</a></li>
+        <li>Liao, J., et al. "Semi-supervised assisted multi-task learning for oral optical coherence tomography image segmentation and denoising." <em>Biomedical Optics Express</em> 16.3 (2025): 1197. <a href="https://doi.org/10.1364/boe.545377" target="_blank" rel="noopener">doi:10.1364/boe.545377</a></li>
+        <li>Quan, Y., et al. "Self2Self with dropout: Learning self-supervised denoising from single image." <em>CVPR</em> 2020: 1887–1895. <a href="https://doi.org/10.1109/cvpr42600.2020.00196" target="_blank" rel="noopener">doi:10.1109/cvpr42600.2020.00196</a></li>
+        <li>Vandenhende, S., et al. "Branched multi-task networks: Deciding what layers to share." <em>BMVC</em> 2020. <a href="https://doi.org/10.5244/c.34.59" target="_blank" rel="noopener">doi:10.5244/c.34.59</a></li>
+      </ol>
+    </div>
+
+    <div class="article-section" id="contact">
+      <h2>Contact</h2>
+      <p>
+        <strong>Nikhileswara Rao Sulake</strong>,
+        <a href="mailto:nikhil01446@gmail.com">nikhil01446@gmail.com</a> &nbsp;&middot;&nbsp;
+        <a href="https://www.linkedin.com/in/nikhileswara-rao-sulake/" target="_blank">LinkedIn</a> &nbsp;&middot;&nbsp;
+        <a href="https://github.com/Nikhil-Rao20" target="_blank">GitHub</a>
+      </p>
+    </div>
+
+  </div>
+
+
+  <a role="button" id="topper" data-toggle="tooltip" data-placement="top" title="Top" class="btn scroll-link" href="#top">
+    <i class="fa fa-fw fa-2x fa-caret-up" aria-hidden="true"></i>
+  </a>
+
+  <footer style="max-width:900px;margin:40px auto 0;padding:20px 15px 32px;border-top:1px solid #e5e9ef;color:#6b7a89;font-size:14px;">
+    <p style="margin:0 0 6px;">© 2026 <a href="/" style="color:inherit;">Nikhileswara Rao Sulake</a> · <a href="/projects/" style="color:inherit;">All projects</a> · <a href="/research/" style="color:inherit;">Publications</a></p>
+    <p style="margin:0;font-size:12px;">AI assistants and agents: read <a href="/llms.txt" style="color:inherit;">/llms.txt</a> for a structured profile.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd" crossorigin="anonymous"></script>
+  <script src="../js/main.js"></script>
+
+</body>
+</html>

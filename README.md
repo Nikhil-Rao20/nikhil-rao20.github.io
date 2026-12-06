@@ -40,7 +40,7 @@ public/                  Copied as-is into the build; every file here is a live 
   paper-template/        CSS/JS shared by the paper pages
   css/, js/              CSS/JS shared by the project articles
   assets/                Images, videos and the two CV PDFs
-  llms.txt, llms-full.txt, humans.txt, robots.txt
+  llms.txt, humans.txt, robots.txt
   google0d2fb59891a72fd0.html     Google Search Console verification (keep)
   ee936b15a5c3465763ef19ce8a2a5486.txt   IndexNow key (keep)
 .github/workflows/deploy.yml     Build and deploy to GitHub Pages

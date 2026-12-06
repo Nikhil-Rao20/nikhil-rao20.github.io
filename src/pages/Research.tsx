@@ -216,8 +216,18 @@ const CHALLENGES: Award[] = [
 const HACKATHONS: Award[] = [
   { rank: 'Top 3', year: '2026', event: <>Health-a-thon 2026 Grand Finale (Cancer Care Track) by Koita Foundation and KCDH, IIT Bombay, with <Ext href="https://vaidyx.tanuh.ai/">Vaidyx</Ext> (1,400+ teams)</> },
   { rank: '2nd Place (National)', year: '2026', event: <><Ext href="https://nha.gov.in/hackathon#:~:text=Nikhileswara%20Rao%20Sulake">AB PM-JAY Auto-Adjudication Hackathon</Ext> by NHA and IISc Bangalore</> },
+  { rank: 'Top 5 Finalists', year: '2025', event: <>Smart India Hackathon (SIH) 2025, Hardware Edition, with <a href="/articles/sih-drone.html">DRISTI</a>, an autonomous disaster-response drone</> },
   { rank: 'Top 1', year: '2025', event: <><Ext href="https://www.linkedin.com/feed/update/urn:li:activity:7350472719756374016/">AI 4 Andhra Police Hackathon</Ext>, digitising handwritten multilingual documents</> },
   { rank: '2nd Runner-Up', year: '2024', event: <><Ext href="https://www.linkedin.com/posts/nikhileswara-rao-sulake_knowledge-ai-research-activity-7280180242139230208-rNWK?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD7EcjcBV-AIMWnWBDJNNsY1CH8I8YMpRM8">Intel AI Hackathon 2024</Ext>, IEEE INDICON 2024 at IIT Kharagpur</> },
+];
+
+const SERVICES: Award[] = [
+  { rank: 'Reviewer', year: '2026', event: <Ext href="https://icvgip.in/">Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)</Ext> },
+  { rank: 'Reviewer', year: '2025', event: <>European Journal of Computer Sciences and Informatics</> },
+];
+
+const GRANTS: Award[] = [
+  { rank: 'Travel Grant', year: '2026', event: <><Ext href="https://miccai.org/conference-awards/miccai-registration-and-travel-grants/">MICCAI 2026 Registration and Travel Grant</Ext>, one of 15 awarded</> },
 ];
 
 function PubList({ pubs }: { pubs: Pub[] }) {
@@ -289,7 +299,7 @@ export function Research() {
                   <li><a href="#peer-reviewed">Peer-reviewed</a> <span className="res-n">{PEER_REVIEWED.length}</span></li>
                   <li><a href="#under-review">Under review</a> <span className="res-n">{UNDER_REVIEW.length}</span></li>
                   <li><a href="#preprints">Preprints</a> <span className="res-n">{PREPRINTS.length}</span></li>
-                  <li><a href="#competitions">Competitions</a></li>
+                  <li><a href="#competitions">Competitions and grants</a></li>
                   <li><a href="#services">Services</a></li>
                </ul>
             </div>
@@ -311,17 +321,15 @@ export function Research() {
             </section>
 
             <section id="competitions" className="res-section">
-               <h3 className="push-down-4"><span>Competitions</span></h3>
+               <h3 className="push-down-4"><span>Competitions and grants</span></h3>
                <AwardTable caption="Research challenges" rows={CHALLENGES} />
                <AwardTable caption="Hackathons" rows={HACKATHONS} />
+               <AwardTable caption="Grants" rows={GRANTS} />
             </section>
 
             <section id="services" className="res-section">
                <h3 className="push-down-4"><span>Services</span></h3>
-               <ul className="res-service">
-                  <li>Reviewer, <Ext href="https://icvgip.in/">Indian Conference on Computer Vision, Graphics and Image Processing (ICVGIP)</Ext> <span className="res-year-inline">· 2026</span></li>
-                  <li>Reviewer, European Journal Of Computer Sciences And Informatics <span className="res-year-inline">· 2025</span></li>
-               </ul>
+               <AwardTable caption="Peer review" rows={SERVICES} />
             </section>
 
          </div>

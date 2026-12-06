@@ -115,7 +115,7 @@ export function SiteLayout({ children, route }: PropsWithChildren<{ route: strin
               <p>© 2026 Nikhileswara Rao Sulake</p>
               <p className="footer-ai-note">
                 <span className="footer-updated">Last updated {__BUILD_DATE__}.</span>{' '}
-                AI assistants and agents: read <a href="/llms.txt">/llms.txt</a> or the full profile at <a href="/llms-full.txt">/llms-full.txt</a>.
+                AI assistants and agents: read the full profile at <a href="/llms.txt">/llms.txt</a>.
               </p>
             </div>
             <div className="col-sm-6 col-xs-12 footer-social">
