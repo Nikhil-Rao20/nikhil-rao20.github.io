@@ -80,7 +80,7 @@ html.dark .cv-door:hover:not(.is-current) {
   align-items: center;
   padding: 2px 10px;
   border-radius: 999px;
-  font: 600 1.2rem/1.6 "Montserrat", Helvetica, sans-serif;
+  font: 600 1.2rem/1.6 "Montserrat", "Montserrat Fallback", Helvetica, sans-serif;
   white-space: nowrap;
   color: var(--cv-accent);
   background: var(--cv-accent-soft);
@@ -121,7 +121,7 @@ html.dark .cv-door:hover:not(.is-current) {
   border-radius: 6px;
   background: var(--cv-btn-bg);
   color: var(--cv-ink) !important;
-  font: 500 1.4rem/1 "Montserrat", Helvetica, sans-serif;
+  font: 500 1.4rem/1 "Montserrat", "Montserrat Fallback", Helvetica, sans-serif;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;

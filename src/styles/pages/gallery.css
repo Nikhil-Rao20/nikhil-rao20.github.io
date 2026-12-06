@@ -2,7 +2,7 @@
    so they do not leak onto other pages after client-side navigation. */
 body:where(:has([data-page="gallery"])) {
   background: #f7f7f7;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', 'Montserrat Fallback', sans-serif;
 }
 :where([data-page="gallery"]) .gallery-tabs {
   display: flex;

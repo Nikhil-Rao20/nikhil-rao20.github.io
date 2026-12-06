@@ -30,15 +30,18 @@
     <meta name="twitter:image" content="https://nikhil-rao20.github.io/og.png" />
     <meta name="theme-color" content="#222222" />
 
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon/android-icon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon/android-icon-192x192.png" />
     <link rel="apple-touch-icon" href="/favicon/apple-icon-180x180.png" />
+    <link rel="manifest" href="/favicon/manifest.json" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,400i,600,700|Montserrat:400,500,600,700&display=swap" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+    <!-- Fonts, icons and Bootstrap are self-hosted (no third-party origins). Only Montserrat
+         is preloaded: without it the font swap re-wraps headings and shifts the layout
+         on phones (CLS 0.2 on /projects/). -->
+    <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/vendor/bootstrap-3.4.1/css/bootstrap.min.css" />
 
     <script type="application/ld+json">
       {
@@ -71,6 +74,7 @@
               "Nikhil-Rao20"
             ],
             "description": "Founding AI lead and medical-imaging researcher. Founder of Fidena Imaging Private Limited; Engineering Intern at TANUH AI Centre of Excellence, IISc Bangalore; Research Assistant at Johns Hopkins University (BodyMaps) and MBZUAI; final-year B.Tech in Computer Science and Engineering at RGUKT Nuzvid, graduating in May 2027.",
+            "disambiguatingDescription": "Indian AI engineer and medical-imaging researcher (TANUH at IISc, Johns Hopkins University, MBZUAI), founder of Fidena Imaging; not the historian, the Amazon researcher or the UK radiologist of the same name.",
             "jobTitle": "Founding AI Lead and Medical Imaging Researcher",
             "url": "https://nikhil-rao20.github.io/",
             "image": "https://nikhil-rao20.github.io/assets/img/nikhileswara-rao-sulake.png",
@@ -83,7 +87,7 @@
               { "@type": "CollegeOrUniversity", "name": "Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)", "url": "https://mbzuai.ac.ae/" }
             ],
             "worksFor": [
-              { "@type": "Organization", "name": "Fidena Imaging Private Limited", "url": "https://www.fidena.in/" },
+              { "@type": "Organization", "@id": "https://www.fidena.in/#organization", "name": "Fidena Imaging Private Limited", "url": "https://www.fidena.in/" },
               { "@type": "Organization", "name": "TANUH AI Centre of Excellence, IISc Bangalore", "url": "https://www.tanuh.ai/" }
             ],
             "hasOccupation": {
@@ -114,7 +118,8 @@
             "identifier": [
               { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0005-8316-0951", "url": "https://orcid.org/0009-0005-8316-0951" },
               { "@type": "PropertyValue", "propertyID": "Google Scholar", "value": "zE6f8d8AAAAJ" },
-              { "@type": "PropertyValue", "propertyID": "Semantic Scholar", "value": "2421688297" }
+              { "@type": "PropertyValue", "propertyID": "Semantic Scholar", "value": "2421688297" },
+              { "@type": "PropertyValue", "propertyID": "OpenAlex", "value": "A5120257877", "url": "https://openalex.org/A5120257877" }
             ],
             "sameAs": [
               "https://orcid.org/0009-0005-8316-0951",
@@ -125,7 +130,10 @@
               "https://www.researchgate.net/scientific-contributions/Nikhileswara-Rao-Sulake-2330020014",
               "https://www.linkedin.com/in/nikhileswara-rao-sulake/",
               "https://github.com/Nikhil-Rao20",
-              "https://x.com/s_rao80798"
+              "https://x.com/s_rao80798",
+              "https://openalex.org/A5120257877",
+              "https://medium.com/@nikhil-rao-20",
+              "https://www.analyticsvidhya.com/blog/author/s7904964/"
             ]
           }
         ]

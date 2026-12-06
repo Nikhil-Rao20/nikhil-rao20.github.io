@@ -1,0 +1,72 @@
+/* Icon subset. Replaces the Font Awesome 5.15.4 and Academicons CDN stylesheets
+   (about 60 KB of CSS plus 180 KB of fonts) with only the glyphs this site uses.
+   The fonts are the original files cut down to those glyphs (npm package
+   subset-font) and inlined so icons render with the first paint. Class names
+   and rules are copied from the original stylesheets, so icons look exactly the same.
+   To add an icon: re-subset the fonts with the new code point and add its rule. */
+@font-face {
+  font-family: 'Font Awesome 5 Free';
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url(data:font/woff2;base64,d09GMgABAAAAAASgAAwAAAAACIgAAARSAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYGYABsEQgKiHCHHgsWAAE2AiQDKAQgBYMCByAbywbIHoNt8+lI5OXlWT6a2M6u5FAEX2uf/Wb/HhDrY3WsiBJWQMalamVAeVSxEYY1oA7r+eE98xVMzsmBORlpT0C6OdncpB2tb4Ct7Q0f7//fz9WJh6pW0pbySvnvTe9MLP01wzOR0KiEIqIJ73jpHMbanRDMV+vNBFoASQiNklr8LqZASRzy6gHsWJL/zExZPSkLsL706d3EWqA+4B9/xcl80mxcdQEIiBXeOmACDwkFeggEeghdAbroE0i/ej8U1NhgD1/6qX/lTN2g4T+2v2nfrrdUb7ael26LbrKuHgRHJ/J/Ca/J3/QA3SDuAcRzAGbub9FPVqiXxpxwB30cNdXFJGKxoaVMGI42aBicBEotl9Mcj6fi4qgayj01LFSYixikjRUcjRUkA24cT2WinEEokgZBGBbcasTEvpg0FNwSE/f2zViqhtkEqo1yecCnN/N4fNUWBMG2td+Ntl5dqeBUJu6aDTip1KzDXVkKK1DTNSi9eLMGq20AajE0GBuIWBpLhQwLDB+orUSgOfzcI9BSpyA+brF5HoYiFjmqU5YUaNzVG9UlCJ9Sj49zPAH9FAhULLnZeoU5t34tprXd6bL2KM4iTPwV50MIs8KYU7KgKRAGL1IHHShh7qnuNtHces5Ye1BO3w7Vg2bG9S18izCWY/ENe2oa95vou9U9crhmHY6zWuwqs98fErvKnGimbD7XUag2mbj7Sn0PaNZKZkg6JTPFlTHE+LFK8cwyQvusfTLvLxbazQkQiexenRpGWFI7oThgzvr+f25gd7koNVVULwoh+zAw8vjUy3qsnqwX1C8WyAaySNSH+zFY8b7VTofwlzlvXjIywk2RNLyKW47hw/ShNJyVuMbX0c6gKFKfpKgZWvgZrS+VmqIOzPDtphlJXxT7XAlCQV+sSYD8WVMP3GxBaSX4fcxJ1+4wLoatxOz7OMC+E8bGBnyxC/koa5f9hSwy7M1yYe8qdEbKaMjxqTd9F++jdx5bTr0/HuOZpjQj79fZXCNPDOmaRd7h+1li87X/sqiXiylKLK83qVRkr4R8oHn2SG10an6G3oc7up9kMY8Q37gcMtQNR1BP9OawyaBH9s4FH23SmsisjJYWLdszI+hqr6FiSWPA1Av7DfPmXQe/K8cbT7Exwg1MQgijAKgH8v/8OcXyVsJw/hGOvCVQWo0jvESQuB6hPBkEcTDNIcHaYk2FXsRXKcIH+OAzbh8h+/8m7+WzvGto0JUM/piYVCkOkz8/tyltm7YAYgss4iQ+lOXNJQl0BAUSDbN0mqIYCFhAuBW2EF+9nu0EoiYDln3JlWHRaWXS5IWysGVwYa1fWTrkAXXG/mBbh3a9Yg2o01OCNkMaKEn3Q+t4ytehVZNa/vz58hLITwCCy8ylCF4n9Kvj0DMH91LCkJH04huuNIDrrGwgYmd9YrHnbFvbXK8C8Wm801Brs0mDxnlr56KGK2KloIBjLD8xCAA=) format('woff2');
+}
+@font-face {
+  font-family: 'Font Awesome 5 Brands';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAPIAAwAAAAABpgAAAN4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYGYABEEQgKhTCEHwsKAAE2AiQDEAQgBYMeByAbKAXIrgN4Moa6IZSmtrwfZjxVNaqrQrto+GE5p35aBB/70fZ9OVFtYlgStaYJr/dxTYRG6JeZLl4Zojf7e7vq/YHYPWs7657FyQsoWmdnZ1cXCtm5Af7dM6YAgxnI3MaojBJojRBt8cGE0c05WjFFe+EVON7AOdf1yNZfrwe5yPUgkUL3FPktyyvACVeoGV75erUIBvb5v5k2iXqfEos0sQJsA2djYbTAFuDEsGws4LutY/mhnLlrtwdKtJI8vDQ1e8jHyQSqAIkQUoksPsUDyImNUQ2sqT//bQYkkadQ/87Wo1GVQLBov/8Ziwd2AgGxBFwC+iAkSNGEKtCEZgIoUybh2x0u/ZWm2lJtXW0tBO74H2BDbVCNL/iDJTt6QlkdylJGWUxGchkrXK/mdheSYpVjJ9eRkhvcUYk48Pb2C3L95CpRhchrFbcOZBzEgcogJ7h1ZewKOPYUKCodFbeyr9CVcnLSkXer3LsWsWR1hNBena56BvK88rbTvsOk74rNag5BbQT37IzIr8guK3xOsXu44NRU0Z1P9p6CRFivrOxvzCDGFROG4R2ZbPmk5fDynmxSvQrFre0uWV1WXV5c1gwvKxQnra6MyeVjuzY2xBQUq3g1i4uv954VhhUDD0I19cMzM/xgifYl1XPo1Yo3dY++jdVYtjGE3TVFddZQm0KffbXipPpvaz9XmHm17o3CbC9PbWx2h1d0bqzzrCCfO2Knm2x/tvA/rLC4LjK+K57y+9GZwzgQfps+9pqeb45YCo2emlOpJbXJhVKpYRfodNw0M3qu7kK1JqPQnFe1HcMkRMH46WeDrF4b5f03868edd0efV32bkVHsvkyfxzXvVaZBsLuD3cifjfHsTRVEVzxdCSTsS0hnhAxjrUlqIrMhdrTFYdcsckkRs8JMYYjCh4TSTw8JCY6F2GytMDxWAAIYsM1Z6K49euR2sB3GRSAzxNlbLH/P030USYxMN+rSAoFOgGCaLIECJWM+AaRpUGADZusAkvxUqn9qCJjAzMhmiAs8QokarwEqbWIYKaD3Eaen1RiBlitRbNOYXpU6dCiSRUv4dqVaVapg5N0VWp0aVSmnQcPbpx5cecJY+sQhUUF093Vdh3qVNhf9eLMDVk92ZniXrALqLCwk4t37ZfjdIQWrfq0q1OjVudr+SrYwcBRCd3/tXYAAAA=) format('woff2');
+}
+@font-face {
+  font-family: 'Academicons';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAa4AAwAAAAACswAAAZpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAXAgEEQgKjwiMKgsQAAE2AiQDGgQgBYFoByAbjQgR1aR8yX4c2DHkQzDKoDRShJfFpDX8ZBgOMGB3hGf/M7NRETaF0x6k3gPJT+FSV+7+s5SwLQeJfBeuqEvRZcaaSaWddJL8RFgSFlXGRZnq6Hk97zcpWEEKMp9NYfE3dE1dtL09Lppo4hOpuHVTVNBAN6NNZ9EUOMJIozkXbphe4ASezQEcjuA62AD4DH8AQFOL/KvN/iQJUpPB4tHcr92Q+9/gXiSi/3gvcc8zffABAAIAVglJSBY1JQMiKAUePYsCGZAEaZGIvka/ovloJfqfSACYxxA/iAoRiuPiiMgEBAzrcw+UOAMQgkQAsgIAvlyaAJSANCaKMUiB1HDrt7cq626u2bo2IyVj7XF2aOdqvv7WrXs3tJ8GzNOMKYsoOT4zBg2UpZEjMC4tzYbqutqYqoDpOShrvdqHEdnTTA1sgCzO981bKyxTZWVVUHa5azj1oqyXCLtYi7Kgpl3IDpFfzT+tpmpYQRVbpWowWdb673gA9XPyNOSO7dNZULYpL+fUWVuLMme23crQ2TgXpZAWb4IC8zgnRMnw4DuqzoaqmKo5U5ZPLhlz2pAxUBchCftucisr/5W71dAhrcsYQ06LtBDMq0XpI4MlCqVVOlgoRNnSwxhwqvQqvXg1B83UkYaYEhAYdz90MHUOD4YhorTiABpOnZwmoL59zTEalD1MOWDihJIxhSg5JzCPqT0SpVfIabNx9mmRw9T1KrN/1vvKsVjABHANVqaY0ocW3llrxWJMimvEyV3wpVOAw1ud3r5mTgebG2b9RUESF8q9pXjoEZ+f/0T7DScvRII2G+i+kpeucI3ZPw711fRC+hkoObnZ/4KoDQp7oKKq6KWZ+wnJIz63f+AGHLu9N/TMvNEiRIki1ye3HLp0O7scCqDhyJ0+BbPDGsCm0eKlBETvaD+E0gtDEkYpECXAI4nOjfRDjtabHQlAEmI2B8AWK4axHbCWERdqCp+EDGJhTlUhmfjW9e+Uo8E8ww9WGn/3KlOmxFJT/BeaIlna+r8w8Duoox5775vTyntbl2zb+rTm6VA83ZQ3bq99TNWz/zy38Z4qVfQTrWMWY13mj32tdvhfsTchX1AvnxA05bNZD16WQ8MCfEZacVHcCPbvYeqXTxtmK9M4eMqAvL39zJsm+AH76kb2bkosUBAU2pWJ8mka/cTvqvPA393e2HXfCyFDOTJlyuTJt5wrrz+zSNZGIOBnKi+NstmYzTZKErzODSnq8DWK7taVobsVw5t0krfwmn4U4/HkFB/n5jzOAwcqLsjyS90mQePVYkmnWLzzkD8mi9TtKe7t559bt44MO/zKc5HnhI+0m/pNuOt/7v9qhu/9kdn42UQofrHsO/gkravXOVFJHfFRamPfvtbm6vUTZMtnJGRav9q8XNwGKftSbPeVzNSUQKsrnzVpEskvlcOBfRM/eLl3LAsxSKQhRMGfIDctL42I9mjVxfTU53RN0OiAaT4bNpN/gBl/ptwRrVQ4Vpu2+bETU6R+PUyhc5eMwdLwSYNHimxhm76QfM8SeFf9cK4HUGREp96Ii/qtw6QehTh10rfrv22/cA8iNH1zl47vuaeB9grRoMr146Hplcs0xEIATsQKDjlG7jYvuVRLcU5r/OjUaKo/EYo8GfdjZpXAMaL22//3uTZr2luDjr156xmXx75U9TGgOCITqAKRZg8y1HzFMa3JpW1RDtSHw2/G/CVpJUXzfmPDJ966eSI6XiIKv7WURb5yeiNal4eyg4h3+UIGGCmiysdYpqic/CDB89gv4Xf2SxBjaC0YIu1x6asKKc4R5YoCh0x84YNPkGNkzW8lSt0iEkkcNRq/QCcSevHYRE9uLzAWrIEYciIR45JmrY4jCPXq4ng+zwkfOMREu08FWzLay0RDVI2Guvvvm2BXBYfBCTgPJOg9f2ASIADgZ0Oic2y7+6rVv0oOAgCAt7MabwcA+DiY6vj/v8Q9UmZcABIQILAEb/1/D3Ip0UMA6KyIhgtwE3ScBybeA5AZEs4DhWZDEmBUZG/CdIQkgHVPQi6qFaEHBsjZilLBQPDANAaBAiMYDNoIdXP9DB5CAEBoG6+LwSaYaLixxrCgAHKhwlcWY9CkDibF4QmGGgyVhe3IfGWln15voP4GtUVHG27gSM1EnF4IpZADFRgqhPxzKYYOBhtqslH6mzDPxMDi9//b4AcAAA==) format('woff2');
+}
+
+.fa,
+.fas,
+.fab {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}
+.fa,
+.fas { font-family: 'Font Awesome 5 Free'; font-weight: 900; }
+.fab { font-family: 'Font Awesome 5 Brands'; font-weight: 400; }
+.fa-2x { font-size: 2em; }
+.fa-fw { text-align: center; width: 1.25em; }
+.fa-home:before { content: "\f015"; }
+.fa-university:before { content: "\f19c"; }
+.fa-at:before { content: "\f1fa"; }
+.fa-file-pdf:before { content: "\f1c1"; }
+.fa-caret-up:before { content: "\f0d8"; }
+.fa-linkedin:before { content: "\f08c"; }
+.fa-github:before { content: "\f09b"; }
+.fa-twitter:before { content: "\f099"; }
+/* (accordion plus/minus/chevron glyphs used by main.css are also in the solid subset) */
+
+.ai {
+  font-family: 'Academicons';
+  font-weight: 400;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}
+.ai-2x { font-size: 2em; }
+.ai-google-scholar:before { content: "\e9d4"; }
+.ai-google-scholar-square:before { content: "\e9f9"; }
+.ai-orcid:before { content: "\e9d9"; }
+.ai-researchgate:before { content: "\e95e"; }
+.ai-semantic-scholar:before { content: "\e96e"; }
+.ai-ssrn:before { content: "\e916"; }

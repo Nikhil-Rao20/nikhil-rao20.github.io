@@ -3,33 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="index, follow">
-  <meta name="description" content="CIPS-Net: text-instructed conditional nucleus instance segmentation network in histopathology, by Nikhileswara Rao Sulake et al. COMPAYL Workshop, MICCAI 2026.">
-  <meta name="keywords" content="CIPS-Net, histopathology image analysis, instruction-conditioned segmentation, pathology segmentation, multimodal segmentation, Nikhileswara Rao Sulake, medical imaging, computer vision, graph reasoning">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <title>CIPS-Net: Text-Instructed Segmentation | Nikhil Rao Sulake</title>
+  <meta name="description" content="CIPS-Net by Nikhileswara Rao Sulake et al. (COMPAYL, MICCAI 2026) segments nucleus types from text instructions: 0.4846 mPQ on PanNuke at 32.3 FPS.">
+  <meta name="keywords" content="CIPS-Net, nucleus instance segmentation, text-conditioned segmentation, histopathology, PanNuke, DINOv2, Bio_ClinicalBERT, COMPAYL, MICCAI 2026, Nikhileswara Rao Sulake, Nikhil Rao">
+  <meta name="author" content="Nikhileswara Rao Sulake, Sai Manikanta Eswar Machara, Sivaji Retta, Iyyakutti Iyappan Ganapathi, Muhammad Owais, Irfan Hussain">
   <link rel="canonical" href="https://nikhil-rao20.github.io/cips-net/">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology">
-  <meta property="og:description" content="Text-instructed conditional nucleus instance segmentation network in histopathology. COMPAYL Workshop, MICCAI 2026.">
-  <meta property="og:url" content="https://nikhil-rao20.github.io/cips-net/">
-  <meta property="og:site_name" content="Nikhileswara Rao Sulake">
-  <title>CIPS-Net: Text-Instructed Segmentation | Nikhileswara Rao Sulake</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <!-- Google Scholar (Highwire Press) -->
+  <meta name="citation_title" content="CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology">
+  <meta name="citation_author" content="Sulake, Nikhileswara Rao">
+  <meta name="citation_author" content="Machara, Sai Manikanta Eswar">
+  <meta name="citation_author" content="Retta, Sivaji">
+  <meta name="citation_author" content="Ganapathi, Iyyakutti Iyappan">
+  <meta name="citation_author" content="Owais, Muhammad">
+  <meta name="citation_author" content="Hussain, Irfan">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="COMPAYL Workshop, MICCAI 2026">
+  <meta name="citation_abstract_html_url" content="https://nikhil-rao20.github.io/cips-net/">
+  <meta name="citation_language" content="en">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikhileswara Rao Sulake">
+  <meta property="og:url" content="https://nikhil-rao20.github.io/cips-net/">
+  <meta property="og:title" content="CIPS-Net: Text-Instructed Nucleus Instance Segmentation (COMPAYL, MICCAI 2026) | Nikhil Rao Sulake">
+  <meta property="og:description" content="Pathologists segment only the nucleus types they ask for in natural language. DINOv2 + Bio_ClinicalBERT; 0.4846 mPQ and 0.6217 bPQ on PanNuke at 32.3 FPS.">
+  <meta property="og:image" content="https://nikhil-rao20.github.io/cips-net/media/cips-net-architecture.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="572">
+  <meta property="og:image:alt" content="CIPS-Net architecture: DINOv2 and CNN image encoder, Bio_ClinicalBERT text encoder, language-guided feature enhancement, FiLM-modulated U-Net decoder and four output heads.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:author" content="https://nikhil-rao20.github.io/">
+  <meta property="article:published_time" content="2026">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Computational Pathology">
+  <meta property="article:tag" content="Vision-Language Models">
+  <meta property="article:tag" content="Instance Segmentation">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@s_rao80798">
+  <meta name="twitter:creator" content="@s_rao80798">
+  <meta name="twitter:title" content="CIPS-Net: Text-Instructed Nucleus Instance Segmentation (COMPAYL, MICCAI 2026) | Nikhil Rao Sulake">
+  <meta name="twitter:description" content="Pathologists segment only the nucleus types they ask for in natural language. DINOv2 + Bio_ClinicalBERT; 0.4846 mPQ and 0.6217 bPQ on PanNuke at 32.3 FPS.">
+  <meta name="twitter:image" content="https://nikhil-rao20.github.io/cips-net/media/cips-net-architecture.webp">
+  <meta name="twitter:image:alt" content="CIPS-Net architecture: DINOv2 and CNN image encoder, Bio_ClinicalBERT text encoder, language-guided feature enhancement, FiLM-modulated U-Net decoder and four output heads.">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon/android-icon-48x48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../paper-template/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="../paper-template/css/index.css">
-  <link rel="icon" href="../favicon/favicon.ico">
   <link rel="describedby" type="text/markdown" href="/llms.txt" title="Profile for AI assistants">
-  <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"WebPage","name":"CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology","url":"https://nikhil-rao20.github.io/cips-net/","description":"CIPS-Net is an instruction-conditioned pathology segmentation framework for histopathology image analysis by Nikhileswara Rao Sulake and collaborators.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
-  <meta property="og:image" content="https://nikhil-rao20.github.io/og.png">
-  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .tldr { background: #f5f7fa; border-left: 4px solid #3273dc; padding: 1rem 1.25rem; border-radius: 6px; }
+    .paper-figure { margin: 0 auto; text-align: center; }
+    .paper-figure img { max-width: 100%; height: auto; border-radius: 6px; }
+    .paper-figure figcaption { color: #555; font-size: 0.95rem; margin-top: 0.5rem; text-align: left; }
+    .table-container { margin-bottom: 0.75rem; }
+    .content pre, .content pre code { white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+    .publication-links .button { margin: 0.2rem; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.navbar-burger').forEach(function (burger) {
+        burger.addEventListener('click', function () {
+          var open = burger.classList.toggle('is-active');
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          document.querySelectorAll('.navbar-menu').forEach(function (menu) { menu.classList.toggle('is-active', open); });
+        });
+      });
+    });
+  </script>
+  <script type="application/ld+json" data-author-jsonld>
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["ScholarlyArticle", "Article"],
+        "@id": "https://nikhil-rao20.github.io/cips-net/#article",
+        "headline": "CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology",
+        "name": "CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology",
+        "abstract": "Nucleus instance segmentation is essential for cancer diagnosis, yet existing methods primarily follow a segment-all-then-classify paradigm lacking mechanisms for selective analysis. CIPS-Net is a text-conditional framework allowing pathologists to segment specific nucleus types via natural language instructions. The architecture combines a DINOv2 ViT-B/14 vision encoder with Bio_ClinicalBERT text encoding, fusing features through cross-attention and language-modulated skip connections. A four-head design jointly predicts nucleus presence, distance transforms, instance embeddings, and type classification. Permutation-based training enumerates all 2^N-1 non-empty class subsets per image to encourage conditional behaviour without additional annotations. On PanNuke, CIPS-Net achieves an mPQ of 0.4846 and a bPQ of 0.6217 (3-fold cross-validation), remaining competitive with unconditional state-of-the-art methods while supporting text-conditional selective segmentation at higher inference speed (32.3 FPS) and lower computational cost (52.6 G MACs) than the top-performing unconditional baseline. CIPS-Net yields competitive Dead-class PQ (0.211) and Inflammatory PQ (0.471).",
+        "author": [
+          {"@id": "https://nikhil-rao20.github.io/#person", "@type": "Person", "name": "Nikhileswara Rao Sulake", "alternateName": "Nikhil Rao", "url": "https://nikhil-rao20.github.io/"},
+          {"@type": "Person", "name": "Sai Manikanta Eswar Machara"},
+          {"@type": "Person", "name": "Sivaji Retta"},
+          {"@type": "Person", "name": "Iyyakutti Iyappan Ganapathi"},
+          {"@type": "Person", "name": "Muhammad Owais"},
+          {"@type": "Person", "name": "Irfan Hussain"}
+        ],
+        "datePublished": "2026",
+        "isPartOf": {"@type": "CreativeWorkSeries", "name": "COMPAYL Workshop, MICCAI 2026"},
+        "image": {"@type": "ImageObject", "url": "https://nikhil-rao20.github.io/cips-net/media/cips-net-architecture.webp", "width": 1400, "height": 572},
+        "url": "https://nikhil-rao20.github.io/cips-net/",
+        "keywords": ["Nucleus Instance Segmentation", "Text-Conditioned Segmentation", "Histopathology", "Permutation-Based Training", "DINOv2"],
+        "mainEntityOfPage": "https://nikhil-rao20.github.io/cips-net/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://nikhil-rao20.github.io/cips-net/#webpage",
+        "url": "https://nikhil-rao20.github.io/cips-net/",
+        "name": "CIPS-Net: Text-Instructed Segmentation | Nikhil Rao Sulake",
+        "description": "CIPS-Net by Nikhileswara Rao Sulake et al. (COMPAYL, MICCAI 2026) segments nucleus types from text instructions: 0.4846 mPQ on PanNuke at 32.3 FPS.",
+        "inLanguage": "en",
+        "isPartOf": {"@id": "https://nikhil-rao20.github.io/#website"},
+        "about": {"@id": "https://nikhil-rao20.github.io/cips-net/#article"},
+        "mainEntity": {"@id": "https://nikhil-rao20.github.io/cips-net/#article"},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": "https://nikhil-rao20.github.io/cips-net/media/cips-net-architecture.webp", "width": 1400, "height": 572},
+        "breadcrumb": {"@id": "https://nikhil-rao20.github.io/cips-net/#breadcrumb"},
+        "author": {"@id": "https://nikhil-rao20.github.io/#person"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://nikhil-rao20.github.io/cips-net/#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nikhil-rao20.github.io/"},
+          {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://nikhil-rao20.github.io/research/"},
+          {"@type": "ListItem", "position": 3, "name": "CIPS-Net", "item": "https://nikhil-rao20.github.io/cips-net/"}
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" tabindex="0">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="/"><span class="icon"><i class="fas fa-home"></i></span></a>
+      <a class="navbar-item" href="/"><span class="icon"><i class="fas fa-home" aria-hidden="true"></i></span><span>Home</span></a>
+      <a class="navbar-item" href="/research/">Research</a>
+      <a class="navbar-item" href="/projects/">Projects</a>
       <div class="navbar-item has-dropdown is-hoverable">
         <a class="navbar-link">More Research</a>
         <div class="navbar-dropdown">
@@ -46,23 +164,184 @@
 
 <section class="hero">
   <div class="hero-body">
-    <div class="container is-max-desktop has-text-centered">
-      <h1 class="title is-1 publication-title">CIPS-Net</h1>
-      <p class="subtitle is-3" style="margin-top: 2rem;">Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology</p>
-      <div class="content is-medium" style="max-width: 900px; margin: 2rem auto 0; text-align: left;">
-        <p>CIPS-Net is my histopathology segmentation work focused on instruction-driven, compositional reasoning for overlapping pathology classes. The goal is to move beyond fixed-label segmentation and make the model respond to human-readable pathology instructions.</p>
-        <p>The project combines vision-language guidance with graph reasoning to improve dense prediction on pathology data. It connects directly to my broader research on medical imaging, multimodal learning, and clinically useful AI systems.</p>
-        <p><strong>Paper:</strong> CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology<br><strong>Authors:</strong> <strong>Nikhileswara Rao Sulake</strong> (equal contribution), Sai Manikanta Eswar Machara (equal contribution), Sivaji Retta, Iyyakutti Iyappan Ganapathi, Muhammad Owais, Irfan Hussain<br><strong>Venue:</strong> COMPAYL Workshop, MICCAI 2026 (accepted)</p>
-        <p><a href="https://github.com/Nikhil-Rao20/CIPS_Net">Code on GitHub</a> · <a href="/research/">All publications by Nikhileswara Rao Sulake</a></p>
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://nikhil-rao20.github.io/"><strong>Nikhileswara Rao Sulake</strong></a><sup>1,&dagger;</sup>,</span>
+            <span class="author-block">Sai Manikanta Eswar Machara<sup>1,&dagger;</sup>,</span>
+            <span class="author-block">Sivaji Retta<sup>1</sup>,</span>
+            <span class="author-block">Iyyakutti Iyappan Ganapathi<sup>2</sup>,</span>
+            <span class="author-block">Muhammad Owais<sup>2</sup>,</span>
+            <span class="author-block">Irfan Hussain<sup>2*</sup></span>
+          </div>
+          <div class="is-size-6 publication-authors" style="margin-top: 0.75rem;">
+            <span class="author-block"><sup>1</sup>Rajiv Gandhi University of Knowledge Technologies, Nuzvid, Andhra Pradesh, India</span><br>
+            <span class="author-block"><sup>2</sup>Khalifa University Center for Autonomous Robotic Systems (KU-CARS), Khalifa University, UAE</span><br>
+            <span class="author-block is-size-7"><sup>&dagger;</sup>Equal contribution &middot; *Corresponding author</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <span class="tag is-info is-medium">COMPAYL Workshop &middot; MICCAI 2026</span>
+          </div>
+          <div class="publication-links" style="margin-top: 1rem;">
+            <a href="https://github.com/Nikhil-Rao20/CIPS_Net" class="external-link button is-normal is-rounded is-dark" rel="noopener">
+              <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span>
+            </a>
+            <a href="#bibtex" class="button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span><span>BibTeX</span>
+            </a>
+            <a href="/research/" class="button is-normal is-rounded is-light">
+              <span class="icon"><i class="fas fa-list" aria-hidden="true"></i></span><span>All publications</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="tldr content">
+      <p><strong>TL;DR.</strong> CIPS-Net, by Nikhileswara Rao Sulake, Sai Manikanta Eswar Machara (equal contribution) and colleagues at the COMPAYL Workshop, MICCAI 2026, lets a pathologist type an instruction such as &ldquo;segment inflammatory cells&rdquo; and get instance masks for only those nuclei. It pairs a DINOv2 ViT-B/14 image encoder with a frozen Bio_ClinicalBERT text encoder and learns conditional behaviour through permutation-based training, with no extra annotations. On PanNuke (3-fold cross-validation) it reaches 0.4846 mPQ and 0.6217 bPQ, beating text-conditional vision-language baselines and running at 32.3 FPS with 52.6 G MACs.</p>
+    </div>
+    <figure class="paper-figure" style="margin-top: 1.5rem;">
+      <img src="./media/cips-net-paradigm.webp" width="1400" height="340" fetchpriority="high" alt="Left: the traditional segment-all-then-classify paradigm, where a dense segmentation model labels every nucleus in a histopathology patch. Right: the CIPS-Net paradigm, where a text instruction selects which nuclei to segment, such as inflammatory cells shown in green or dead cells shown in red.">
+      <figcaption><strong>Fig. 1.</strong> Traditional &ldquo;segment-all&rdquo; approaches versus CIPS-Net's language-conditioned, selective paradigm.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="content has-text-justified">
+      <blockquote>
+        <p>Nucleus instance segmentation is essential for cancer diagnosis, yet existing methods primarily follow a segment-all-then-classify paradigm lacking mechanisms for selective analysis. We present Conditional Instruction-guided Pathology Segmentation Network (CIPS-Net), a text-conditional framework allowing pathologists to segment specific nucleus types via natural language instructions. Our architecture combines a DINOv2 ViT-B/14 vision encoder with Bio_ClinicalBERT text encoding, fusing features through cross-attention and language-modulated skip connections. A four-head design jointly predicts nucleus presence, distance transforms, instance embeddings, and type classification. To encourage conditional behaviour without additional annotations, we introduce permutation-based training that enumerates all 2<sup>N</sup>&minus;1 non-empty class subsets per image. On PanNuke, CIPS-Net achieves an mPQ of 0.4846 and a bPQ of 0.6217 (3-fold cross-validation), remaining competitive with unconditional SOTA methods while supporting text-conditional selective segmentation at higher inference speeds (32.3 FPS) and lower computational cost (52.6 G MACs) than the top-performing unconditional baseline. Notably, CIPS-Net yields competitive Dead-class PQ (0.211) and Inflammatory PQ (0.471) among evaluated methods, suggesting that text conditioning may benefit the analysis of rare, diagnostically critical cell types.</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method overview</h2>
+    <div class="content has-text-justified">
+      <p>Most nucleus segmentation models present every segmented nucleus, so pathologists must filter out irrelevant populations by hand. CIPS-Net instead takes a histopathology image and a natural-language instruction naming the desired nucleus types, and outputs instance masks only for the queried categories.</p>
+      <ul>
+        <li><strong>Dual encoder.</strong> A DINOv2 ViT-B/14 visual encoder, fine-tuned end-to-end, provides hierarchical features from four equally spaced layers through convolutional adapters, while a lightweight CNN branch captures fine texture for accurate boundaries. A frozen Bio_ClinicalBERT encodes the instruction into per-token embeddings (for cross-attention) and a 512-d sentence embedding (for skip connections), so clinical synonyms such as &ldquo;immune&rdquo; and &ldquo;inflammatory&rdquo; map to related meanings.</li>
+        <li><strong>Language-guided feature enhancement.</strong> At the bottleneck, visual features act as queries and text tokens as keys and values in multi-head cross-attention; a sigmoid gate conditioned on the sentence embedding scales the result before residual addition, so text modulates rather than overrides visual features.</li>
+        <li><strong>Language-modulated decoder.</strong> A U-Net decoder applies FiLM conditioning at every stage, using the sentence embedding to re-weight encoder skip features.</li>
+        <li><strong>Four heads.</strong> Nucleus presence (focal + Dice loss); a normalised distance transform whose local maxima seed marker-controlled watershed (MSE with a Sobel gradient penalty); a 16-dimensional instance embedding trained with a discriminative loss to merge over-segmented fragments; and an instance-pooled type classifier that concatenates nucleus features with the sentence embedding, with weighted focal loss and per-instance majority voting.</li>
+        <li><strong>Permutation-based training.</strong> MedGemma generates descriptions for PanNuke images (7,558 image&ndash;text pairs). For an image with N classes, all 2<sup>N</sup>&minus;1 class subsets are paired with partial ground-truth masks, expanding training to 30,828 pairs (at most 31 subsets per image, since PanNuke has five classes).</li>
+      </ul>
+      <p>Training uses AdamW (learning rate 10<sup>&minus;4</sup>, weight decay 10<sup>&minus;4</sup>), cosine annealing, batch size 8 and early stopping for up to 100 epochs on a single RTX A5000. For benchmarking against unconditional baselines, a full-class instruction is used; reported FPS covers the full pipeline including text encoding and post-processing.</p>
+    </div>
+    <figure class="paper-figure" style="margin-top: 1.5rem;">
+      <img src="./media/cips-net-architecture.webp" width="1400" height="572" loading="lazy" decoding="async" alt="CIPS-Net architecture diagram: a DINOv2 ViT-B/14 plus strided CNN image encoder and a Bio ClinicalBERT text encoder feed a language-guided feature enhancement module with cross-attention and gating; a U-Net decoder with FiLM modulation drives four heads (nucleus presence, distance map, pixel embeddings, instance-pooled type) followed by watershed, embedding merge and majority-vote post-processing.">
+      <figcaption><strong>Fig. 2.</strong> The CIPS-Net architecture: dual encoder, language-guided feature enhancement (LFE), FiLM-modulated U-Net decoder, four output heads and post-processing.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Key results</h2>
+    <p class="content">Evaluated on PanNuke: 7,901 H&amp;E images (256&times;256) from 19 tissue types with 189,744 nuclei in five classes, using the official 3-fold cross-validation protocol.</p>
+    <h3 class="title is-5">Comparison with unconditional state of the art on PanNuke</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable is-fullwidth is-narrow">
+        <thead>
+          <tr><th>Method</th><th>Params (M)</th><th>MACs (G) &darr;</th><th>FPS &uarr;</th><th>mPQ &uarr;</th><th>bPQ &uarr;</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>StarDist</td><td>122.8</td><td>263.6</td><td>17</td><td>0.4625</td><td>0.6485</td></tr>
+          <tr><td>HoVer-Net</td><td>37.6</td><td>150.0</td><td>7</td><td>0.4629</td><td>0.6596</td></tr>
+          <tr><td>CPP-Net</td><td>122.8</td><td>264.4</td><td>14</td><td>0.4847</td><td>0.6798</td></tr>
+          <tr><td>CellViT-256</td><td>142.9</td><td>232.0</td><td>20</td><td>0.4850</td><td>0.6700</td></tr>
+          <tr><td>PointNu-Net</td><td>158.1</td><td>335.1</td><td>11</td><td>0.4946</td><td>0.6810</td></tr>
+          <tr><td>PromptNucSeg-H</td><td>145.6</td><td>59.0</td><td>27</td><td><strong>0.5123</strong></td><td><strong>0.6924</strong></td></tr>
+          <tr><td><strong>CIPS-Net (text-conditional)</strong></td><td>202.6 (94.3 trainable)</td><td><strong>52.6</strong></td><td><strong>32.3</strong></td><td>0.4846</td><td>0.6217</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="title is-5" style="margin-top: 1.5rem;">Text-conditional vision-language baselines (average over 19 tissues)</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable is-fullwidth is-narrow">
+        <thead>
+          <tr><th>Method</th><th>bPQ &uarr;</th><th>mPQ &uarr;</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LAVT</td><td>0.4128</td><td>0.3298</td></tr>
+          <tr><td>CRIS</td><td>0.3649</td><td>0.2752</td></tr>
+          <tr><td>Grounding DINO</td><td>0.4556</td><td>0.3637</td></tr>
+          <tr><td>LViT</td><td>0.5565</td><td>0.4405</td></tr>
+          <tr><td><strong>CIPS-Net</strong></td><td><strong>0.6217</strong></td><td><strong>0.4846</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="title is-5" style="margin-top: 1.5rem;">Detection F1 and per-class PQ (F1)</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable is-fullwidth is-narrow">
+        <thead>
+          <tr><th>Method</th><th>Det-F1</th><th>Neoplastic</th><th>Epithelial</th><th>Inflammatory</th><th>Connective</th><th>Dead</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HoVer-Net</td><td>0.80</td><td>0.551 (0.62)</td><td>0.491 (0.56)</td><td>0.417 (0.54)</td><td>0.388 (0.49)</td><td>0.139 (0.31)</td></tr>
+          <tr><td>CPP-Net</td><td>0.82</td><td>0.571 (0.70)</td><td>0.565 (0.72)</td><td>0.405 (0.58)</td><td>0.395 (0.53)</td><td>0.131 (0.38)</td></tr>
+          <tr><td>PromptNucSeg-H</td><td><strong>0.84</strong></td><td><strong>0.598 (0.71)</strong></td><td>0.582 (0.76)</td><td>0.441 (0.59)</td><td><strong>0.433 (0.55)</strong></td><td>0.161 (0.46)</td></tr>
+          <tr><td>LViT</td><td>0.72</td><td>0.467 (0.60)</td><td>0.435 (0.61)</td><td>0.440 (0.55)</td><td>0.356 (0.50)</td><td>0.197 (0.39)</td></tr>
+          <tr><td><strong>CIPS-Net</strong></td><td>0.79</td><td>0.541 (0.68)</td><td>0.539 (0.70)</td><td><strong>0.471</strong> (0.58)</td><td>0.397 (0.54)</td><td><strong>0.211</strong> (0.32)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="is-size-7 has-text-grey">Selected rows from the paper's per-class table; bold marks the best value in each column of the full table.</p>
+    <div class="content has-text-justified">
+      <p>CIPS-Net matches unconditional methods such as CPP-Net (0.4847 mPQ) while adding text-conditional selective segmentation, and needs 11% fewer MACs (52.6 vs 59.0 G) while running 20% faster than PromptNucSeg-H. It improves Inflammatory and Dead PQ over PromptNucSeg-H by 0.030 and 0.050, which matters because inflammatory cells inform the tumour immune microenvironment and dead or necrotic cells indicate tumour grade.</p>
+      <p><strong>Ablation.</strong> A no-text baseline (0.274 mPQ) rises to 0.388 with static text conditioning and to 0.424 with permutation training. Replacing HoVer-Net-style HV-map heads with instance-embedding heads gives 0.481, and the DINOv2 ViT-B/14 backbone reaches 0.485 mPQ / 0.622 bPQ. DINOv2 outperforms a supervised ViT-B/16, and permutation training helps across all backbones.</p>
+    </div>
+    <figure class="paper-figure" style="margin-top: 1.5rem;">
+      <img src="./media/cips-net-qualitative.webp" width="1200" height="682" loading="lazy" decoding="async" alt="Qualitative comparison on three PanNuke patches: input H and E image, ground-truth nucleus masks, and predictions from LAVT, CRIS, LViT and CIPS-Net, coloured by class (neoplastic red, inflammatory blue, connective green, dead yellow, epithelial magenta).">
+      <figcaption><strong>Fig. 3.</strong> Qualitative comparison. Columns: input, ground truth, LAVT, CRIS, LViT, CIPS-Net.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Contributions</h2>
+    <div class="content">
+      <ul>
+        <li>Text-instructed conditional nucleus instance segmentation, supporting a human-centric workflow that reduces cognitive load by focusing on clinically relevant nuclei.</li>
+        <li>A permutation-based training strategy that enumerates all 2<sup>N</sup>&minus;1 non-empty class subsets, encouraging the model to avoid unrequested segmentations without additional annotations.</li>
+        <li>A dual-encoder, single-decoder design (DINOv2 + Bio_ClinicalBERT, cross-attention, FiLM-modulated skips, four heads) that stays competitive with unconditional methods at lower compute.</li>
+      </ul>
+      <p><strong>Limitations.</strong> The evaluation is limited to PanNuke; quantitative leakage across query subsets and robustness to instruction phrasing are left to future work. The cross-attention/FiLM design is target-agnostic and may extend to other instruction-driven pathology tasks and to whole-slide-image viewers.</p>
+      <p><strong>Author role.</strong> Nikhileswara Rao Sulake (Nikhil Rao) is co-first author with equal contribution. See <a href="/research/">all publications</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre><code>@inproceedings{sulake2026cipsnet,
+  title     = {CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology},
+  author    = {Sulake, Nikhileswara Rao and Machara, Sai Manikanta Eswar and Retta, Sivaji and Ganapathi, Iyyakutti Iyappan and Owais, Muhammad and Hussain, Irfan},
+  booktitle = {COMPAYL Workshop, Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  year      = {2026},
+  note      = {Equal contribution: N. R. Sulake and S. M. E. Machara},
+  url       = {https://nikhil-rao20.github.io/cips-net/}
+}</code></pre>
   </div>
 </section>
 
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
-      <p>Template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p>
+      <p><a href="/">Nikhileswara Rao Sulake (Nikhil Rao)</a> &middot; <a href="/">Home</a> &middot; <a href="/research/">Research</a> &middot; <a href="/experience/">Experience</a></p>
+      <p class="is-size-7">This website template is adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     </div>
   </div>
 </footer>

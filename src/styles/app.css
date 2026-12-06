@@ -1,4 +1,6 @@
 @import url('/assets/css/main.css');
+@import './fonts.css';
+@import './icons.css';
 
 @tailwind base;
 @tailwind components;

@@ -119,7 +119,7 @@ export function CV() {
       <div className="spacer-div-3 hidden-xs"></div>
 
       <div id="main-container" className="container cv-page">
-        <h1>Curriculum Vitae of Nikhileswara Rao Sulake</h1>
+        <h1>Curriculum Vitae of Nikhileswara Rao Sulake (Nikhil Rao)</h1>
         <p className="cv-lede">
           Industry CV for engineering roles; Academic CV for PhD and research positions. Both updated December 2026.
         </p>

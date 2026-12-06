@@ -3,33 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="index, follow">
-  <meta name="description" content="Lung Digital Twin explores wearable biosignals and respiratory monitoring to build a digital twin of lung function for real-time healthcare applications.">
-  <meta name="keywords" content="Lung Digital Twin, wearable biosignals, respiratory monitoring, digital twin, lung health, medical AI, Nikhileswara Rao Sulake, real-time health monitoring">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <title>Lung Digital Twin from Wearable ECG | Nikhil Rao Sulake</title>
+  <meta name="description" content="MICCAI 2026 lung digital twin by Partha Acharya, Nikhileswara Rao Sulake et al.: wearable ECG-derived respiration drives a 3D lung; 2.84 bpm MAE on BIDMC.">
+  <meta name="keywords" content="Lung Digital Twin, ECG-Derived Respiration, EDR, respiratory rate, wearable sensors, BIDMC, CapnoBase, MICCAI 2026, Nikhileswara Rao Sulake, Nikhil Rao">
+  <meta name="author" content="Partha Acharya, Nikhileswara Rao Sulake, Soutrik Chakraborty, Subhamoy Mandal, Suman Chakraborty">
   <link rel="canonical" href="https://nikhil-rao20.github.io/lung-digital-twin/">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Lung Digital Twin from Wearable Biosignals">
-  <meta property="og:description" content="Real-time respiratory monitoring and lung digital twin modeling from wearable biosignals.">
-  <meta property="og:url" content="https://nikhil-rao20.github.io/lung-digital-twin/">
-  <meta property="og:site_name" content="Nikhileswara Rao Sulake">
-  <title>Lung Digital Twin | Nikhileswara Rao Sulake</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <!-- Google Scholar (Highwire Press) -->
+  <meta name="citation_title" content="Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring">
+  <meta name="citation_author" content="Acharya, Partha">
+  <meta name="citation_author" content="Sulake, Nikhileswara Rao">
+  <meta name="citation_author" content="Chakraborty, Soutrik">
+  <meta name="citation_author" content="Mandal, Subhamoy">
+  <meta name="citation_author" content="Chakraborty, Suman">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="MICCAI 2026 (Medical Image Computing and Computer Assisted Intervention)">
+  <meta name="citation_abstract_html_url" content="https://nikhil-rao20.github.io/lung-digital-twin/">
+  <meta name="citation_language" content="en">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikhileswara Rao Sulake">
+  <meta property="og:url" content="https://nikhil-rao20.github.io/lung-digital-twin/">
+  <meta property="og:title" content="Digital Twin of the Lung from Wearable Biosignals (MICCAI 2026) | Nikhil Rao Sulake">
+  <meta property="og:description" content="A single wearable ECG lead drives a real-time 3D lung digital twin via adaptive ECG-derived respiration: 2.84 bpm MAE on BIDMC, 3.54 bpm on CapnoBase.">
+  <meta property="og:image" content="https://nikhil-rao20.github.io/lung-digital-twin/media/lung-digital-twin-pipeline.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="686">
+  <meta property="og:image:alt" content="Three-stage pipeline: wearable ECG preprocessing, ECG-derived respiration, and CT-based 3D lung animation.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:author" content="https://nikhil-rao20.github.io/">
+  <meta property="article:published_time" content="2026">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Digital Twin">
+  <meta property="article:tag" content="Respiratory Monitoring">
+  <meta property="article:tag" content="Wearable Sensors">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@s_rao80798">
+  <meta name="twitter:creator" content="@s_rao80798">
+  <meta name="twitter:title" content="Digital Twin of the Lung from Wearable Biosignals (MICCAI 2026) | Nikhil Rao Sulake">
+  <meta name="twitter:description" content="A single wearable ECG lead drives a real-time 3D lung digital twin via adaptive ECG-derived respiration: 2.84 bpm MAE on BIDMC, 3.54 bpm on CapnoBase.">
+  <meta name="twitter:image" content="https://nikhil-rao20.github.io/lung-digital-twin/media/lung-digital-twin-pipeline.webp">
+  <meta name="twitter:image:alt" content="Three-stage pipeline: wearable ECG preprocessing, ECG-derived respiration, and CT-based 3D lung animation.">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon/android-icon-48x48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../paper-template/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="../paper-template/css/index.css">
-  <link rel="icon" href="../favicon/favicon.ico">
   <link rel="describedby" type="text/markdown" href="/llms.txt" title="Profile for AI assistants">
-  <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"WebPage","name":"Lung Digital Twin","url":"https://nikhil-rao20.github.io/lung-digital-twin/","description":"Lung Digital Twin explores wearable biosignals and respiratory monitoring to build a digital twin of lung function for real-time healthcare applications.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
-  <meta property="og:image" content="https://nikhil-rao20.github.io/og.png">
-  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .tldr { background: #f5f7fa; border-left: 4px solid #3273dc; padding: 1rem 1.25rem; border-radius: 6px; }
+    .paper-figure { margin: 0 auto; text-align: center; }
+    .paper-figure img { max-width: 100%; height: auto; border-radius: 6px; }
+    .paper-figure figcaption { color: #555; font-size: 0.95rem; margin-top: 0.5rem; text-align: left; }
+    .table-container { margin-bottom: 0.75rem; }
+    .content pre, .content pre code { white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+    .publication-links .button { margin: 0.2rem; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.navbar-burger').forEach(function (burger) {
+        burger.addEventListener('click', function () {
+          var open = burger.classList.toggle('is-active');
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          document.querySelectorAll('.navbar-menu').forEach(function (menu) { menu.classList.toggle('is-active', open); });
+        });
+      });
+    });
+  </script>
+  <script type="application/ld+json" data-author-jsonld>
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["ScholarlyArticle", "Article"],
+        "@id": "https://nikhil-rao20.github.io/lung-digital-twin/#article",
+        "headline": "Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring",
+        "name": "Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring",
+        "abstract": "A framework for generating a digital twin of the lung from diagnostic CT data and electrocardiogram (ECG) signals from wearable sensors. An adaptive ECG-Derived Respiration (EDR) method extracts a continuous respiratory waveform that drives real-time 3D lung animation. Evaluated on BIDMC and CapnoBase (95 subjects with synchronised PPG, ECG and reference respiratory signals), the method achieves a mean absolute error of 2.84 bpm on BIDMC and 3.54 bpm on CapnoBase, outperforming Welch PSD and EEMD-SDF baselines.",
+        "author": [
+          {"@type": "Person", "name": "Partha Acharya"},
+          {"@id": "https://nikhil-rao20.github.io/#person", "@type": "Person", "name": "Nikhileswara Rao Sulake", "alternateName": "Nikhil Rao", "url": "https://nikhil-rao20.github.io/"},
+          {"@type": "Person", "name": "Soutrik Chakraborty"},
+          {"@type": "Person", "name": "Subhamoy Mandal"},
+          {"@type": "Person", "name": "Suman Chakraborty"}
+        ],
+        "datePublished": "2026",
+        "isPartOf": {"@type": "CreativeWorkSeries", "name": "MICCAI 2026 (Medical Image Computing and Computer Assisted Intervention)"},
+        "image": {"@type": "ImageObject", "url": "https://nikhil-rao20.github.io/lung-digital-twin/media/lung-digital-twin-pipeline.webp", "width": 1400, "height": 686},
+        "url": "https://nikhil-rao20.github.io/lung-digital-twin/",
+        "sameAs": ["https://papers.miccai.org/miccai-2026/0280-Paper5574.html"],
+        "keywords": ["Digital Twin", "Respiratory Rate", "Wearable Sensors", "ECG-Derived Respiration", "Lung Monitoring"],
+        "mainEntityOfPage": "https://nikhil-rao20.github.io/lung-digital-twin/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://nikhil-rao20.github.io/lung-digital-twin/#webpage",
+        "url": "https://nikhil-rao20.github.io/lung-digital-twin/",
+        "name": "Lung Digital Twin from Wearable ECG | Nikhil Rao Sulake",
+        "description": "MICCAI 2026 lung digital twin by Partha Acharya, Nikhileswara Rao Sulake et al.: wearable ECG-derived respiration drives a 3D lung; 2.84 bpm MAE on BIDMC.",
+        "inLanguage": "en",
+        "isPartOf": {"@id": "https://nikhil-rao20.github.io/#website"},
+        "about": {"@id": "https://nikhil-rao20.github.io/lung-digital-twin/#article"},
+        "mainEntity": {"@id": "https://nikhil-rao20.github.io/lung-digital-twin/#article"},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": "https://nikhil-rao20.github.io/lung-digital-twin/media/lung-digital-twin-pipeline.webp", "width": 1400, "height": 686},
+        "breadcrumb": {"@id": "https://nikhil-rao20.github.io/lung-digital-twin/#breadcrumb"},
+        "author": {"@id": "https://nikhil-rao20.github.io/#person"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://nikhil-rao20.github.io/lung-digital-twin/#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nikhil-rao20.github.io/"},
+          {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://nikhil-rao20.github.io/research/"},
+          {"@type": "ListItem", "position": 3, "name": "Lung Digital Twin", "item": "https://nikhil-rao20.github.io/lung-digital-twin/"}
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" tabindex="0">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="/"><span class="icon"><i class="fas fa-home"></i></span></a>
+      <a class="navbar-item" href="/"><span class="icon"><i class="fas fa-home" aria-hidden="true"></i></span><span>Home</span></a>
+      <a class="navbar-item" href="/research/">Research</a>
+      <a class="navbar-item" href="/projects/">Projects</a>
       <div class="navbar-item has-dropdown is-hoverable">
         <a class="navbar-link">More Research</a>
         <div class="navbar-dropdown">
@@ -46,22 +163,162 @@
 
 <section class="hero">
   <div class="hero-body">
-    <div class="container is-max-desktop has-text-centered">
-      <h1 class="title is-1 publication-title">Lung Digital Twin</h1>
-      <p class="subtitle is-3" style="margin-top: 2rem;">Wearable Biosignals for Real-Time Respiratory Monitoring</p>
-      <div class="content is-medium" style="max-width: 900px; margin: 2rem auto 0; text-align: left;">
-        <p>This project investigates how wearable biosignals can be used to build a digital twin of the lung for real-time respiratory monitoring. The focus is on turning continuous physiological signals into actionable health insight.</p>
-        <p><strong>Paper:</strong> Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring<br><strong>Authors:</strong> Partha Acharya, <strong>Nikhileswara Rao Sulake</strong>, Soutrik Chakraborty, Subhamoy Mandal, Suman Chakraborty<br><strong>Venue:</strong> MICCAI 2026, main conference (accepted)</p>
-        <p><a href="https://papers.miccai.org/miccai-2026/0280-Paper5574.html">Paper on the MICCAI 2026 site</a> · <a href="/research/">All publications by Nikhileswara Rao Sulake</a></p>
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Partha Acharya<sup>1</sup>,</span>
+            <span class="author-block"><a href="https://nikhil-rao20.github.io/"><strong>Nikhileswara Rao Sulake</strong></a><sup>2</sup>,</span>
+            <span class="author-block">Soutrik Chakraborty<sup>1</sup>,</span>
+            <span class="author-block">Subhamoy Mandal<sup>1*</sup>,</span>
+            <span class="author-block">Suman Chakraborty<sup>3</sup></span>
+          </div>
+          <div class="is-size-6 publication-authors" style="margin-top: 0.75rem;">
+            <span class="author-block"><sup>1</sup>School of Medical Science &amp; Technology, Indian Institute of Technology Kharagpur, India</span><br>
+            <span class="author-block"><sup>2</sup>Department of Computer Science and Engineering, Rajiv Gandhi University of Knowledge Technologies, Nuzvid, India</span><br>
+            <span class="author-block"><sup>3</sup>Department of Mechanical Engineering, Indian Institute of Technology Kharagpur, India</span><br>
+            <span class="author-block is-size-7">*Corresponding author</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <span class="tag is-info is-medium">MICCAI 2026 &middot; Main conference</span>
+          </div>
+          <div class="publication-links" style="margin-top: 1rem;">
+            <a href="https://papers.miccai.org/miccai-2026/0280-Paper5574.html" class="external-link button is-normal is-rounded is-dark" rel="noopener">
+              <span class="icon"><i class="fas fa-file-alt" aria-hidden="true"></i></span><span>Paper (MICCAI)</span>
+            </a>
+            <a href="https://github.com/Nikhil-Rao20/Digital_Twin" class="external-link button is-normal is-rounded is-dark" rel="noopener">
+              <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span>
+            </a>
+            <a href="#bibtex" class="button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span><span>BibTeX</span>
+            </a>
+            <a href="/research/" class="button is-normal is-rounded is-light">
+              <span class="icon"><i class="fas fa-list" aria-hidden="true"></i></span><span>All publications</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="tldr content">
+      <p><strong>TL;DR.</strong> This MICCAI 2026 paper by Partha Acharya, Nikhileswara Rao Sulake and colleagues turns a single wearable ECG lead into a real-time, breathing 3D digital twin of the lung. An adaptive ECG-derived respiration (EDR) pipeline with an optimised 0.1&ndash;0.4&nbsp;Hz biquad filter extracts the respiratory waveform, which then deforms a CT-derived lung mesh. On the public BIDMC and CapnoBase datasets (95 subjects) it reaches a mean absolute error of 2.84&nbsp;bpm and 3.54&nbsp;bpm respectively, covering 94 of 95 subjects (98.9%).</p>
+    </div>
+    <figure class="paper-figure" style="margin-top: 1.5rem;">
+      <img src="./media/lung-digital-twin-pipeline.webp" width="1400" height="686" fetchpriority="high" alt="Three-stage pipeline of the lung digital twin: Stage 1 detects QRS complexes in a wearable Lead II ECG with Pan-Tompkins; Stage 2 computes R-R intervals, cubic-spline interpolation and a 0.1-0.4 Hz biquad bandpass filter to produce the EDR waveform and respiratory rate; Stage 3 segments the lungs from CT and displaces mesh vertices to animate inhale, hold and exhale.">
+      <figcaption><strong>Fig. 1.</strong> Overview of the framework. Stage 1: a wearable ECG signal is preprocessed and QRS complexes are detected with the Pan-Tompkins algorithm. Stage 2: R-R intervals are resampled by cubic-spline interpolation and bandpass filtered with the optimised biquad filter (0.1&ndash;0.4&nbsp;Hz) to give the EDR waveform and respiratory rate. Stage 3: the EDR signal drives vertex displacements on a CT-derived lung mesh.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="content has-text-justified">
+      <blockquote>
+        <p>Our work introduces a novel framework for generating a digital twin of the lung by leveraging diagnostic CT data and motion planning based on electrocardiogram (ECG) signals from wearable sensors. The simulation and real-time visualisation (3D+t) of lung motion is driven by automated predictions of respiratory signals. This dynamic framework provides an interface to visualise a patient's live breathing, enabling reliable, real-time monitoring of cardiorespiratory function. We evaluate our framework using two public datasets, BIDMC and CapnoBase, comprising 95 subjects with synchronised PPG, ECG, and reference respiratory signals. Central to our approach is a novel adaptive ECG-Derived Respiration (EDR) method, which serves as the input vector for kinetic simulation of the lung's digital twin. On the BIDMC dataset, our method achieves a Mean Adaptive Error (MAE) of 2.84 bpm with 98% accuracy within &plusmn;5 bpm. On the CapnoBase dataset (42 subjects), our method substantially reduces error to 3.54 bpm and improves accuracy to 79.3% within &plusmn;5 bpm. The results show significant improvements over spectral and decomposition-based baselines, including Welch Power Spectral Density (PSD) and Ensemble Empirical Mode Decomposition with Spectral Density Fusion (EEMD-SDF). These results demonstrate that ECG-based respiratory extraction provides robust and accurate motion signals that can drive real-time lung digital twin simulations. The framework supports reliable, wearable-driven respiratory monitoring and the simulation of cardiopulmonary behaviour.</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method overview</h2>
+    <div class="content has-text-justified">
+      <p>Respiratory rate is one of the four primary vital signs, yet continuous measurement is still largely confined to intensive care units, where it relies on capnography or impedance pneumography. Consumer smartwatches already carry single-lead ECG sensors, and breathing leaves a footprint on the ECG through respiratory sinus arrhythmia (RSA): heart rate rises slightly on inhalation and falls on exhalation. The paper uses this effect to connect wearable signal processing with an organ-level, patient-specific 3D lung model. The framework has three stages.</p>
+      <ol>
+        <li><strong>QRS detection.</strong> The ECG (Lead II) is bandpass filtered at 5&ndash;15&nbsp;Hz, passed through a 5-point derivative filter and squared, smoothed by 150&nbsp;ms moving-window integration, and thresholded adaptively with a 300&nbsp;ms refractory period. R-peaks are refined by searching for local maxima within &plusmn;50&nbsp;ms of each detected QRS onset.</li>
+        <li><strong>ECG-derived respiration and rate.</strong> Beat-to-beat R-R intervals, which fluctuate with breathing, are resampled onto a uniform 4&nbsp;Hz grid by cubic-spline interpolation. The resulting EDR signal is filtered with a 4th-order biquad bandpass filter (cascaded second-order sections) with cut-offs of 0.1&ndash;0.4&nbsp;Hz (6&ndash;24 breaths per minute), and the respiratory rate is estimated from inter-peak intervals.</li>
+        <li><strong>Digital twin rendering.</strong> A reference lung mesh is obtained from a diagnostic CT scan and segmented into left and right lungs, using the authors' earlier U-Net segmentation with RBF and ball-pivoting mesh reconstruction (Dice 0.74). Mesh vertices are displaced in diaphragmatic (inferior&ndash;superior) and costal (anterior&ndash;posterior) directions, with amplitude controlled by the normalised EDR signal, so the lung expands on inhalation and contracts on exhalation in synchrony with the patient.</li>
+      </ol>
+      <p>Baselines are Welch PSD on PPG, a Welch + EEMD-SDF fusion on PPG, and a Butterworth EDR on ECG that uses the same R-R pipeline with a conventional 2nd-order 0.1&ndash;0.5&nbsp;Hz filter. All methods are scored on 30-second windows with 50% overlap using MAE, RMSE, and the share of windows within &plusmn;2 and &plusmn;5&nbsp;bpm of the reference rate.</p>
+    </div>
+    <figure class="paper-figure" style="margin-top: 1.5rem;">
+      <img src="./media/lung-digital-twin-edr-signals.webp" width="1400" height="576" loading="lazy" decoding="async" alt="Two 30-second windows from BIDMC subject bidmc36: raw Lead II ECG with detected R-peaks, beat-to-beat R-R intervals showing respiratory sinus arrhythmia, and the extracted EDR waveform in green overlaid on the grey impedance reference respiration signal.">
+      <figcaption><strong>Fig. 2.</strong> Qualitative results on BIDMC subject bidmc36 (60&ndash;90&nbsp;s and 300&ndash;330&nbsp;s): (a) raw ECG with detected R-peaks, (b) R-R intervals showing respiratory sinus arrhythmia, (c) extracted EDR waveform (green) against the impedance-based reference (grey).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Key results</h2>
+    <h3 class="title is-5">Respiratory rate estimation on BIDMC (53 subjects)</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable is-fullwidth is-narrow">
+        <thead>
+          <tr><th>Metric</th><th>Welch PSD (PPG)</th><th>PPG Fusion</th><th>EDR Butterworth</th><th>EDR Biquad (ours)</th><th>Integrated (ours)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Subjects processed</td><td>53/53</td><td>53/53</td><td>52/53</td><td>45/53</td><td><strong>52/53</strong></td></tr>
+          <tr><td>Analysis windows</td><td>1,590</td><td>1,590</td><td>1,559</td><td>1,349</td><td><strong>1,559</strong></td></tr>
+          <tr><td>MAE (bpm) &darr;</td><td>3.21</td><td>3.25</td><td>3.90</td><td><strong>2.80</strong></td><td><strong>2.84</strong></td></tr>
+          <tr><td>RMSE (bpm) &darr;</td><td>3.96</td><td>4.21</td><td>5.26</td><td><strong>4.12</strong></td><td><strong>4.15</strong></td></tr>
+          <tr><td>Within &plusmn;2 bpm (%) &uarr;</td><td>36.2</td><td>38.4</td><td>37.5</td><td><strong>48.8</strong></td><td><strong>48.2</strong></td></tr>
+          <tr><td>Within &plusmn;5 bpm (%) &uarr;</td><td>79.1</td><td>79.5</td><td>68.4</td><td><strong>84.0</strong></td><td><strong>83.6</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="title is-5" style="margin-top: 1.5rem;">Respiratory rate estimation on CapnoBase (42 subjects)</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable is-fullwidth is-narrow">
+        <thead>
+          <tr><th>Metric</th><th>Welch PSD (PPG)</th><th>EDR Butterworth</th><th>EDR Biquad (ours)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Subjects processed</td><td>42/42</td><td>42/42</td><td>42/42</td></tr>
+          <tr><td>MAE (bpm) &darr;</td><td>6.95</td><td>3.62</td><td><strong>3.54</strong></td></tr>
+          <tr><td>RMSE (bpm) &darr;</td><td>10.17</td><td>6.97</td><td><strong>5.84</strong></td></tr>
+          <tr><td>Within &plusmn;2 bpm (%) &uarr;</td><td>21.5</td><td>63.5</td><td><strong>67.2</strong></td></tr>
+          <tr><td>Within &plusmn;5 bpm (%) &uarr;</td><td>57.1</td><td>78.3</td><td><strong>79.3</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="content has-text-justified">
+      <p>On BIDMC the biquad EDR gives the best MAE (2.80&nbsp;bpm, 84.0% of windows within &plusmn;5&nbsp;bpm), a 28% reduction over the Butterworth EDR baseline (3.90&nbsp;bpm). Eight subjects with respiratory rates above 24&nbsp;bpm fall outside the optimised passband, so an integrated fallback switches to Butterworth EDR when the biquad yields too few valid windows; this covers 52/53 subjects at 2.84&nbsp;bpm MAE. On CapnoBase, where anaesthetised, ventilated patients degrade the PPG-based Welch PSD (6.95&nbsp;bpm), the biquad EDR reaches 3.54&nbsp;bpm on all 42 subjects without fallback. Across both datasets the framework covers 94 of 95 subjects (98.9%) with a weighted MAE of about 2.92&nbsp;bpm.</p>
+      <p><strong>Ablation.</strong> A parameter sweep on BIDMC showed that higher filter orders or a different QRS band mostly worsened MAE (by +1.0 to +1.7&nbsp;bpm). The decisive parameter was the upper cut-off of the respiratory band: narrowing it from 0.5 to 0.4&nbsp;Hz produced the 28% MAE reduction, while widening it to 0.6&nbsp;Hz raised MAE to 7.95&nbsp;bpm, indicating that the 0.4&ndash;0.5&nbsp;Hz range is dominated by noise for most subjects.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Contributions</h2>
+    <div class="content">
+      <ul>
+        <li>An adaptive ECG-derived respiration method for wearable signals, built on an optimised biquad bandpass filter and compared with conventional Butterworth EDR and PPG-based baselines on two public benchmarks, BIDMC (53 patients) and CapnoBase (42 patients).</li>
+        <li>A 3D synchronous breathing lung: a framework that translates respiratory signals extracted from a wearable ECG into real-time 3D lung mesh animation, forming a functional lung digital twin for continuous monitoring.</li>
+        <li>Evidence that narrowing the respiratory band to 0.1&ndash;0.4&nbsp;Hz, rather than the commonly assumed 0.5&nbsp;Hz upper cut-off, gives a 28% error reduction.</li>
+      </ul>
+      <p><strong>Limitations and future work.</strong> The paper notes the lack of synchronised ECG and 4D CT data for quantitative validation of lung motion. Future work targets validation under more diverse physiological conditions and coupling with cardiac digital twins toward a unified cardiopulmonary twin driven by one wearable device.</p>
+      <p><strong>Author role.</strong> Nikhileswara Rao Sulake (Nikhil Rao) is the second author. See <a href="/research/">all publications</a> and <a href="/experience/">research experience</a> for context.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre><code>@inproceedings{acharya2026lungdigitaltwin,
+  title     = {Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring},
+  author    = {Acharya, Partha and Sulake, Nikhileswara Rao and Chakraborty, Soutrik and Mandal, Subhamoy and Chakraborty, Suman},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  year      = {2026},
+  url       = {https://papers.miccai.org/miccai-2026/0280-Paper5574.html}
+}</code></pre>
   </div>
 </section>
 
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
-      <p>Template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p>
+      <p><a href="/">Nikhileswara Rao Sulake (Nikhil Rao)</a> &middot; <a href="/">Home</a> &middot; <a href="/research/">Research</a> &middot; <a href="/experience/">Experience</a></p>
+      <p class="is-size-7">This website template is adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     </div>
   </div>
 </footer>

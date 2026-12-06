@@ -1,7 +1,7 @@
 /* Global page and element settings ----------------------------------------------------- */
 body {
   font-size: 16px;
-  font-family: "Open Sans", Arial, sans-serif;
+  font-family: "Open Sans", "Open Sans Fallback", Arial, sans-serif;
   background: #FFFFFF;
 }
 
@@ -18,7 +18,7 @@ body {
 
 /* Font style */
 .montserrat {
-  font-family: "Montserrat", Helvetica, sans-serif !important;
+  font-family: "Montserrat", "Montserrat Fallback", Helvetica, sans-serif !important;
 }
 
 
@@ -52,7 +52,7 @@ body {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Montserrat", Helvetica, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", Helvetica, sans-serif;
   color: #20364c;
   font-weight: 500;
 }
@@ -87,7 +87,7 @@ h4, h5, h6 {
 
 p, table, tr, td, ul, li, blockquote, nav, a, footer, dl, dt, dd {
   font-size: 1.5rem;
-  font-family: "Montserrat", Helvetica, sans-serif;
+  font-family: "Montserrat", "Montserrat Fallback", Helvetica, sans-serif;
   font-weight: 400;
 }
 

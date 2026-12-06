@@ -18,6 +18,9 @@ type Pub = {
   links?: PubLink[];
 };
 
+// External links open in a new tab; links to pages on this site stay in the tab.
+const newTab = (href: string) => (href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener' });
+
 const ME = <strong>Nikhileswara Rao Sulake</strong>;
 const EQ = <sup>†</sup>;
 const IMG = '/assets/img/publications/';
@@ -33,12 +36,12 @@ const PEER_REVIEWED: Pub[] = [
     venueFull: <>Medical Image Analysis (IF: 14.0), 2026</>,
     links: [
       { label: 'Paper', href: 'https://www.sciencedirect.com/science/article/pii/S1361841526004093' },
-      { label: 'BibTeX', href: 'https://scholar.googleusercontent.com/scholar.bib?q=info:_vcu6rofBgsJ:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBsQ-0:AIL1Nv4AAAAAaxJqW-3HwpZbeoGA_R3MiEkyEeY&scisig=AIL1Nv4AAAAAaxJqWyWoS-Z3KpsXoT_mXy37_xQ&scisf=4&ct=citation&cd=-1&hl=en' },
+      { label: 'BibTeX', href: '/bib/cxr-lt-2026-challenge.bib' },
     ],
   },
   {
     img: 'ecg_free_cardiac_paper.png',
-    alt: 'Method overview for ECG-free cardiac phase detection: echocardiograms from EchoNet-Dynamic and CAMUS yield area, intensity, Hilbert-envelope and optical-flow signals, a quality-weighted proxy and end-diastole/end-systole frames',
+    alt: 'Method overview for ECG-free cardiac phase detection: complex optical-flow and Hilbert-envelope proxies fail under speckle, while a simple speckle-transparent intensity proxy from the structural B-mode component finds end-diastole and end-systole frames on EchoNet-Dynamic and CAMUS',
     venue: 'ASMUS Workshop · MICCAI 2026',
     title: 'Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection',
     href: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=zE6f8d8AAAAJ&citation_for_view=zE6f8d8AAAAJ:2osOgNQ5qMEC',
@@ -46,7 +49,8 @@ const PEER_REVIEWED: Pub[] = [
     venueFull: <>ASMUS Workshop, 29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</>,
     links: [
       { label: 'Code', href: 'https://github.com/Nikhil-Rao20/ECG_Free_Echo' },
-      { label: 'Project page', href: 'https://nikhil-rao20.github.io/ecg-free-echo/' },
+      { label: 'Project page', href: '/ecg-free-echo/' },
+      { label: 'BibTeX', href: '/ecg-free-echo/#bibtex' },
     ],
   },
   {
@@ -54,12 +58,13 @@ const PEER_REVIEWED: Pub[] = [
     alt: 'CIPS-Net architecture: a DINOv2 and CNN image encoder and a BioClinicalBERT text encoder fuse through language-guided attention in a U-Net decoder with heads for text-instructed nucleus instance segmentation in histopathology',
     venue: 'COMPAYL Workshop · MICCAI 2026',
     title: 'CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology',
-    href: 'https://nikhil-rao20.github.io/cips-net/',
+    href: '/cips-net/',
     authors: <>{ME}{EQ}, Sai Manikanta Eswar Machara{EQ}, Sivaji Retta, Iyyakutti Iyappan Ganapathi, Muhammad Owais, Irfan Hussain</>,
     venueFull: <>COMPAYL Workshop, 29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</>,
     links: [
       { label: 'Code', href: 'https://github.com/Nikhil-Rao20/CIPS_Net' },
-      { label: 'Project page', href: 'https://nikhil-rao20.github.io/cips-net/' },
+      { label: 'Project page', href: '/cips-net/' },
+      { label: 'BibTeX', href: '/cips-net/#bibtex' },
     ],
   },
   {
@@ -67,10 +72,14 @@ const PEER_REVIEWED: Pub[] = [
     alt: 'Three-stage lung digital twin pipeline: Pan-Tompkins QRS detection on wearable ECG, ECG-derived respiration and breathing rate, then real-time 3D lung animation from a segmented CT scan',
     venue: 'MICCAI 2026',
     title: 'Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring',
-    href: 'https://nikhil-rao20.github.io/lung-digital-twin/',
+    href: '/lung-digital-twin/',
     authors: <>Partha Acharya, {ME}, Soutrik Chakraborty, Subhamoy Mandal, Suman Chakraborty</>,
     venueFull: <>29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</>,
-    links: [{ label: 'Project page', href: 'https://nikhil-rao20.github.io/lung-digital-twin/' }],
+    links: [
+      { label: 'Paper', href: 'https://papers.miccai.org/miccai-2026/0280-Paper5574.html' },
+      { label: 'Project page', href: '/lung-digital-twin/' },
+      { label: 'BibTeX', href: '/lung-digital-twin/#bibtex' },
+    ],
   },
   {
     img: 'goose-m2f.png',
@@ -84,7 +93,7 @@ const PEER_REVIEWED: Pub[] = [
     links: [
       { label: 'Paper', href: 'https://arxiv.org/abs/2606.15937' },
       { label: 'Code', href: 'https://github.com/Aditya-Lingam-9000/GOOSE-M2F' },
-      { label: 'BibTeX', href: 'https://scholar.googleusercontent.com/scholar.bib?q=info:W0FP3aLhOgQJ:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBsocQ:AIL1Nv4AAAAAaxJqucTIG7SOTNQNYHyxqdOggP0&scisig=AIL1Nv4AAAAAaxJquflA4J6XHxz7bkxLoaSx61c&scisf=4&ct=citation&cd=-1&hl=en' },
+      { label: 'BibTeX', href: '/bib/goose-m2f.bib' },
     ],
   },
   {
@@ -97,7 +106,7 @@ const PEER_REVIEWED: Pub[] = [
     venueFull: <>IEEE Guwahati Subsection Conference (GCON) 2026</>,
     links: [
       { label: 'Paper', href: 'https://ieeexplore.ieee.org/document/11648417' },
-      { label: 'BibTeX', href: 'https://scholar.googleusercontent.com/scholar.bib?q=info:DhTP6BCTN0sJ:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBtaig:AIL1Nv4AAAAAaxJrcigX4To2ujZp64FRzmW4KXI&scisig=AIL1Nv4AAAAAaxJrchkSEtwbFTg3sbd5-qi98bc&scisf=4&ct=citation&cd=-1&hl=en' },
+      { label: 'BibTeX', href: '/bib/multi-sequence-mri-gcon2026.bib' },
     ],
   },
   {
@@ -111,7 +120,7 @@ const PEER_REVIEWED: Pub[] = [
     links: [
       { label: 'Paper', href: 'https://ieeexplore.ieee.org/document/11648858' },
       { label: 'Code', href: 'https://github.com/Nikhil-Rao20/Eye_OCT_Research' },
-      { label: 'BibTeX', href: 'https://scholar.googleusercontent.com/scholar.bib?q=info:6tj5AuIOdX0J:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBtjN4:AIL1Nv4AAAAAaxJrlN5ZgIoiFFO7zWiF797PCks&scisig=AIL1Nv4AAAAAaxJrlD2eyQTrTnlZMJc3-Zm1ovo&scisf=4&ct=citation&cd=-1&hl=en' },
+      { label: 'BibTeX', href: '/bib/oct-uncertainty-gcon2026.bib' },
     ],
   },
 ];
@@ -168,8 +177,8 @@ const PREPRINTS: Pub[] = [
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2603.02294' },
       { label: 'Code', href: 'https://github.com/Nikhil-Rao20/Long_Tail' },
-      { label: 'Project page', href: 'https://nikhil-rao20.github.io/cxr-lt/' },
-      { label: 'BibTeX', href: 'https://scholar.googleusercontent.com/scholar.bib?q=info:v5kkwUYqSfoJ:scholar.google.com/&output=citation&scisdr=CjzT8Uj5EMKY-mnWEXU:ADi0EEUAAAAAadTQCXXtm83SbzNRavFdYk5_2TA&scisig=ADi0EEUAAAAAadTQCfdaZ57JY45QsSNI3byqcys&scisf=4&ct=citation&cd=-1&hl=en' },
+      { label: 'Project page', href: '/cxr-lt/' },
+      { label: 'BibTeX', href: '/bib/long-tail-cxr-loss-design.bib' },
     ],
   },
   {
@@ -183,7 +192,7 @@ const PREPRINTS: Pub[] = [
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/pdf/2604.03349' },
       { label: 'Medium', href: 'https://medium.com/@nikhil-rao-20/yolov11-explained-next-level-object-detection-with-enhanced-speed-and-accuracy-2dbe2d376f71' },
-      { label: 'BibTeX', href: 'https://scholar.googleusercontent.com/scholar.bib?q=info:4ZDiBsdFBI4J:scholar.google.com/&output=citation&scisdr=Cl8uoyH1EMKY-iWJck4:AFtJQiwAAAAAaZiPak5URSy_Dr9Tyhc5vpgoVX0&scisig=AFtJQiwAAAAAaZiParsG88r9cG-kpKNWhunI9Os&scisf=4&ct=citation&cd=-1&hl=en' },
+      { label: 'BibTeX', href: '/bib/yolov11-architecture-explained.bib' },
     ],
   },
   {
@@ -195,7 +204,7 @@ const PREPRINTS: Pub[] = [
     authors: <>{ME}, Sidharth Pancholi</>,
     links: [
       { label: 'TechRxiv', href: 'https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.176231563.32545081' },
-      { label: 'BibTeX', href: 'https://scholar.googleusercontent.com/scholar.bib?q=info:d2Rq4lbMYOcJ:scholar.google.com/&output=citation&scisdr=Cob7vX5CEI68-cBqP_o:AIL1Nv4AAAAAaxJsJ_r780gBdpt0yVk2XU9mkp8&scisig=AIL1Nv4AAAAAaxJsJ0I_z46iNiD_IazztqDs9bg&scisf=4&ct=citation&cd=-1&hl=en' },
+      { label: 'BibTeX', href: '/bib/alzheimers-mri-xai-survey.bib' },
     ],
   },
 ];
@@ -236,12 +245,12 @@ function PubList({ pubs }: { pubs: Pub[] }) {
       {pubs.map((p) => (
         <li className="res-pub" key={p.title}>
           <div className="res-thumb">
-            <img loading="lazy" decoding="async" width="320" height="236" src={IMG + p.img} alt={p.alt} />
+            <img loading="lazy" decoding="async" width="320" height="236" src={(IMG + p.img).replace(/\.(png|jpe?g)$/, '.webp')} alt={p.alt} />
           </div>
           <div className="res-body">
             <p className="res-venue">{p.venue}</p>
             <p className="res-title">
-              {p.href ? <a href={p.href} target="_blank" rel="noopener">{p.title}</a> : p.title}
+              {p.href ? <a href={p.href} {...newTab(p.href)}>{p.title}</a> : p.title}
             </p>
             <p className="res-authors">{p.authors}</p>
             {p.venueFull && <p className="res-venue-full">{p.venueFull}</p>}
@@ -249,7 +258,7 @@ function PubList({ pubs }: { pubs: Pub[] }) {
             {p.links && p.links.length > 0 && (
               <div className="res-links">
                 {p.links.map((l) => (
-                  <a key={l.label} className="res-link" href={l.href} target="_blank" rel="noopener" aria-label={`${l.label}: ${p.title}`}>{l.label}</a>
+                  <a key={l.label} className="res-link" href={l.href} {...newTab(l.href)} aria-label={`${l.label}: ${p.title}`}>{l.label}</a>
                 ))}
               </div>
             )}
@@ -290,7 +299,7 @@ export function Research() {
          <div className="col-sm-12">
                   <h1>Research</h1>
                   <p>
-                     This page collects my current research publications and preprints across computer vision, medical imaging, multimodal learning, and clinically oriented deep learning.
+                     I'm Nikhil Rao (Nikhileswara Rao Sulake). This page collects my research publications and preprints across computer vision, medical imaging, multimodal learning and clinically oriented deep learning, including papers in Medical Image Analysis, MICCAI 2026, ICRA 2026 and IEEE GCON 2026.
                   </p>
                   <ResearchProfiles variant="text" />
 

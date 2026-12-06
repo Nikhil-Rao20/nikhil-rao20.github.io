@@ -9,26 +9,37 @@
   <meta name="googlebot" content="index, follow">
   
   <!-- Primary Meta Tags -->
-  <title>Loss Design and Architecture Selection | Nikhileswara Rao Sulake</title>
+  <title>Long-Tailed Chest X-Ray Classification | Nikhil Rao Sulake</title>
   <meta name="title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification">
-  <meta name="description" content="Systematic evaluation of loss functions, CNN architectures and post-training strategies for long-tailed multi-label CXR classification. 5th place of 68 teams in the CXR-LT 2026 Challenge (ISBI 2026) with 0.3950 mAP. ConvNeXt-Large + LDAM-DRW achieves 0.5220 mAP on development set.">
+  <meta name="description" content="Nikhileswara Rao Sulake's CXR-LT 2026 study: LDAM-DRW with ConvNeXt-Large reaches 0.5220 dev mAP; 5th of 68 teams (0.3950 test mAP) at ISBI 2026.">
   <meta name="keywords" content="CXR-LT, Chest X-ray, Long-tailed Classification, Multi-label Learning, Deep Learning, Class Imbalance, LDAM-DRW, ConvNeXt, Medical Imaging, Nikhileswara Rao Sulake, Nikhil Rao">
   <meta name="author" content="Nikhileswara Rao Sulake">
   <meta name="creator" content="Nikhileswara Rao Sulake">
   <meta name="publisher" content="Nikhileswara Rao Sulake">
   
+  <!-- Google Scholar (Highwire Press) -->
+  <meta name="citation_title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification">
+  <meta name="citation_author" content="Sulake, Nikhileswara Rao">
+  <meta name="citation_publication_date" content="2026/03/04">
+  <meta name="citation_technical_report_institution" content="arXiv">
+  <meta name="citation_technical_report_number" content="arXiv:2603.02294">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2603.02294">
+  <meta name="citation_abstract_html_url" content="https://nikhil-rao20.github.io/cxr-lt/">
+  <meta name="citation_language" content="en">
+
   <!-- Canonical URL -->
   <link rel="canonical" href="https://nikhil-rao20.github.io/cxr-lt/">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Nikhileswara Rao Sulake - Research">
+  <meta property="og:site_name" content="Nikhileswara Rao Sulake">
   <meta property="og:url" content="https://nikhil-rao20.github.io/cxr-lt/">
-  <meta property="og:title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification">
+  <meta property="og:title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification | Nikhil Rao Sulake">
   <meta property="og:description" content="Systematic evaluation of loss functions and architectures for long-tailed CXR classification. 5th place of 68 teams in the CXR-LT 2026 Challenge (ISBI 2026).">
   <meta property="og:image" content="https://nikhil-rao20.github.io/cxr-lt/media/cxr-lt-qualitative.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1776">
+  <meta property="og:image:height" content="949">
   <meta property="og:image:alt" content="Class activation maps on chest X-ray images">
   <meta property="og:locale" content="en_US">
   <meta property="article:author" content="https://nikhil-rao20.github.io/">
@@ -41,11 +52,12 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nikhil-rao20.github.io/cxr-lt/">
-  <meta name="twitter:title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification">
+  <meta name="twitter:title" content="Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification | Nikhil Rao Sulake">
   <meta name="twitter:description" content="Systematic evaluation of loss functions and architectures for long-tailed CXR classification. 5th place of 68 teams in the CXR-LT 2026 Challenge (ISBI 2026).">
   <meta name="twitter:image" content="https://nikhil-rao20.github.io/cxr-lt/media/cxr-lt-qualitative.png">
   <meta name="twitter:image:alt" content="Class activation maps on chest X-ray images">
-  <meta name="twitter:creator" content="@nikhil_rao20">
+  <meta name="twitter:site" content="@s_rao80798">
+  <meta name="twitter:creator" content="@s_rao80798">
   
   <!-- Theme and Mobile -->
   <meta name="theme-color" content="#363636">
@@ -56,8 +68,10 @@
   <meta name="application-name" content="CXR-LT Research">
   
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="./media/favicon.png">
-  <link rel="apple-touch-icon" href="./media/favicon.png">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon/android-icon-48x48.png">
+  <link rel="apple-touch-icon" href="/favicon/apple-icon-180x180.png">
+  <link rel="describedby" type="text/markdown" href="/llms.txt" title="Profile for AI assistants">
   
   <!-- Preconnect for Performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,68 +102,121 @@
   </script>
   
   <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
+  <script type="application/ld+json" data-author-jsonld>
   {
     "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification",
-    "description": "Systematic evaluation of loss functions, CNN architectures and post-training strategies for long-tailed multi-label CXR classification on the CXR-LT 2026 benchmark.",
-    "image": "https://nikhil-rao20.github.io/cxr-lt/media/cxr-lt-qualitative.png",
-    "datePublished": "2026-03-04",
-    "author": {
-      "@type": "Person",
-      "name": "Nikhileswara Rao Sulake",
-      "url": "https://nikhil-rao20.github.io",
-      "sameAs": [
-        "https://github.com/Nikhil-Rao20",
-        "https://linkedin.com/in/nikhileswara-rao-sulake/"
-      ],
-      "affiliation": {
-        "@type": "Organization",
-        "name": "RGUKT Nuzvid"
-      }
-    },
-    "publisher": {
-      "@type": "Person",
-      "name": "Nikhileswara Rao Sulake",
-      "url": "https://nikhil-rao20.github.io"
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://nikhil-rao20.github.io/cxr-lt/"
-    },
-    "keywords": ["chest x-ray", "long-tailed classification", "multi-label learning", "deep learning", "class imbalance", "LDAM-DRW", "ConvNeXt"],
-    "about": {
-      "@type": "Thing",
-      "name": "Medical Image Classification"
-    },
-    "isAccessibleForFree": true,
-    "inLanguage": "en"
-  }
-  </script>
-  
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://nikhil-rao20.github.io/"
+        "@type": [
+          "ScholarlyArticle",
+          "Article"
+        ],
+        "@id": "https://nikhil-rao20.github.io/cxr-lt/#article",
+        "headline": "Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification",
+        "name": "Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification",
+        "abstract": "Long-tailed class distributions pose a significant challenge for multi-label chest X-ray (CXR) classification, where rare but clinically important findings are severely underrepresented. This work presents a systematic empirical evaluation of loss functions, CNN backbone architectures and post-training strategies on the CXR-LT 2026 benchmark, comprising approximately 143K images with 30 disease labels from PadChest. LDAM with deferred re-weighting (LDAM-DRW) consistently outperforms standard BCE and asymmetric losses for rare class recognition. ConvNeXt-Large achieves the best single-model performance with 0.5220 mAP and 0.3765 F1 on the development set, while classifier re-training and test-time augmentation further improve ranking metrics. On the official test leaderboard the submission achieved 0.3950 mAP, ranking 5th among 68 participating teams with a total of 1528 submissions.",
+        "author": [
+          {
+            "@id": "https://nikhil-rao20.github.io/#person",
+            "@type": "Person",
+            "name": "Nikhileswara Rao Sulake",
+            "alternateName": "Nikhil Rao",
+            "url": "https://nikhil-rao20.github.io/"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "arXiv",
+          "url": "https://arxiv.org/"
+        },
+        "datePublished": "2026-03-04",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://nikhil-rao20.github.io/cxr-lt/media/cxr-lt-qualitative.png",
+          "width": 1776,
+          "height": 949
+        },
+        "url": "https://nikhil-rao20.github.io/cxr-lt/",
+        "sameAs": [
+          "https://arxiv.org/abs/2603.02294"
+        ],
+        "identifier": "arXiv:2603.02294",
+        "keywords": [
+          "chest x-ray",
+          "long-tailed classification",
+          "multi-label learning",
+          "deep learning",
+          "class imbalance",
+          "LDAM-DRW",
+          "ConvNeXt",
+          "CXR-LT 2026"
+        ],
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Medical Image Classification"
+          },
+          {
+            "@type": "Thing",
+            "name": "CXR-LT 2026 Challenge"
+          }
+        ],
+        "isAccessibleForFree": true,
+        "mainEntityOfPage": "https://nikhil-rao20.github.io/cxr-lt/",
+        "inLanguage": "en"
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Research",
-        "item": "https://nikhil-rao20.github.io/research/"
+        "@type": "WebPage",
+        "@id": "https://nikhil-rao20.github.io/cxr-lt/#webpage",
+        "url": "https://nikhil-rao20.github.io/cxr-lt/",
+        "name": "Long-Tailed Chest X-Ray Classification | Nikhil Rao Sulake",
+        "description": "Nikhileswara Rao Sulake's CXR-LT 2026 study: LDAM-DRW with ConvNeXt-Large reaches 0.5220 dev mAP; 5th of 68 teams (0.3950 test mAP) at ISBI 2026.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://nikhil-rao20.github.io/#website"
+        },
+        "about": {
+          "@id": "https://nikhil-rao20.github.io/cxr-lt/#article"
+        },
+        "mainEntity": {
+          "@id": "https://nikhil-rao20.github.io/cxr-lt/#article"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://nikhil-rao20.github.io/cxr-lt/media/cxr-lt-qualitative.png",
+          "width": 1776,
+          "height": 949
+        },
+        "breadcrumb": {
+          "@id": "https://nikhil-rao20.github.io/cxr-lt/#breadcrumb"
+        },
+        "author": {
+          "@id": "https://nikhil-rao20.github.io/#person"
+        }
       },
       {
-        "@type": "ListItem",
-        "position": 3,
-        "name": "CXR-LT",
-        "item": "https://nikhil-rao20.github.io/cxr-lt/"
+        "@type": "BreadcrumbList",
+        "@id": "https://nikhil-rao20.github.io/cxr-lt/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://nikhil-rao20.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Research",
+            "item": "https://nikhil-rao20.github.io/research/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "CXR-LT",
+            "item": "https://nikhil-rao20.github.io/cxr-lt/"
+          }
+        ]
       }
     ]
   }

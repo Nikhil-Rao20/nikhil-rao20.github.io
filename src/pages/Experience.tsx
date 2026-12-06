@@ -62,7 +62,7 @@ const ACADEMIC: Role[] = [
     alt: 'IIT Kharagpur logo: blue gear-edged seal with a tree rising from an open book and the year 1951',
     role: 'Summer Intern and Research Collaborator',
     advisors: <><a href="https://sites.google.com/site/smandalbiomed/home" {...ext}>Dr. Subhamoy Mandal</a> and <a href="https://www.linkedin.com/in/partha-acharya-b7664b11/" {...ext}>Mr. Partha Acharya</a></>,
-    did: <>Real-time 3D <a href="/lung-digital-twin/">lung digital twin</a> from a wearable ECG lead (MICCAI 2026, main conference) and <a href="/taru-net/">TARU-Net</a> for lung CT segmentation and 3D reconstruction (under review, SPIE JMI).</>,
+    did: <>Real-time 3D <a href="/lung-digital-twin/">lung digital twin</a> from a wearable ECG lead (MICCAI 2026, main conference) and <a href="/taru-net/coming-soon.html">TARU-Net</a> for lung CT segmentation and 3D reconstruction (under review, SPIE JMI).</>,
     dates: 'May 2025', current: true,
   },
   {
@@ -78,7 +78,7 @@ const ACADEMIC: Role[] = [
     alt: 'IISER Thiruvananthapuram logo: blue and black curved lines forming a stylized fish shape between the words IISER and THIRUVANANTHAPURAM',
     role: 'Research Collaborator',
     advisors: <a href="https://www.iisertvm.ac.in/faculty/rajisusanmathew" {...ext}>Asst. Prof. Raji Susan Mathew</a>,
-    did: 'Thyroid nodule segmentation in ultrasound, with a quantitative comparison of U-Net family models and loss functions.',
+    did: <><a href="/articles/thyroid.html">Thyroid nodule segmentation in ultrasound</a>, with a quantitative comparison of U-Net family models and loss functions.</>,
     dates: 'Apr 2024 – Sep 2024',
   },
 ];
@@ -102,7 +102,7 @@ const INDUSTRY: Role[] = [
     org: 'CoreAI Technologies', logo: 'coreai.png',
     alt: 'CoreAI Technologies logo: the word Core in dark red followed by AI in a circular badge',
     role: 'AI Research Engineer',
-    did: 'Deep learning for brain MRI based Alzheimer’s disease classification, and a presentation on brain MRI acquisition theory.',
+    did: <>Deep learning for brain MRI based Alzheimer’s disease classification, which grew into a <a href="https://doi.org/10.36227/techrxiv.176231563.32545081" target="_blank" rel="noopener">survey preprint</a>, and a presentation on brain MRI acquisition theory.</>,
     dates: 'Jan 2025 – Mar 2025',
   },
   {
@@ -134,7 +134,7 @@ function Ledger({ title, roles }: { title: string; roles: Role[] }) {
       <ul className="xp-list">
         {roles.map((r) => (
           <li className="xp-role" key={r.org + r.role}>
-            <div className="xp-logo"><img loading="lazy" decoding="async" src={r.logo.startsWith('/') ? r.logo : IMG + r.logo} alt={r.alt} /></div>
+            <div className="xp-logo"><img loading="lazy" decoding="async" src={(r.logo.startsWith('/') ? r.logo : IMG + r.logo).replace(/\.png$/, '.webp')} alt={r.alt} /></div>
             <div className="xp-body">
               <div className="xp-top">
                 <div>
@@ -159,6 +159,11 @@ export function Experience() {
       <div className="spacer-div-3 hidden-xs"></div>
       <div id="main-container" className="container xp-page">
         <h1>Professional Experience</h1>
+        <p className="exp-lead">
+          Research and engineering roles of Nikhil Rao (Nikhileswara Rao Sulake): currently with TANUH AI CoE (IISc Bangalore),
+          Johns Hopkins University (BodyMaps), MBZUAI and IIT Kharagpur, and founder of Fidena Imaging; earlier at Stanford Medicine,
+          Khalifa University, Harvard Medical School and IISER Thiruvananthapuram, and in industry at Neural Nurture, CoreAI and Parabola9.
+        </p>
         <Ledger title="Academic Collaborations" roles={ACADEMIC} />
         <Ledger title="Industry Experience" roles={INDUSTRY} />
         <Ledger title="Extra-Curricular" roles={EXTRA} />

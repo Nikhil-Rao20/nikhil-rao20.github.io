@@ -3,33 +3,151 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="index, follow">
-  <meta name="description" content="ECG-Free Echo studies cardiac timing extraction from echocardiography without ECG traces, using signal processing and machine learning methods by Nikhileswara Rao Sulake.">
-  <meta name="keywords" content="ECG-Free Echo, echocardiography, cardiac timing, medical imaging, signal extraction, machine learning, Nikhileswara Rao Sulake, heart ultrasound, clinical AI">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <title>ECG-Free Cardiac Phase Detection | Nikhil Rao Sulake</title>
+  <meta name="description" content="Nikhileswara Rao Sulake et al. (ASMUS, MICCAI 2026): a speckle-transparent intensity proxy finds ED/ES frames without ECG, 1.0-frame median error on CAMUS.">
+  <meta name="keywords" content="ECG-free cardiac phase detection, echocardiography, end-diastole, end-systole, speckle, CAMUS, EchoNet-Dynamic, ASMUS, MICCAI 2026, Nikhileswara Rao Sulake, Nikhil Rao">
+  <meta name="author" content="Nikhileswara Rao Sulake, Sai Manikanta Eswar Machara, Sivaji Retta, Iyyakutti Iyappan Ganapathi, Muhammad Owais, Irfan Hussain">
   <link rel="canonical" href="https://nikhil-rao20.github.io/ecg-free-echo/">
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="ECG-Free Echo: Cardiac Timing from Echocardiography">
-  <meta property="og:description" content="Cardiac timing extraction from echocardiography without ECG traces using machine learning and signal analysis.">
-  <meta property="og:url" content="https://nikhil-rao20.github.io/ecg-free-echo/">
-  <meta property="og:site_name" content="Nikhileswara Rao Sulake">
-  <title>ECG-Free Echo | Nikhileswara Rao Sulake</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <!-- Google Scholar (Highwire Press) -->
+  <meta name="citation_title" content="Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection">
+  <meta name="citation_author" content="Sulake, Nikhileswara Rao">
+  <meta name="citation_author" content="Machara, Sai Manikanta Eswar">
+  <meta name="citation_author" content="Retta, Sivaji">
+  <meta name="citation_author" content="Ganapathi, Iyyakutti Iyappan">
+  <meta name="citation_author" content="Owais, Muhammad">
+  <meta name="citation_author" content="Hussain, Irfan">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="ASMUS Workshop, MICCAI 2026">
+  <meta name="citation_abstract_html_url" content="https://nikhil-rao20.github.io/ecg-free-echo/">
+  <meta name="citation_language" content="en">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Nikhileswara Rao Sulake">
+  <meta property="og:url" content="https://nikhil-rao20.github.io/ecg-free-echo/">
+  <meta property="og:title" content="Speckle-Aware ECG-Free Cardiac Phase Detection (ASMUS, MICCAI 2026) | Nikhil Rao Sulake">
+  <meta property="og:description" content="Simple speckle-transparent intensity proxies beat complex multi-proxy pipelines for ECG-free ED/ES detection on 1,000 CAMUS and 10,030 EchoNet-Dynamic sequences.">
+  <meta property="og:image" content="https://nikhil-rao20.github.io/ecg-free-echo/media/ecg-free-echo-overview.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="652">
+  <meta property="og:image:alt" content="Overview of ECG-free cardiac timing: datasets, speckle-structural signal extraction, adaptive proxy selection and phase-detection evaluation.">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:author" content="https://nikhil-rao20.github.io/">
+  <meta property="article:published_time" content="2026">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="Echocardiography">
+  <meta property="article:tag" content="Cardiac Phase Detection">
+  <meta property="article:tag" content="Ultrasound">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@s_rao80798">
+  <meta name="twitter:creator" content="@s_rao80798">
+  <meta name="twitter:title" content="Speckle-Aware ECG-Free Cardiac Phase Detection (ASMUS, MICCAI 2026) | Nikhil Rao Sulake">
+  <meta name="twitter:description" content="Simple speckle-transparent intensity proxies beat complex multi-proxy pipelines for ECG-free ED/ES detection on 1,000 CAMUS and 10,030 EchoNet-Dynamic sequences.">
+  <meta name="twitter:image" content="https://nikhil-rao20.github.io/ecg-free-echo/media/ecg-free-echo-overview.webp">
+  <meta name="twitter:image:alt" content="Overview of ECG-free cardiac timing: datasets, speckle-structural signal extraction, adaptive proxy selection and phase-detection evaluation.">
+
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon/android-icon-48x48.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../paper-template/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
   <link rel="stylesheet" href="../paper-template/css/index.css">
-  <link rel="icon" href="../favicon/favicon.ico">
   <link rel="describedby" type="text/markdown" href="/llms.txt" title="Profile for AI assistants">
-  <script type="application/ld+json" data-author-jsonld>{"@context":"https://schema.org","@type":"WebPage","name":"ECG-Free Echo","url":"https://nikhil-rao20.github.io/ecg-free-echo/","description":"ECG-Free Echo studies cardiac timing extraction from echocardiography without ECG traces, using signal processing and machine learning methods by Nikhileswara Rao Sulake.","inLanguage":"en","isPartOf":{"@id":"https://nikhil-rao20.github.io/#website"},"author":{"@type":"Person","@id":"https://nikhil-rao20.github.io/#person","name":"Nikhileswara Rao Sulake","alternateName":"Nikhil Rao","url":"https://nikhil-rao20.github.io/"}}</script>
-  <meta property="og:image" content="https://nikhil-rao20.github.io/og.png">
-  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .tldr { background: #f5f7fa; border-left: 4px solid #3273dc; padding: 1rem 1.25rem; border-radius: 6px; }
+    .paper-figure { margin: 0 auto; text-align: center; }
+    .paper-figure img { max-width: 100%; height: auto; border-radius: 6px; }
+    .paper-figure figcaption { color: #555; font-size: 0.95rem; margin-top: 0.5rem; text-align: left; }
+    .table-container { margin-bottom: 0.75rem; }
+    .content pre, .content pre code { white-space: pre-wrap; word-break: break-word; overflow-x: auto; }
+    .publication-links .button { margin: 0.2rem; }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.navbar-burger').forEach(function (burger) {
+        burger.addEventListener('click', function () {
+          var open = burger.classList.toggle('is-active');
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          document.querySelectorAll('.navbar-menu').forEach(function (menu) { menu.classList.toggle('is-active', open); });
+        });
+      });
+    });
+  </script>
+  <script type="application/ld+json" data-author-jsonld>
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["ScholarlyArticle", "Article"],
+        "@id": "https://nikhil-rao20.github.io/ecg-free-echo/#article",
+        "headline": "Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection",
+        "name": "Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection",
+        "abstract": "Accurate identification of end-diastole (ED) and end-systole (ES) in echocardiography is essential for cardiac assessment, but electrocardiographic synchronization is frequently unavailable in point-of-care and retrospective settings. A common hypothesis in ECG-free timing research is that incorporating optical flow, Hilbert envelope analysis, and multi-proxy averaging inherently improves accuracy over simple intensity-based methods. This study systematically tests this assumption on 1,000 CAMUS sequences and 10,030 EchoNet-Dynamic videos. We introduce a speckle-transparent proxy operating on the Gaussian-decomposed structural B-mode component and establish a formal random detector baseline (approximately T/3 frames). The high-complexity configuration achieves a median ED error of 9.0 frames on CAMUS, whereas both the minimal-adaptive and speckle-transparent configurations achieve 1.0 frame. Optical flow error doubles across speckle-SNR tertiles, identifying speckle as a key interference mechanism. These findings support physically motivated simplicity for ECG-free cardiac timing.",
+        "author": [
+          {"@id": "https://nikhil-rao20.github.io/#person", "@type": "Person", "name": "Nikhileswara Rao Sulake", "alternateName": "Nikhil Rao", "url": "https://nikhil-rao20.github.io/"},
+          {"@type": "Person", "name": "Sai Manikanta Eswar Machara"},
+          {"@type": "Person", "name": "Sivaji Retta"},
+          {"@type": "Person", "name": "Iyyakutti Iyappan Ganapathi"},
+          {"@type": "Person", "name": "Muhammad Owais"},
+          {"@type": "Person", "name": "Irfan Hussain"}
+        ],
+        "datePublished": "2026",
+        "isPartOf": {"@type": "CreativeWorkSeries", "name": "ASMUS Workshop, MICCAI 2026"},
+        "image": {"@type": "ImageObject", "url": "https://nikhil-rao20.github.io/ecg-free-echo/media/ecg-free-echo-overview.webp", "width": 1400, "height": 652},
+        "url": "https://nikhil-rao20.github.io/ecg-free-echo/",
+        "keywords": ["Echocardiography", "Cardiac phase detection", "ECG-free timing", "Speckle decomposition"],
+        "mainEntityOfPage": "https://nikhil-rao20.github.io/ecg-free-echo/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://nikhil-rao20.github.io/ecg-free-echo/#webpage",
+        "url": "https://nikhil-rao20.github.io/ecg-free-echo/",
+        "name": "ECG-Free Cardiac Phase Detection | Nikhil Rao Sulake",
+        "description": "Nikhileswara Rao Sulake et al. (ASMUS, MICCAI 2026): a speckle-transparent intensity proxy finds ED/ES frames without ECG, 1.0-frame median error on CAMUS.",
+        "inLanguage": "en",
+        "isPartOf": {"@id": "https://nikhil-rao20.github.io/#website"},
+        "about": {"@id": "https://nikhil-rao20.github.io/ecg-free-echo/#article"},
+        "mainEntity": {"@id": "https://nikhil-rao20.github.io/ecg-free-echo/#article"},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": "https://nikhil-rao20.github.io/ecg-free-echo/media/ecg-free-echo-overview.webp", "width": 1400, "height": 652},
+        "breadcrumb": {"@id": "https://nikhil-rao20.github.io/ecg-free-echo/#breadcrumb"},
+        "author": {"@id": "https://nikhil-rao20.github.io/#person"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://nikhil-rao20.github.io/ecg-free-echo/#breadcrumb",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nikhil-rao20.github.io/"},
+          {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://nikhil-rao20.github.io/research/"},
+          {"@type": "ListItem", "position": 3, "name": "ECG-Free Echo", "item": "https://nikhil-rao20.github.io/ecg-free-echo/"}
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
 <nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" tabindex="0">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
   <div class="navbar-menu">
     <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
-      <a class="navbar-item" href="/"><span class="icon"><i class="fas fa-home"></i></span></a>
+      <a class="navbar-item" href="/"><span class="icon"><i class="fas fa-home" aria-hidden="true"></i></span><span>Home</span></a>
+      <a class="navbar-item" href="/research/">Research</a>
+      <a class="navbar-item" href="/projects/">Projects</a>
       <div class="navbar-item has-dropdown is-hoverable">
         <a class="navbar-link">More Research</a>
         <div class="navbar-dropdown">
@@ -46,22 +164,161 @@
 
 <section class="hero">
   <div class="hero-body">
-    <div class="container is-max-desktop has-text-centered">
-      <h1 class="title is-1 publication-title">ECG-Free Echo</h1>
-      <p class="subtitle is-3" style="margin-top: 2rem;">Cardiac Timing from Echocardiography Without ECG</p>
-      <div class="content is-medium" style="max-width: 900px; margin: 2rem auto 0; text-align: left;">
-        <p>This project studies whether cardiac timing can be estimated directly from echocardiography videos without relying on ECG traces. The work is motivated by practical clinical settings where ECG may be unavailable or noisy.</p>
-        <p><strong>Paper:</strong> Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection<br><strong>Authors:</strong> <strong>Nikhileswara Rao Sulake</strong>, Sai Manikanta Eswar Machara, Sivaji Retta, Iyyakutti Iyappan Ganapathi, Muhammad Owais, Irfan Hussain<br><strong>Venue:</strong> ASMUS Workshop, MICCAI 2026 (accepted)</p>
-        <p><a href="https://github.com/Nikhil-Rao20/ECG_Free_Echo">Code on GitHub</a> · <a href="/research/">All publications by Nikhileswara Rao Sulake</a></p>
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://nikhil-rao20.github.io/"><strong>Nikhileswara Rao Sulake</strong></a><sup>1</sup>,</span>
+            <span class="author-block">Sai Manikanta Eswar Machara<sup>1</sup>,</span>
+            <span class="author-block">Sivaji Retta<sup>1</sup>,</span>
+            <span class="author-block">Iyyakutti Iyappan Ganapathi<sup>2</sup>,</span>
+            <span class="author-block">Muhammad Owais<sup>2</sup>,</span>
+            <span class="author-block">Irfan Hussain<sup>2*</sup></span>
+          </div>
+          <div class="is-size-6 publication-authors" style="margin-top: 0.75rem;">
+            <span class="author-block"><sup>1</sup>Rajiv Gandhi University of Knowledge Technologies, Nuzvid, Andhra Pradesh, India</span><br>
+            <span class="author-block"><sup>2</sup>Khalifa University Center for Autonomous Robotic Systems (KU-CARS), Khalifa University, UAE</span><br>
+            <span class="author-block is-size-7">*Corresponding author</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <span class="tag is-info is-medium">ASMUS Workshop &middot; MICCAI 2026</span>
+          </div>
+          <div class="publication-links" style="margin-top: 1rem;">
+            <a href="https://github.com/Nikhil-Rao20/ECG_Free_Echo" class="external-link button is-normal is-rounded is-dark" rel="noopener">
+              <span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span>
+            </a>
+            <a href="#bibtex" class="button is-normal is-rounded is-dark">
+              <span class="icon"><i class="fas fa-quote-right" aria-hidden="true"></i></span><span>BibTeX</span>
+            </a>
+            <a href="/research/" class="button is-normal is-rounded is-light">
+              <span class="icon"><i class="fas fa-list" aria-hidden="true"></i></span><span>All publications</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <div class="tldr content">
+      <p><strong>TL;DR.</strong> This ASMUS Workshop (MICCAI 2026) paper by Nikhileswara Rao Sulake and colleagues tests whether more complex signal processing improves ECG-free detection of end-diastole (ED) and end-systole (ES) frames in echocardiography. On 1,000 CAMUS sequences and 10,030 EchoNet-Dynamic videos, a simple speckle-transparent intensity proxy, computed on the Gaussian-smoothed structural B-mode component, reaches a median ED error of 1.0 frame on CAMUS and 4.0 frames on EchoNet-Dynamic, against 9.0 frames for a high-complexity multi-proxy pipeline, and runs at 0.19&nbsp;s per sequence on a standard CPU.</p>
+    </div>
+    <figure class="paper-figure" style="margin-top: 1.5rem;">
+      <img src="./media/ecg-free-echo-overview.webp" width="1400" height="652" fetchpriority="high" alt="Overview diagram: EchoNet-Dynamic and CAMUS echo datasets feed a signal-extraction stage that decomposes B-mode frames into structural and speckle components; area and intensity proxies succeed while Hilbert-envelope and optical-flow proxies fail under speckle; adaptive proxy selection and signal conditioning lead to evaluation of ED/ES phase detection against a random baseline.">
+      <figcaption><strong>Fig. 1.</strong> Complexity bias in ECG-free cardiac timing. High-complexity multi-proxy architectures fail due to coherent speckle interference, while isolating the structural B-mode component to extract a simple, monotonic intensity proxy reduces phase detection error across CAMUS and EchoNet-Dynamic.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="content has-text-justified">
+      <blockquote>
+        <p>Accurate identification of end-diastole (ED) and end-systole (ES) in echocardiography is essential for cardiac assessment, but electrocardiographic synchronization is frequently unavailable in point-of-care and retrospective settings. A common hypothesis in ECG-free timing research is that incorporating optical flow, Hilbert envelope analysis, and multi-proxy averaging inherently improves accuracy over simple intensity-based methods. This study systematically tests this assumption on 1,000 CAMUS sequences and 10,030 EchoNet-Dynamic videos. We introduce a speckle-transparent proxy operating on the Gaussian-decomposed structural B-mode component and establish a formal random detector baseline (&asymp;&nbsp;T/3 frames). The high-complexity configuration achieves a median ED error of 9.0 frames on CAMUS, whereas both the minimal-adaptive and speckle-transparent configurations achieve 1.0 frame. Optical flow error doubles across speckle-SNR tertiles, identifying speckle as a key interference mechanism. These findings support physically motivated simplicity for ECG-free cardiac timing.</p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Method overview</h2>
+    <div class="content has-text-justified">
+      <p>Point-of-care ultrasound, wearables and retrospective databanks often lack a concurrent ECG, so ED and ES frames must be found from the echo video itself. Existing ECG-free methods range from simple intensity or cavity-area tracking to dense optical flow, multi-proxy fusion, Hilbert envelopes and deep networks. B-mode images are coherent interference patterns, and speckle can decorrelate independently of true tissue motion, which breaks the brightness-constancy assumption behind many motion trackers. The paper therefore compares six pre-specified configurations under identical inputs and settings, without configuration-specific tuning, so that differences reflect the extraction mechanism rather than tuning effort.</p>
+      <ul>
+        <li><strong>Speckle-transparent extraction.</strong> Each frame is split into a structural component, obtained by Gaussian low-pass filtering (&sigma;&nbsp;=&nbsp;2.0 pixels, just above the typical 1&ndash;3 pixel speckle coherence length), and a speckle residual. Proxies are computed only on the structural component. Varying &sigma; from 1.0 to 3.0 changed the median timing error by at most one frame.</li>
+        <li><strong>Proxies.</strong> The intensity proxy is the mean brightness inside a central circular region of interest (radius 0.25&nbsp;&middot;&nbsp;min(H,&nbsp;W)), which falls as the dark blood pool expands in diastole; the area proxy is the proportion of pixels below the 30th brightness percentile. Dense optical-flow magnitude and Hilbert envelopes are evaluated for comparison.</li>
+        <li><strong>Six configurations.</strong> High-complexity (intensity, area, flow, edge and their Hilbert envelopes), reduced-complexity (intensity, area, edge with SNR selection), dual-proxy (intensity, area), minimal adaptive (quality-weighted intensity and area), speckle-transparent (structural intensity and area), and PASTA (speckle-transparent with Bayesian quality scoring and adaptive bandpass filtering).</li>
+        <li><strong>Detection and evaluation.</strong> Signals pass a 3-frame median filter and 7-frame Savitzky-Golay smoothing; ED and ES are found by prominence-based peak detection with systolic durations constrained to 80&ndash;600&nbsp;ms. On multi-beat EchoNet-Dynamic videos, <em>first-beat</em> error reflects deployment and <em>best-match</em> error isolates intrinsic timing precision. Results are compared with a formal random baseline (6.4 frames on CAMUS) using Wilcoxon signed-rank tests (&alpha;&nbsp;=&nbsp;0.01, Bonferroni-corrected) and 95% bootstrap confidence intervals.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Key results</h2>
+    <h3 class="title is-5">Median ED/ES error (frames) and within-tolerance accuracy</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable is-fullwidth is-narrow">
+        <thead>
+          <tr><th rowspan="2">Configuration</th><th colspan="4">CAMUS (n = 1,000, tolerance &le; 3)</th><th colspan="4">EchoNet-Dynamic (n = 10,030, tolerance &le; 5)</th></tr>
+          <tr><th>ED [CI]</th><th>% &le; 3</th><th>ES [CI]</th><th>% &le; 3</th><th>ED [CI]</th><th>% &le; 5</th><th>ES [CI]</th><th>% &le; 5</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Random baseline</td><td>6.4</td><td>&asymp;30%</td><td>6.4</td><td>&asymp;30%</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+          <tr><td>High-complexity</td><td>9.0 [8&ndash;9]</td><td>20.0%</td><td>13.0 [11&ndash;14]</td><td>22.7%</td><td>6.0 [6&ndash;6]</td><td>44.8%</td><td>7.0 [7&ndash;8]</td><td>41.2%</td></tr>
+          <tr><td>Reduced-complexity</td><td>8.0 [7&ndash;9]</td><td>31.0%</td><td>2.0 [1&ndash;3]</td><td>71.2%</td><td>6.0 [6&ndash;6]</td><td>46.0%</td><td>7.0 [6&ndash;7]</td><td>43.6%</td></tr>
+          <tr><td>Dual-proxy</td><td>3.0 [3&ndash;3.5]</td><td>53.1%</td><td>0.0 [0&ndash;1]</td><td>75.6%</td><td>5.0 [4&ndash;5]</td><td>57.9%</td><td>5.0 [5&ndash;6]</td><td>55.7%</td></tr>
+          <tr><td>Minimal adaptive</td><td>1.0 [1&ndash;2]</td><td>65.1%</td><td>0.0 [0&ndash;1]</td><td>77.4%</td><td>4.0 [4&ndash;4]</td><td>67.4%</td><td>4.0 [4&ndash;5]</td><td>65.8%</td></tr>
+          <tr><td><strong>Speckle-transparent</strong></td><td><strong>1.0 [1&ndash;2]</strong></td><td><strong>65.4%</strong></td><td><strong>0.0 [0&ndash;1]</strong></td><td><strong>77.8%</strong></td><td><strong>4.0 [4&ndash;4]</strong></td><td><strong>67.8%</strong></td><td><strong>4.0 [4&ndash;5]</strong></td><td><strong>66.2%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="is-size-7 has-text-grey">CIs are 95% bootstrap intervals. EchoNet-Dynamic numbers are best-match errors.</p>
+
+    <h3 class="title is-5" style="margin-top: 1.5rem;">Ablation of adaptive components on CAMUS (n = 1,000)</h3>
+    <div class="table-container">
+      <table class="table is-bordered is-striped is-hoverable is-fullwidth is-narrow">
+        <thead>
+          <tr><th>Ablation variant</th><th>ED median [CI]</th><th>ED &le; 3</th><th>ES median [CI]</th><th>ES &le; 3</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Intensity proxy only</td><td>2.0 [1&ndash;3]</td><td>64.5%</td><td>0.5 [0&ndash;1]</td><td>74.8%</td></tr>
+          <tr><td>Fixed 50/50 average</td><td>2.0 [1&ndash;3]</td><td>65.5%</td><td>1.0 [0&ndash;1]</td><td>75.0%</td></tr>
+          <tr><td>Minimal adaptive (full)</td><td>1.0 [1&ndash;2]</td><td>65.1%</td><td>0.0 [0&ndash;1]</td><td>77.4%</td></tr>
+          <tr><td><strong>Speckle-transparent</strong></td><td><strong>1.0 [1&ndash;2]</strong></td><td><strong>65.4%</strong></td><td>0.0 [0&ndash;1]</td><td><strong>77.8%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="content has-text-justified">
+      <p><strong>Speckle is the failure mechanism.</strong> The mean speckle signal-to-noise ratio (sSNR) across EchoNet-Dynamic is 0.98&nbsp;&plusmn;&nbsp;0.31, well below the Rayleigh speckle floor of 1.91. Splitting videos into equal sSNR tertiles, the optical-flow proxy's median ED error rises from about 7 frames in the low-speckle tertile to about 14 frames in the high-speckle tertile, while the intensity proxy's error stays stable across all tertiles.</p>
+      <p><strong>Simplicity wins, without overclaiming.</strong> The high-complexity configuration is worse than the random baseline on CAMUS, while minimal adaptive and speckle-transparent both reach 1.0 frame. Because their medians are identical and bootstrap CIs overlap, the authors read them as comparable rather than claiming a significant advantage for the decomposition alone. On EchoNet-Dynamic, the first-beat strategy gives an apparent median error of about 34 frames, but errors cluster at integer multiples of the cardiac cycle (about 30 and 60 frames), showing cycle-selection ambiguity rather than poor timing; the best-match error stays at 4 frames.</p>
+    </div>
+    <figure class="paper-figure" style="margin-top: 1.5rem;">
+      <img src="./media/ecg-free-echo-proxy-signals.webp" width="1400" height="634" loading="lazy" decoding="async" alt="Six echocardiogram frames from end-diastole (frame 1) to end-systole (frame 18) with the left-ventricle cavity outlined in green; below, the inverted intensity proxy decreases smoothly from ED to ES while the optical-flow magnitude shows several irregular spurious peaks.">
+      <figcaption><strong>Fig. 2.</strong> Proxy signals from a representative sequence. (a) The inverted mean-intensity proxy decreases smoothly and monotonically from ED to ES, giving unambiguous extrema. (b) Optical-flow magnitude shows multiple irregular, spurious peaks driven by speckle decorrelation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Contributions</h2>
+    <div class="content">
+      <ul>
+        <li><strong>Complexity bias and speckle failure.</strong> Elaborate multi-proxy algorithms underperform simple intensity methods and formal random baselines, with direct evidence linking the failure to speckle decorrelation.</li>
+        <li><strong>Speckle-transparent extraction.</strong> A parameter-free decomposition of B-mode frames that isolates the structural component before proxy extraction, keeping the strong performance of the minimal-adaptive configuration (median 1.0 frame on CAMUS, 4.0 frames on EchoNet-Dynamic).</li>
+        <li><strong>Robust evaluation and design principles.</strong> A first-beat/best-match paradigm that separates intrinsic timing accuracy from multi-beat cycle ambiguity, and design principles for ECG-free timing: prefer monotonic volumetric proxies such as mean intensity over differential velocity metrics, mitigate speckle structurally, gate adaptive filtering by signal quality (sSNR &gtrsim; 1.5), report best-match errors on multi-beat data, and always compare against random baselines.</li>
+      </ul>
+      <p>The method needs no GPU, which matters for point-of-care and embedded ultrasound systems. Nikhileswara Rao Sulake (Nikhil Rao) is the first author; the work was supported by the Center for Autonomous Robotic Systems at Khalifa University (KU-CARS). See <a href="/research/">all publications</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bibtex">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX</h2>
+    <pre><code>@inproceedings{sulake2026speckleaware,
+  title     = {Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection},
+  author    = {Sulake, Nikhileswara Rao and Machara, Sai Manikanta Eswar and Retta, Sivaji and Ganapathi, Iyyakutti Iyappan and Owais, Muhammad and Hussain, Irfan},
+  booktitle = {ASMUS Workshop, Medical Image Computing and Computer Assisted Intervention -- MICCAI 2026},
+  year      = {2026},
+  url       = {https://nikhil-rao20.github.io/ecg-free-echo/}
+}</code></pre>
   </div>
 </section>
 
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">
-      <p>Template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p>
+      <p><a href="/">Nikhileswara Rao Sulake (Nikhil Rao)</a> &middot; <a href="/">Home</a> &middot; <a href="/research/">Research</a> &middot; <a href="/experience/">Experience</a></p>
+      <p class="is-size-7">This website template is adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
     </div>
   </div>
 </footer>

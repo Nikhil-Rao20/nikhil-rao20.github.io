@@ -1,5 +1,9 @@
 {
  "name": "Nikhileswara Rao Sulake",
+ "short_name": "Nikhil Rao",
+ "start_url": "/",
+ "theme_color": "#222222",
+ "background_color": "#ffffff",
  "icons": [
   {
    "src": "/favicon/android-icon-36x36.png",

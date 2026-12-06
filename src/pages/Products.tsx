@@ -296,7 +296,7 @@ export function Products() {
     <div id="main-container" className="container products-page">
       <h1>Products</h1>
       <p className="products-lead">
-        I build AI products that are used in real clinical and public-health settings. Below are the three I lead:
+        I'm Nikhil Rao (Nikhileswara Rao Sulake), and I build AI products that are used in real clinical and public-health settings. Below are the three I lead:
         Fidena, my own company; Vaidyx, a multi-agent system for hospital tumour boards; and a document-forgery
         detector being deployed by India's National Health Authority.
       </p>

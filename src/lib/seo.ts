@@ -22,42 +22,50 @@ const PAGES: Record<RouteKey, PageSeo> = {
     pageType: 'ProfilePage',
   },
   'research': {
-    title: `Research and Publications | ${NAME}`,
+    title: `Research by ${NAME} (Nikhil Rao)`,
     description:
-      'Publications by Nikhileswara Rao Sulake in Medical Image Analysis, MICCAI 2026, ICRA and IEEE, plus research competitions and reviewing service.',
+      'Research by Nikhileswara Rao Sulake (Nikhil Rao): papers in Medical Image Analysis, MICCAI 2026, ICRA and IEEE on medical imaging and computer vision.',
     index: true,
     pageType: 'CollectionPage',
   },
   'experience': {
-    title: `Experience | ${NAME}`,
+    title: `Experience of ${NAME} (Nikhil Rao)`,
     description:
-      'Research and engineering roles of Nikhileswara Rao Sulake at Johns Hopkins, MBZUAI, TANUH (IISc), Khalifa University, Stanford Medicine and IIT Kharagpur.',
+      'Experience of Nikhil Rao (Nikhileswara Rao Sulake): AI roles at TANUH (IISc), Johns Hopkins, MBZUAI, Khalifa University, Stanford and IIT Kharagpur.',
     index: true,
     pageType: 'WebPage',
   },
   'cv': {
-    title: `CV | ${NAME}`,
+    title: `CV of ${NAME} (Nikhil Rao)`,
     description:
-      'Industry and academic CVs of Nikhileswara Rao Sulake: AI products, research experience and the full publication list, as PDFs.',
+      'CVs of Nikhileswara Rao Sulake (Nikhil Rao): industry and academic PDFs covering AI products, research roles, publications and awards.',
     index: true,
     pageType: 'WebPage',
   },
   'products': {
-    title: `Products: Fidena, Vaidyx, Forgery Detection | ${NAME}`,
+    title: `Fidena, Vaidyx and More: Products by Nikhil Rao Sulake`,
     description:
-      'Fidena, the on-premise medical-imaging data platform founded by Nikhileswara Rao Sulake, plus Vaidyx and the NHA document-forgery detector he leads at TANUH.',
+      'Fidena, founded by Nikhileswara Rao Sulake (Nikhil Rao), plus Vaidyx and the NHA document-forgery detector he leads at TANUH, IISc.',
     index: true,
     pageType: 'CollectionPage',
   },
   'projects': {
-    title: `Projects | ${NAME}`,
+    title: `Projects by ${NAME} (Nikhil Rao)`,
     description:
-      'Research and development projects by Nikhileswara Rao Sulake in medical imaging, object detection, document AI and computer vision.',
+      'Projects by Nikhileswara Rao Sulake (Nikhil Rao) in medical imaging, echocardiography, OCT, object detection, document AI and computer vision.',
     index: true,
     pageType: 'CollectionPage',
   },
   'gallery': { title: `Gallery | ${NAME}`, description: 'Photo gallery.', index: false, pageType: 'WebPage' },
   'not-found': { title: `Page not found | ${NAME}`, description: 'This page does not exist.', index: false, pageType: 'WebPage' },
+};
+
+const BREADCRUMB_NAMES: Partial<Record<RouteKey, string>> = {
+  research: 'Research',
+  experience: 'Experience',
+  cv: 'CV',
+  products: 'Products',
+  projects: 'Projects',
 };
 
 // Author lists in published order. The site owner is referenced by @id.
@@ -69,6 +77,7 @@ const PUBLICATIONS: {
   venueType: 'Periodical' | 'Event';
   date: string;
   url?: string;
+  page?: string; // project page on this site
   doi?: string;
 }[] = [
   {
@@ -93,6 +102,7 @@ const PUBLICATIONS: {
     venueType: 'Event',
     date: '2026',
     url: 'https://papers.miccai.org/miccai-2026/0280-Paper5574.html',
+    page: `${SITE_URL}/lung-digital-twin/`,
   },
   {
     headline: 'CIPS-Net: Text-Instructed Conditional Nucleus Instance Segmentation Network in Histopathology',
@@ -100,7 +110,7 @@ const PUBLICATIONS: {
     venue: 'COMPAYL Workshop, MICCAI 2026',
     venueType: 'Event',
     date: '2026',
-    url: `${SITE_URL}/cips-net/`,
+    page: `${SITE_URL}/cips-net/`,
   },
   {
     headline: 'Speckle-Aware Signal Extraction as an Alternative to Complex Methods for ECG-Free Cardiac Phase Detection',
@@ -108,7 +118,7 @@ const PUBLICATIONS: {
     venue: 'ASMUS Workshop, MICCAI 2026',
     venueType: 'Event',
     date: '2026',
-    url: `${SITE_URL}/ecg-free-echo/`,
+    page: `${SITE_URL}/ecg-free-echo/`,
   },
   {
     headline: 'GOOSE-M2F: Adapting Mask2Former for High-Fidelity, Long-Tailed Fine-Grained Semantic Segmentation in Unstructured Outdoor Terrain',
@@ -141,21 +151,42 @@ const PUBLICATIONS: {
     venueType: 'Periodical',
     date: '2026',
     url: 'https://arxiv.org/abs/2603.02294',
+    page: `${SITE_URL}/cxr-lt/`,
+  },
+  {
+    headline: 'YOLOv11 Architecture Explained: Next-Level Object Detection with Enhanced Speed and Accuracy',
+    authors: [ME],
+    venue: 'arXiv',
+    venueType: 'Periodical',
+    date: '2026',
+    url: 'https://arxiv.org/abs/2604.03349',
+  },
+  {
+    headline: "Survey on Deep Learning and Explainable AI for Magnetic Resonance Imaging Based Alzheimer's Disease Classification",
+    authors: [ME, 'Sidharth Pancholi'],
+    venue: 'TechRxiv',
+    venueType: 'Periodical',
+    date: '2025',
+    url: 'https://doi.org/10.36227/techrxiv.176231563.32545081',
+    doi: '10.36227/techrxiv.176231563.32545081',
   },
 ];
 
 function scholarlyArticles() {
   return PUBLICATIONS.map((paper) => ({
-    '@type': 'ScholarlyArticle',
+    '@type': ['ScholarlyArticle', 'Article'],
+    ...(paper.page ? { '@id': `${paper.page}#article` } : {}),
     headline: paper.headline,
     name: paper.headline,
     datePublished: paper.date,
     author: paper.authors.map((name) => (name === ME ? PERSON : { '@type': 'Person', name })),
     isPartOf: paper.venueType === 'Periodical'
       ? { '@type': 'Periodical', name: paper.venue }
-      : { '@type': 'PublicationEvent', name: paper.venue },
-    ...(paper.url ? { url: paper.url } : {}),
-    ...(paper.doi ? { identifier: `https://doi.org/${paper.doi}`, sameAs: `https://doi.org/${paper.doi}` } : {}),
+      : { '@type': 'CreativeWorkSeries', name: paper.venue },
+    url: paper.page ?? paper.url ?? `${SITE_URL}/research/`,
+    sameAs: [paper.page ? paper.url : undefined, paper.doi ? `https://doi.org/${paper.doi}` : undefined]
+      .filter((link, i, all): link is string => !!link && all.indexOf(link) === i),
+    ...(paper.doi ? { identifier: `https://doi.org/${paper.doi}` } : {}),
   }));
 }
 
@@ -266,9 +297,20 @@ export function useSeo(route: RouteKey) {
       name: seo.title,
       description: seo.description,
       isPartOf: WEBSITE,
-      ...(seo.pageType === 'ProfilePage' ? { mainEntity: PERSON, dateModified: new Date().toISOString().slice(0, 10) } : { about: PERSON }),
+      ...(seo.pageType === 'ProfilePage' ? { mainEntity: PERSON, dateModified: __CONTENT_DATE__ } : { about: PERSON }),
     };
     const graph: object[] = [page];
+    if (route !== 'home' && seo.index) {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Nikhileswara Rao Sulake', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: BREADCRUMB_NAMES[route] ?? seo.title, item: url },
+        ],
+      });
+      Object.assign(page, { breadcrumb: { '@id': `${url}#breadcrumb` } });
+    }
     if (route === 'research') graph.push(...scholarlyArticles());
     if (route === 'products') graph.push(...productNodes());
     setPageJsonLd({ '@context': 'https://schema.org', '@graph': graph });
