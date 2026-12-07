@@ -163,6 +163,20 @@ const UNDER_REVIEW: Pub[] = [
 
 const PREPRINTS: Pub[] = [
   {
+    img: 'dettreechain.svg',
+    alt: 'Diagram of an N-ary block tree: blocks are produced in parallel lanes, each block placed in a slot derived from its parent and lane, with lanes linked as hash chains',
+    venue: 'Cryptology ePrint Archive · 2026',
+    title: 'DetTreeChain: Parallel Block Production on an N-ary Block Tree with Bounded Lane Divergence',
+    href: 'https://eprint.iacr.org/2026/2855',
+    authors: <>Mahesh Karri, {ME}</>,
+    venueFull: <>Cryptology ePrint Archive, Paper 2026/2855</>,
+    links: [
+      { label: 'ePrint', href: 'https://eprint.iacr.org/2026/2855' },
+      { label: 'PDF', href: 'https://eprint.iacr.org/2026/2855.pdf' },
+      { label: 'BibTeX', href: '/bib/dettreechain.bib' },
+    ],
+  },
+  {
     img: 'minder_paper.png',
     alt: 'Radar charts comparing R2 and MAE of classical ML, ensemble and deep learning models at 12 and 24 weeks, from the MINDER depression-score study',
     venue: 'arXiv · 2026',
@@ -239,7 +253,7 @@ const SERVICES: Award[] = [
 ];
 
 const GRANTS: Award[] = [
-  { rank: 'Travel Grant', year: '2026', event: <><Ext href="https://miccai.org/conference-awards/miccai-registration-and-travel-grants/">MICCAI 2026 Registration and Travel Grant</Ext>, one of 15 awarded</> },
+  { rank: 'Travel Grant', year: '2026', event: <><Ext href="https://miccai.org/conference-awards/miccai-registration-and-travel-grants/">MICCAI 2026 Registration and Travel Grant</Ext> (USD 2,500 with MICCAI Society membership), one of 15 awarded</> },
 ];
 
 function PubList({ pubs }: { pubs: Pub[] }) {

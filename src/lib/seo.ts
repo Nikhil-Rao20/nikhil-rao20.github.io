@@ -166,6 +166,14 @@ const PUBLICATIONS: {
     doi: '10.48550/arXiv.2604.03349',
   },
   {
+    headline: 'DetTreeChain: Parallel Block Production on an N-ary Block Tree with Bounded Lane Divergence',
+    authors: ['Mahesh Karri', ME],
+    venue: 'Cryptology ePrint Archive',
+    venueType: 'Periodical',
+    date: '2026',
+    url: 'https://eprint.iacr.org/2026/2855',
+  },
+  {
     headline: 'Signal Extraction Strategies for ECG-Free Cardiac Timing in Echocardiography: An Empirical Investigation',
     authors: [ME],
     venue: 'SSRN',
