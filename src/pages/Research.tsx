@@ -40,6 +40,21 @@ const PEER_REVIEWED: Pub[] = [
     ],
   },
   {
+    img: 'lung_digital_twin_paper.png',
+    alt: 'Three-stage lung digital twin pipeline: Pan-Tompkins QRS detection on wearable ECG, ECG-derived respiration and breathing rate, then real-time 3D lung animation from a segmented CT scan',
+    venue: 'MICCAI 2026 · Main conference',
+    title: 'Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring',
+    href: 'https://doi.org/10.1007/978-3-032-38186-6_48',
+    authors: <>Partha Acharya, {ME}, Soutrik Chakraborty, Subhamoy Mandal, Suman Chakraborty</>,
+    venueFull: <>29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026, main conference. Lecture Notes in Computer Science, pp. 507–516</>,
+    links: [
+      { label: 'Paper', href: 'https://doi.org/10.1007/978-3-032-38186-6_48' },
+      { label: 'Code', href: 'https://github.com/Nikhil-Rao20/Digital_Twin' },
+      { label: 'Project page', href: '/lung-digital-twin/' },
+      { label: 'BibTeX', href: '/lung-digital-twin/#bibtex' },
+    ],
+  },
+  {
     img: 'ecg_free_cardiac_paper.png',
     alt: 'Method overview for ECG-free cardiac phase detection: complex optical-flow and Hilbert-envelope proxies fail under speckle, while a simple speckle-transparent intensity proxy from the structural B-mode component finds end-diastole and end-systole frames on EchoNet-Dynamic and CAMUS',
     venue: 'ASMUS Workshop · MICCAI 2026',
@@ -50,6 +65,7 @@ const PEER_REVIEWED: Pub[] = [
     links: [
       { label: 'Code', href: 'https://github.com/Nikhil-Rao20/ECG_Free_Echo' },
       { label: 'Project page', href: '/ecg-free-echo/' },
+      { label: 'SSRN preprint', href: 'https://doi.org/10.2139/ssrn.6145911' },
       { label: 'BibTeX', href: '/ecg-free-echo/#bibtex' },
     ],
   },
@@ -65,20 +81,6 @@ const PEER_REVIEWED: Pub[] = [
       { label: 'Code', href: 'https://github.com/Nikhil-Rao20/CIPS_Net' },
       { label: 'Project page', href: '/cips-net/' },
       { label: 'BibTeX', href: '/cips-net/#bibtex' },
-    ],
-  },
-  {
-    img: 'lung_digital_twin_paper.png',
-    alt: 'Three-stage lung digital twin pipeline: Pan-Tompkins QRS detection on wearable ECG, ECG-derived respiration and breathing rate, then real-time 3D lung animation from a segmented CT scan',
-    venue: 'MICCAI 2026',
-    title: 'Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring',
-    href: '/lung-digital-twin/',
-    authors: <>Partha Acharya, {ME}, Soutrik Chakraborty, Subhamoy Mandal, Suman Chakraborty</>,
-    venueFull: <>29<sup>th</sup> Medical Image Computing and Computer Assisted Intervention (MICCAI), 2026</>,
-    links: [
-      { label: 'Paper', href: 'https://papers.miccai.org/miccai-2026/0280-Paper5574.html' },
-      { label: 'Project page', href: '/lung-digital-twin/' },
-      { label: 'BibTeX', href: '/lung-digital-twin/#bibtex' },
     ],
   },
   {
@@ -185,12 +187,13 @@ const PREPRINTS: Pub[] = [
     img: 'yolov11_paper.png',
     alt: 'YOLOv11 architecture diagram showing the backbone of Conv and C3K2 blocks with SPPF and C2PSA, the upsample-and-concat neck, and three Detect heads',
     venue: 'arXiv · 2026',
-    title: 'YOLOv11 Architecture Explained: Next-Level Object Detection with Enhanced Speed and Accuracy',
+    title: 'YOLOv11 Demystified: A Practical Guide to High-Performance Object Detection',
     href: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=zE6f8d8AAAAJ&citation_for_view=zE6f8d8AAAAJ:u5HHmVD_uO8C',
     authors: <>{ME}</>,
-    venueFull: <>Medium, Analytics Vidhya, 2024</>,
+    venueFull: <>arXiv:2604.03349, 2026; earlier version on Medium (Analytics Vidhya), 2024</>,
+    note: <>100+ citations on Google Scholar</>,
     links: [
-      { label: 'arXiv', href: 'https://arxiv.org/pdf/2604.03349' },
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2604.03349' },
       { label: 'Medium', href: 'https://medium.com/@nikhil-rao-20/yolov11-explained-next-level-object-detection-with-enhanced-speed-and-accuracy-2dbe2d376f71' },
       { label: 'BibTeX', href: '/bib/yolov11-architecture-explained.bib' },
     ],
@@ -299,7 +302,7 @@ export function Research() {
          <div className="col-sm-12">
                   <h1>Research</h1>
                   <p>
-                     I'm Nikhil Rao (Nikhileswara Rao Sulake). This page collects my research publications and preprints across computer vision, medical imaging, multimodal learning and clinically oriented deep learning, including papers in Medical Image Analysis, MICCAI 2026, ICRA 2026 and IEEE GCON 2026.
+                     I'm Nikhil Rao (Nikhileswara Rao Sulake). This page collects my research publications and preprints across computer vision, medical imaging, multimodal learning and clinically oriented deep learning, including a co-authored paper in Medical Image Analysis, three MICCAI 2026 papers (a main-conference paper as second author, plus first-author and co-first-author workshop papers), two first-author IEEE GCON 2026 papers, an ICRA 2026 workshop paper, and a sole-author YOLOv11 preprint with more than 100 citations.
                   </p>
                   <ResearchProfiles variant="text" />
 

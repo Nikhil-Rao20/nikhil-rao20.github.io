@@ -17,14 +17,14 @@ const PAGES: Record<RouteKey, PageSeo> = {
   'home': {
     title: `${NAME} (Nikhil Rao) | AI and Medical Imaging`,
     description:
-      'Nikhileswara Rao Sulake (Nikhil Rao): founding AI lead and medical-imaging researcher at TANUH (IISc), Johns Hopkins University and MBZUAI.',
+      'Nikhileswara Rao Sulake (Nikhil Rao): founding AI lead and medical-imaging researcher (TANUH-IISc, JHU, MBZUAI); MICCAI 2026 and Medical Image Analysis author.',
     index: true,
     pageType: 'ProfilePage',
   },
   'research': {
     title: `Research by ${NAME} (Nikhil Rao)`,
     description:
-      'Research by Nikhileswara Rao Sulake (Nikhil Rao): papers in Medical Image Analysis, MICCAI 2026, ICRA and IEEE on medical imaging and computer vision.',
+      'Research by Nikhileswara Rao Sulake (Nikhil Rao): Medical Image Analysis, three MICCAI 2026 papers, IEEE GCON, ICRA, and a YOLOv11 preprint with 100+ citations.',
     index: true,
     pageType: 'CollectionPage',
   },
@@ -98,10 +98,11 @@ const PUBLICATIONS: {
   {
     headline: 'Digital Twin of the Lung from Wearable Biosignals for Real-Time Respiratory Monitoring',
     authors: ['Partha Acharya', ME, 'Soutrik Chakraborty', 'Subhamoy Mandal', 'Suman Chakraborty'],
-    venue: 'MICCAI 2026 (Medical Image Computing and Computer Assisted Intervention)',
+    venue: 'Medical Image Computing and Computer Assisted Intervention – MICCAI 2026 (Lecture Notes in Computer Science)',
     venueType: 'Event',
     date: '2026',
     url: 'https://papers.miccai.org/miccai-2026/0280-Paper5574.html',
+    doi: '10.1007/978-3-032-38186-6_48',
     page: `${SITE_URL}/lung-digital-twin/`,
   },
   {
@@ -135,6 +136,7 @@ const PUBLICATIONS: {
     venueType: 'Event',
     date: '2026',
     url: 'https://ieeexplore.ieee.org/document/11648417',
+    doi: '10.1109/GCON69192.2026.11648417',
   },
   {
     headline: 'Uncertainty Quantification and Calibration in Retinal OCT Classification with CNN and MLP-Mixer Models',
@@ -143,6 +145,7 @@ const PUBLICATIONS: {
     venueType: 'Event',
     date: '2026',
     url: 'https://ieeexplore.ieee.org/document/11648858',
+    doi: '10.1109/GCON69192.2026.11648858',
   },
   {
     headline: 'Loss Design and Architecture Selection for Long-Tailed Multi-Label Chest X-Ray Classification',
@@ -154,12 +157,22 @@ const PUBLICATIONS: {
     page: `${SITE_URL}/cxr-lt/`,
   },
   {
-    headline: 'YOLOv11 Architecture Explained: Next-Level Object Detection with Enhanced Speed and Accuracy',
+    headline: 'YOLOv11 Demystified: A Practical Guide to High-Performance Object Detection',
     authors: [ME],
     venue: 'arXiv',
     venueType: 'Periodical',
     date: '2026',
     url: 'https://arxiv.org/abs/2604.03349',
+    doi: '10.48550/arXiv.2604.03349',
+  },
+  {
+    headline: 'Signal Extraction Strategies for ECG-Free Cardiac Timing in Echocardiography: An Empirical Investigation',
+    authors: [ME],
+    venue: 'SSRN',
+    venueType: 'Periodical',
+    date: '2026',
+    url: 'https://doi.org/10.2139/ssrn.6145911',
+    doi: '10.2139/ssrn.6145911',
   },
   {
     headline: "Survey on Deep Learning and Explainable AI for Magnetic Resonance Imaging Based Alzheimer's Disease Classification",
