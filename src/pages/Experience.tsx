@@ -14,6 +14,18 @@ type Role = {
 };
 
 const IMG = '/assets/img/company/';
+
+// Intrinsic sizes of the WebP logos, so the browser reserves their space (no layout shift).
+const LOGO_SIZES: Record<string, [number, number]> = {
+  coreai: [180, 67], gdsc: [180, 88], harvard_medical_school: [149, 180], iiser_logo: [180, 101],
+  iit_kgp_logo: [161, 180], jhu_logo: [169, 180], khalifa_uni_logo: [175, 180], mbzuai_logo: [180, 152],
+  neural_nurture: [180, 180], parabola: [157, 160], 'rgukt-alumni': [180, 180], stanford_medicine_logo: [155, 180],
+  tanuh_logo: [180, 173], 'fidena-icon': [143, 180],
+};
+const logoSize = (logo: string) => {
+  const size = LOGO_SIZES[logo.replace(/^.*\//, '').replace(/\.\w+$/, '')];
+  return size ? { width: size[0], height: size[1] } : {};
+};
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 const ACADEMIC: Role[] = [
@@ -134,7 +146,7 @@ function Ledger({ title, roles }: { title: string; roles: Role[] }) {
       <ul className="xp-list">
         {roles.map((r) => (
           <li className="xp-role" key={r.org + r.role}>
-            <div className="xp-logo"><img loading="lazy" decoding="async" src={(r.logo.startsWith('/') ? r.logo : IMG + r.logo).replace(/\.png$/, '.webp')} alt={r.alt} /></div>
+            <div className="xp-logo"><img loading="lazy" decoding="async" src={(r.logo.startsWith('/') ? r.logo : IMG + r.logo).replace(/\.png$/, '.webp')} alt={r.alt} {...logoSize(r.logo)} /></div>
             <div className="xp-body">
               <div className="xp-top">
                 <div>

@@ -636,7 +636,7 @@ html.dark .xp-page { --xp-ink: #f3f4f6; --xp-body: #cdd3da; --xp-muted: #9aa3ad;
 }
 /* Logos stay on a light tile in dark mode so dark wordmarks remain readable. */
 html.dark .xp-logo { background: #f6f7f9; border-color: transparent; }
-.xp-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.xp-logo img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
 .xp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 #main-container .xp-org {
   margin: 0 !important; font-size: 1.8rem; font-weight: 600; line-height: 1.3;
